@@ -37,14 +37,16 @@ namespace QUANLYNHANSU.DAL
                 INNER JOIN HopDong hd on hd.MaNV= nv.MaNV
                 WHERE tk.TenDangNhap = @TenDangNhap";
 
-            using (SqlCommand cmd = new SqlCommand(sql, conn))
+            using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(sql, con))
             {
                 cmd.Parameters.AddWithValue("@TenDangNhap", tenDangNhap);
 
-                SqlDataAdapter da = new SqlDataAdapter(cmd);
                 DataTable dt = new DataTable();
-                da.Fill(dt);
-
+                using (SqlDataAdapter da = new SqlDataAdapter(cmd))
+                {
+                    da.Fill(dt);
+                }
                 return dt;
             }
         }
@@ -193,6 +195,18 @@ namespace QUANLYNHANSU.DAL
                 con.Close();
             }
         }
+        public void XoaTheoNV(string maNV)
+        {
+            string sql = "DELETE FROM HopDong WHERE MaNV = @MaNV";
+            using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(sql, con))
+            {
+                cmd.Parameters.Add("@MaNV", SqlDbType.VarChar, 10).Value = maNV;
+                con.Open();
+                cmd.ExecuteNonQuery();
+                con.Close();
+            }
+        }
         public DataTable TimKiemHopDong(string maHopDong, string maNV)
         {
             DataTable dt = new DataTable();
@@ -223,13 +237,18 @@ namespace QUANLYNHANSU.DAL
                 WHERE DATEDIFF(day, GETDATE(), NgayKetThuc) <= @SoNgay
                       AND DATEDIFF(day, GETDATE(), NgayKetThuc) >= 0";
 
-            SqlCommand cmd = new SqlCommand(sql, conn);
-            cmd.Parameters.AddWithValue("@SoNgay", soNgay);
+            using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(sql, con))
+            {
+                cmd.Parameters.AddWithValue("@SoNgay", soNgay);
 
-            SqlDataAdapter da = new SqlDataAdapter(cmd);
-            DataTable dt = new DataTable();
-            da.Fill(dt);
-            return dt;
+                DataTable dt = new DataTable();
+                using (SqlDataAdapter da = new SqlDataAdapter(cmd))
+                {
+                    da.Fill(dt);
+                }
+                return dt;
+            }
         }
 
     }

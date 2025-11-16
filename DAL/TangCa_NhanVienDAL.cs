@@ -138,5 +138,17 @@ namespace QUANLYNHANSU.DAL
 
             }
         }
+        public void Xoa(string maNV)
+        {
+            string sql = "DELETE FROM TangCa_NhanVien WHERE MaNV = @MaNV";
+            using (SqlConnection connection = new SqlConnection(conn.ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(sql, connection))
+            {
+                cmd.Parameters.AddWithValue("@MaNV", maNV);
+
+                connection.Open();
+                cmd.ExecuteNonQuery();
+            }
+        }
     }
 }

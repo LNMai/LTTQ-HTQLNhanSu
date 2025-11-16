@@ -24,11 +24,14 @@ namespace QUANLYNHANSU.DAL
                         FROM PhuCap_NhanVien pcnv
                         INNER JOIN NhanVien nv ON pcnv.MaNV = nv.MaNV
                         INNER JOIN PhuCap pc ON pcnv.MaPhuCap = pc.MaPhuCap";
-            
-            SqlDataAdapter da = new SqlDataAdapter(sql, conn);
-            DataTable dt = new DataTable();
-            da.Fill(dt);
-            return dt;
+
+            using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+            using (SqlDataAdapter da = new SqlDataAdapter(sql, con))
+            {
+                DataTable dt = new DataTable();
+                da.Fill(dt);
+                return dt;
+            }
         }
         public DataTable LayNhanVienTheoMa(string mnv)
         {
@@ -45,17 +48,15 @@ namespace QUANLYNHANSU.DAL
                         INNER JOIN NhanVien nv ON pcnv.MaNV = nv.MaNV
                         INNER JOIN PhuCap pc ON pcnv.MaPhuCap = pc.MaPhuCap
                         WHERE pcnv.MaNV = @mnv";
-            //SqlDataAdapter da = new SqlDataAdapter(sql, conn);
-            //da.SelectCommand.Parameters.AddWithValue("@MaNV", mnv);
-            //DataTable dt = new DataTable();
-            //da.Fill(dt);
-            //return dt;
-            SqlCommand cmd = new SqlCommand(sql, conn);
-            cmd.Parameters.AddWithValue("@mnv", mnv);
-
-            using (SqlDataAdapter da = new SqlDataAdapter(cmd))
+            
+            using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(sql, con))
             {
-                da.Fill(dt);
+                cmd.Parameters.Add("@mnv", SqlDbType.VarChar, 10).Value = mnv;
+                using (SqlDataAdapter da = new SqlDataAdapter(cmd))
+                {
+                    da.Fill(dt);
+                }
             }
             return dt;
         }
@@ -63,54 +64,50 @@ namespace QUANLYNHANSU.DAL
         public string LayTenNV(string mnv)
         {
             string sql = "SELECT HoTen FROM NhanVien WHERE MaNV = @mnv";
-            SqlCommand cmd = new SqlCommand(sql, conn);
-            cmd.Parameters.AddWithValue("@mnv", mnv);
-
-            if (conn.State == ConnectionState.Closed)
-                conn.Open();
-
-            object result = cmd.ExecuteScalar();
-            conn.Close();
-
-            return result != null ? result.ToString() : string.Empty;
+            using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(sql, con))
+            {
+                cmd.Parameters.Add("@mnv", SqlDbType.VarChar, 10).Value = mnv;
+                con.Open();
+                object result = cmd.ExecuteScalar();
+                return result?.ToString() ?? string.Empty;
+            }
         }
         public void Them(string maPhuCap, string maNV)
         {
             string sql = "INSERT INTO PhuCap_NhanVien (MaPhuCap, MaNV) VALUES(@MaPhuCap, @MaNV)";
-            using (SqlCommand cmd = new SqlCommand(sql, conn))
+            using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(sql, con))
             {
-                cmd.Parameters.AddWithValue("@MaPhuCap", maPhuCap);
-                cmd.Parameters.AddWithValue("@MaNV", maNV);
-                try
-                {
-                    conn.Open();
-                    cmd.ExecuteNonQuery();
-                }
-                finally
-                {
-                    conn.Close();
-                }
-
+                cmd.Parameters.Add("@MaPhuCap", SqlDbType.VarChar, 10).Value = maPhuCap;
+                cmd.Parameters.Add("@MaNV", SqlDbType.VarChar, 10).Value = maNV;
+                con.Open();
+                cmd.ExecuteNonQuery();
             }
         }
 
         public void Xoa(string maPhuCap, string maNV)
         {
             string sql = "DELETE FROM PhuCap_NhanVien WHERE MaPhuCap=@MaPhuCap AND MaNV=@MaNV";
-            using (SqlCommand cmd = new SqlCommand(sql, conn))
+            using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(sql, con))
             {
-                cmd.Parameters.AddWithValue("@MaPhuCap", maPhuCap);
+                cmd.Parameters.Add("@MaPhuCap", SqlDbType.VarChar, 10).Value = maPhuCap;
+                cmd.Parameters.Add("@MaNV", SqlDbType.VarChar, 10).Value = maNV;
+                con.Open();
+                cmd.ExecuteNonQuery();
+            }
+        }
+        public void Xoa(string maNV)
+        {
+            string sql = "DELETE FROM PhuCap_NhanVien WHERE MaNV=@MaNV";
+            using (SqlConnection connection = new SqlConnection(conn.ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(sql, connection))
+            {
                 cmd.Parameters.AddWithValue("@MaNV", maNV);
-                try
-                {
-                    conn.Open();
-                    cmd.ExecuteNonQuery();
-                }
-                finally
-                {
-                    conn.Close();
-                }
 
+                connection.Open();
+                cmd.ExecuteNonQuery();
             }
         }
     }

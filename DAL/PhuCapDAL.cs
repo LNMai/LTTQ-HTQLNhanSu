@@ -13,69 +13,54 @@ namespace QUANLYNHANSU.DAL
         public DataTable LayDanhSachPhuCap()
         {
             string sql = "SELECT * FROM PhuCap";
-            SqlDataAdapter da = new SqlDataAdapter(sql, conn);
-            DataTable dt = new DataTable();
-            da.Fill(dt);
-            return dt;
+            using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+            using (SqlDataAdapter da = new SqlDataAdapter(sql, con))
+            {
+                DataTable dt = new DataTable();
+                da.Fill(dt);
+                return dt;
+            }
         }
         public void Them(string maPC, string tenPC, decimal tienPC)
         {
             string sql = "INSERT INTO PhuCap (MaPhuCap, TenPhuCap, TienPhuCap) VALUES (@MaPC, @TenPC, @TienPC)";
-            using (SqlCommand cmd = new SqlCommand(sql, conn))
+            using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(sql, con))
             {
-                cmd.Parameters.AddWithValue("@MaPC", maPC);
-                cmd.Parameters.AddWithValue("@TenPC", tenPC);
-                cmd.Parameters.AddWithValue("@TienPC", tienPC);
-                try
-                {
-                    conn.Open();
-                    cmd.ExecuteNonQuery();
-                }
-                finally
-                {
-                    conn.Close();
-                }
+                cmd.Parameters.Add("@MaPC", SqlDbType.VarChar, 10).Value = maPC;
+                cmd.Parameters.Add("@TenPC", SqlDbType.NVarChar, 100).Value = tenPC;
+                cmd.Parameters.Add("@TienPC", SqlDbType.Decimal).Value = tienPC;
 
+                con.Open();
+                cmd.ExecuteNonQuery();
             }
         }
 
         public void Sua(string maPC, string tenPC, decimal tienPC)
         {
             string sql = "UPDATE PhuCap SET TenPhuCap=@TenPC, TienPhuCap=@TienPC WHERE MaPhuCap=@MaPC";
-            using (SqlCommand cmd = new SqlCommand(sql, conn))
+            using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(sql, con))
             {
-                cmd.Parameters.AddWithValue("@MaPC", maPC);
-                cmd.Parameters.AddWithValue("@TenPC", tenPC);
-                cmd.Parameters.AddWithValue("@TienPC", tienPC);
-                try
-                {
-                    conn.Open();
-                    cmd.ExecuteNonQuery();
-                }
-                finally
-                {
-                    conn.Close();
-                }
+                cmd.Parameters.Add("@MaPC", SqlDbType.VarChar, 10).Value = maPC;
+                cmd.Parameters.Add("@TenPC", SqlDbType.NVarChar, 100).Value = tenPC;
+                cmd.Parameters.Add("@TienPC", SqlDbType.Decimal).Value = tienPC;
 
+                con.Open();
+                cmd.ExecuteNonQuery();
             }
         }
 
         public void Xoa(string maPC)
         {
             string sql = "DELETE FROM PhuCap WHERE MaPhuCap=@MaPC";
-            using (SqlCommand cmd = new SqlCommand(sql, conn))
+            using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(sql, con))
             {
-                cmd.Parameters.AddWithValue("@MaPC", maPC);
-                try
-                {
-                    conn.Open();
-                    cmd.ExecuteNonQuery();
-                }
-                finally
-                {
-                    conn.Close();
-                }
+                cmd.Parameters.Add("@MaPC", SqlDbType.VarChar, 10).Value = maPC;
 
+                con.Open();
+                cmd.ExecuteNonQuery();
             }
         }
     }

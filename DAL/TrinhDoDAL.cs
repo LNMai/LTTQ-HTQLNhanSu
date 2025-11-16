@@ -20,25 +20,43 @@ namespace QUANLYNHANSU.DAL
         }
         public void Them(string ma, string ten)
         {
-            SqlCommand cmd = new SqlCommand("INSERT INTO TrinhDo VALUES (@Ma, @Ten)", conn);
-            cmd.Parameters.AddWithValue("@Ma", ma);
-            cmd.Parameters.AddWithValue("@Ten", ten);
-            conn.Open(); cmd.ExecuteNonQuery(); conn.Close();
+            string sql = "INSERT INTO TrinhDo VALUES (@Ma, @Ten)";
+            using (SqlConnection connection = new SqlConnection(conn.ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(sql, connection))
+            {
+                cmd.Parameters.AddWithValue("@Ma", ma);
+                cmd.Parameters.AddWithValue("@Ten", ten);
+
+                connection.Open();
+                cmd.ExecuteNonQuery();
+            }
         }
 
         public void Sua(string ma, string ten)
         {
-            SqlCommand cmd = new SqlCommand("UPDATE TrinhDo SET TenTrinhDo=@Ten WHERE MaTrinhDo=@Ma", conn);
-            cmd.Parameters.AddWithValue("@Ma", ma);
-            cmd.Parameters.AddWithValue("@Ten", ten);
-            conn.Open(); cmd.ExecuteNonQuery(); conn.Close();
+            string sql = "UPDATE TrinhDo SET TenTrinhDo=@Ten WHERE MaTrinhDo=@Ma";
+            using (SqlConnection connection = new SqlConnection(conn.ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(sql, connection))
+            {
+                cmd.Parameters.AddWithValue("@Ma", ma);
+                cmd.Parameters.AddWithValue("@Ten", ten);
+
+                connection.Open();
+                cmd.ExecuteNonQuery();
+            }
         }
 
         public void Xoa(string ma)
         {
-            SqlCommand cmd = new SqlCommand("DELETE FROM TrinhDo WHERE MaTrinhDo=@Ma", conn);
-            cmd.Parameters.AddWithValue("@Ma", ma);
-            conn.Open(); cmd.ExecuteNonQuery(); conn.Close();
+            string sql = "DELETE FROM TrinhDo WHERE MaTrinhDo=@Ma";
+            using (SqlConnection connection = new SqlConnection(conn.ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(sql, connection))
+            {
+                cmd.Parameters.AddWithValue("@Ma", ma);
+
+                connection.Open();
+                cmd.ExecuteNonQuery();
+            }
         }
     }
 }

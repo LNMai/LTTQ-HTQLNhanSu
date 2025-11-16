@@ -15,7 +15,7 @@ namespace QUANLYNHANSU.BLL
         }
         public DataTable LayKTTheoMaNhanVien(string maNV)
         {
-            return dal.LayKhenThuonhTheoNV(maNV);
+            return dal.LayKhenThuongTheoNV(maNV);
         }
         public DataTable GetKhenThuongByMaNV_ThangNam(string maNV, int thang, int nam)
         {

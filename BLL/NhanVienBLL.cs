@@ -11,6 +11,14 @@ namespace QUANLYNHANSU.BLL
     public class NhanVienBLL
     {
         private NhanVienDAL dal = new NhanVienDAL();
+        private HopDongDAL HopDongDAL = new HopDongDAL();
+        private KhenThuong_NhanVienDAL khenDAL = new KhenThuong_NhanVienDAL();
+        private KiLuat_NhanVienDAL phatDAL = new KiLuat_NhanVienDAL();
+        private LoaiCong_NhanVienDAL congDAL = new LoaiCong_NhanVienDAL();
+        private PhuCap_NhanVienDAL phucapDAL = new PhuCap_NhanVienDAL();
+        private TangCa_NhanVienDAL tangcaDAL = new TangCa_NhanVienDAL ();
+        private TaiKhoanDAL tkDAL  = new TaiKhoanDAL ();    
+         
 
         public DataTable LayDanhSach()
         {
@@ -37,7 +45,11 @@ namespace QUANLYNHANSU.BLL
 
             return "NV" + number.ToString("D4");
         }
-
+        //
+        public bool KiemTraDuLieuLienQuan(string maNV)
+        {
+            return dal.KiemTraDuLieuLienQuan(maNV);
+        }
         public bool KiemTraTonTai(string cot, string giaTri)
         {
             return dal.KiemTraTonTai(cot, giaTri);
@@ -65,6 +77,14 @@ namespace QUANLYNHANSU.BLL
         }
         public void Xoa(string maNV)
         {
+            HopDongDAL.XoaTheoNV(maNV);
+            khenDAL.Xoa(maNV);
+            phatDAL.Xoa(maNV);
+            congDAL.Xoa(maNV);
+            phucapDAL.Xoa(maNV);
+            tangcaDAL.Xoa(maNV);
+            tkDAL.XoaTheoNV(maNV);
+
             dal.Xoa(maNV);
         }
         public DataTable TimKiem(string maNVTimKiem, string hoTenTimKiem)

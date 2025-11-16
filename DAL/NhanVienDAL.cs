@@ -56,41 +56,42 @@ namespace QUANLYNHANSU.DAL
                 return dt;
             }
         }
-
         public string LayMaNhanVienLonNhat()
         {
             string sql = "SELECT MAX(MaNV) FROM NhanVien";
-            using (SqlCommand cmd = new SqlCommand(sql, conn))
+            using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(sql, con))
             {
-                if (conn.State != ConnectionState.Open)
-                    conn.Open();
-
+                con.Open();
                 var result = cmd.ExecuteScalar();
                 return result == DBNull.Value ? null : result.ToString();
             }
         }
 
         //Kiẻmtra
-        //public bool KiemTraTonTai(string cot, string giaTri)
-        //{
-        //    string[] allowedColumns = { "MaNV", "SDT", "CCCD", "Email" };
-        //    if (!allowedColumns.Contains(cot))
-        //        throw new ArgumentException("Cột không hợp lệ.");
+        public bool KiemTraDuLieuLienQuan(string maNV)
+        {
+            string sql = @"
+            SELECT 
+                (SELECT COUNT(*) FROM TaiKhoan WHERE MaNV = @MaNV) +
+                (SELECT COUNT(*) FROM BangLuong WHERE MaNV = @MaNV) +
+                (SELECT COUNT(*) FROM LoaiCong_NhanVien WHERE MaNV = @MaNV) +
+                (SELECT COUNT(*) FROM TangCa_NhanVien WHERE MaNV = @MaNV) +
+                (SELECT COUNT(*) FROM PhuCap_NhanVIen WHERE MaNV = @MaNV) +
+                (SELECT COUNT(*) FROM Khen_NhanVien WHERE MaNV = @MaNV) +
+                (SELECT COUNT(*) FROM KiLuat_NhanVien WHERE MaNV = @MaNV) 
+            AS TotalCount;
+            ";
 
-        //    string sql = $"SELECT COUNT(1) FROM NhanVien WHERE {cot} = @GiaTri";
-
-        //    using (SqlCommand cmd = new SqlCommand(sql, conn))
-        //    {
-        //        cmd.Parameters.Add("@GiaTri", SqlDbType.NVarChar, 50).Value = giaTri;
-
-        //        if (conn.State != ConnectionState.Open)
-        //            conn.Open();
-
-        //        int count = (int)cmd.ExecuteScalar();
-        //        return count > 0;
-        //    }
-
-        //}
+            using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(sql, con))
+            {
+                cmd.Parameters.AddWithValue("@MaNV", maNV);
+                con.Open();
+                int count = (int)cmd.ExecuteScalar();
+                return count > 0;
+            }
+        }
         public bool KiemTraTonTai(string column, string value)
         {
             string col = null;
@@ -108,20 +109,15 @@ namespace QUANLYNHANSU.DAL
 
             string sql = "SELECT COUNT(*) FROM NhanVien WHERE " + col + " = @Value";
 
-            using (SqlCommand cmd = new SqlCommand(sql, conn))
+            using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(sql, con))
             {
                 cmd.Parameters.AddWithValue("@Value", value);
-
-                if (conn.State == ConnectionState.Closed)
-                    conn.Open();
-
+                con.Open();
                 int count = (int)cmd.ExecuteScalar();
-                conn.Close();
-
                 return count > 0;
             }
         }
-
 
         public DataRow KiemTraDangNhap(string tenDangNhap, string matKhau)
         {
@@ -130,7 +126,8 @@ namespace QUANLYNHANSU.DAL
                 " INNER JOIN TaiKhoan tk on tk.MaNV = nv.MaNV" +
                 " WHERE tk.TenDangNhap = @tenDangNhap AND tk.MatKhau = @matKhau";
 
-            using (SqlCommand cmd = new SqlCommand(sql, conn))
+            using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(sql, con))
             {
                 cmd.Parameters.Add("@tenDangNhap", SqlDbType.NVarChar, 50).Value = tenDangNhap;
                 cmd.Parameters.Add("@matKhau", SqlDbType.NVarChar, 50).Value = matKhau;
@@ -139,11 +136,7 @@ namespace QUANLYNHANSU.DAL
                 {
                     DataTable dt = new DataTable();
                     da.Fill(dt);
-
-                    if (dt.Rows.Count > 0)
-                        return dt.Rows[0];
-                    else
-                        return null;
+                    return dt.Rows.Count > 0 ? dt.Rows[0] : null;
                 }
             }
         }
@@ -191,7 +184,6 @@ namespace QUANLYNHANSU.DAL
             }
             catch (SqlException ex)
             {
-                // In ra toàn bộ lỗi chi tiết
                 StringBuilder sb = new StringBuilder();
                 sb.AppendLine("Lỗi SQL:");
 
@@ -219,63 +211,45 @@ namespace QUANLYNHANSU.DAL
                      SoBaoHiemXaHoi=@SoBH, MucDong=@MucDong, SoTaiKhoan=@STK
 
                 WHERE MaNV=@Ma";
-            try
+            using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(sql, con))
             {
-                using (SqlCommand cmd = new SqlCommand(sql, conn))
-                {
-                    cmd.Parameters.Add("@Ma", SqlDbType.VarChar, 10).Value = ma.Trim();
-                    cmd.Parameters.Add("@Ten", SqlDbType.NVarChar, 100).Value = ten;
-                    cmd.Parameters.Add("@GT", SqlDbType.Bit).Value = gioiTinh;
-                    cmd.Parameters.Add("@NgaySinh", SqlDbType.Date).Value = ngaySinh;
-                    cmd.Parameters.Add("@SDT", SqlDbType.VarChar, 15).Value = sdt;
-                    cmd.Parameters.Add("@CCCD", SqlDbType.VarChar, 12).Value = cccd;
-                    cmd.Parameters.Add("@DiaChi", SqlDbType.NVarChar, 200).Value = diaChi;
-                    cmd.Parameters.Add("@Email", SqlDbType.NVarChar, 100).Value = email;
-                    cmd.Parameters.Add("@TrangThai", SqlDbType.NVarChar, 50).Value = trangThai;
-                    cmd.Parameters.Add("@Phong", SqlDbType.VarChar, 10).Value = maPhong;
-                    cmd.Parameters.Add("@TrinhDo", SqlDbType.VarChar, 10).Value = maTrinhDo;
-                    cmd.Parameters.Add("@ChucVu", SqlDbType.NVarChar, 50).Value = chucVu;
-                    cmd.Parameters.Add("@SoBH", SqlDbType.VarChar, 20).Value = soBH;
-                    cmd.Parameters.Add("@MucDong", SqlDbType.Decimal).Value = mucDong;
-                    cmd.Parameters["@MucDong"].Precision = 18;
-                    cmd.Parameters["@MucDong"].Scale = 2;
+                cmd.Parameters.Add("@Ma", SqlDbType.VarChar, 10).Value = ma.Trim();
+                cmd.Parameters.Add("@Ten", SqlDbType.NVarChar, 100).Value = ten;
+                cmd.Parameters.Add("@GT", SqlDbType.Bit).Value = gioiTinh;
+                cmd.Parameters.Add("@NgaySinh", SqlDbType.Date).Value = ngaySinh;
+                cmd.Parameters.Add("@SDT", SqlDbType.VarChar, 15).Value = sdt;
+                cmd.Parameters.Add("@CCCD", SqlDbType.VarChar, 12).Value = cccd;
+                cmd.Parameters.Add("@DiaChi", SqlDbType.NVarChar, 200).Value = diaChi;
+                cmd.Parameters.Add("@Email", SqlDbType.NVarChar, 100).Value = email;
+                cmd.Parameters.Add("@TrangThai", SqlDbType.NVarChar, 50).Value = trangThai;
+                cmd.Parameters.Add("@Phong", SqlDbType.VarChar, 10).Value = maPhong;
+                cmd.Parameters.Add("@TrinhDo", SqlDbType.VarChar, 10).Value = maTrinhDo;
+                cmd.Parameters.Add("@ChucVu", SqlDbType.NVarChar, 50).Value = chucVu;
+                cmd.Parameters.Add("@SoBH", SqlDbType.VarChar, 20).Value = soBH;
+                cmd.Parameters.Add("@MucDong", SqlDbType.Decimal).Value = mucDong;
+                cmd.Parameters["@MucDong"].Precision = 18;
+                cmd.Parameters["@MucDong"].Scale = 2;
 
-                    cmd.Parameters.Add("@STK", SqlDbType.VarChar, 20).Value = stk;
+                cmd.Parameters.Add("@STK", SqlDbType.VarChar, 20).Value = stk;
 
-                    conn.Open();
-                    cmd.ExecuteNonQuery();
-                }
-            }
-            catch (Exception ex)
-            {
-                throw new Exception("Lỗi khi cập nhật nhân viên: " + ex.Message);
-            }
-            finally
-            {
-                conn.Close();
+                con.Open();
+                cmd.ExecuteNonQuery();
             }
         }
 
-        public void Xoa(string ma)
+        public void Xoa(string maNV)
         {
 
-            try
-            {
-                conn.Open();
+            string sql = "DELETE FROM NhanVien WHERE MaNV = @MaNV";
 
-                using (SqlCommand cmd = new SqlCommand("DELETE FROM NhanVien WHERE MaNV = @MaNV", conn))
-                {
-                    cmd.Parameters.Add("@MaNV", SqlDbType.VarChar, 10).Value = ma;
-                    cmd.ExecuteNonQuery();
-                }
-            }
-            catch (Exception ex)
+            using (SqlConnection connection = new SqlConnection(conn.ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(sql, connection))
             {
-                throw new Exception("Lỗi khi xóa nhân viên: " + ex.Message);
-            }
-            finally
-            {
-                conn.Close();
+                cmd.Parameters.AddWithValue("@MaNV", maNV);
+
+                connection.Open();
+                cmd.ExecuteNonQuery();
             }
         }
 
@@ -283,9 +257,10 @@ namespace QUANLYNHANSU.DAL
         public DataTable TimKiem(string maNV, string hoTen)
         {
             string sql = "SELECT * FROM NhanVien WHERE 1=1";
+            using (SqlConnection con = new SqlConnection(conn.ConnectionString))
             using (SqlCommand cmd = new SqlCommand())
             {
-                cmd.Connection = conn;
+                cmd.Connection = con;
 
                 if (!string.IsNullOrWhiteSpace(maNV))
                 {
@@ -318,7 +293,8 @@ namespace QUANLYNHANSU.DAL
                 FROM NhanVien nv
                 INNER JOIN TrinhDo td ON nv.MaTrinhDo = td.MaTrinhDo
                 WHERE td.TenTrinhDo = @TenTrinhDo";
-            using (SqlCommand cmd = new SqlCommand(sql, conn))
+            using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(sql, con))
             {
                 cmd.Parameters.Add("@TenTrinhDo", SqlDbType.NVarChar, 100).Value = tenTrinhDo;
                 using (SqlDataAdapter da = new SqlDataAdapter(cmd))
@@ -334,10 +310,10 @@ namespace QUANLYNHANSU.DAL
             int gt = gioiTinh == "Nam" ? 1 : 0;
 
             string sql = "SELECT * FROM NhanVien WHERE GioiTinh = @gioiTinh";
-            using (SqlCommand cmd = new SqlCommand(sql, conn))
+            using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(sql, con))
             {
                 cmd.Parameters.Add("@GioiTinh", SqlDbType.Bit).Value = gt;
-
                 using (SqlDataAdapter da = new SqlDataAdapter(cmd))
                 {
                     DataTable dt = new DataTable();
@@ -349,18 +325,22 @@ namespace QUANLYNHANSU.DAL
         public DataTable LayDanhSachChucVu()
         {
             string sql = "SELECT DISTINCT ChucVu FROM NhanVien WHERE ChucVu IS NOT NULL AND LTRIM(RTRIM(ChucVu)) <> ''";
-            SqlDataAdapter da = new SqlDataAdapter(sql, conn);
-            DataTable dt = new DataTable();
-            da.Fill(dt);
-            return dt;
+            using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(sql, con))
+            using (SqlDataAdapter da = new SqlDataAdapter(cmd))
+            {
+                DataTable dt = new DataTable();
+                da.Fill(dt);
+                return dt;
+            }
         }
         public DataTable LocTheoChucVu(string chucVu)
         {
             string sql = "SELECT * FROM NhanVien WHERE ChucVu LIKE '%' + @chucVu + '%'";
-            using (SqlCommand cmd = new SqlCommand(sql, conn))
+            using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(sql, con))
             {
                 cmd.Parameters.Add("@ChucVu", SqlDbType.NVarChar, 50).Value = chucVu;
-
                 using (SqlDataAdapter da = new SqlDataAdapter(cmd))
                 {
                     DataTable dt = new DataTable();
@@ -372,8 +352,9 @@ namespace QUANLYNHANSU.DAL
 
         public DataTable LayNhanVienTheoPhongBan(string maPhong)
         {
-            const string sql = "SELECT * FROM NhanVien WHERE MaPhongBan = @MaPhongBan";
-            using (SqlCommand cmd = new SqlCommand(sql, conn))
+            string sql = "SELECT * FROM NhanVien WHERE MaPhongBan = @MaPhongBan";
+            using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(sql, con))
             {
                 cmd.Parameters.Add("@MaPhongBan", SqlDbType.VarChar, 10).Value = maPhong;
                 using (SqlDataAdapter da = new SqlDataAdapter(cmd))
@@ -387,10 +368,10 @@ namespace QUANLYNHANSU.DAL
         public DataTable LocTheoTrangThai(string trangThai)
         {
             string sql = "SELECT * FROM NhanVien WHERE TrangThai = @trangThai";
-            using (SqlCommand cmd = new SqlCommand(sql, conn))
+            using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(sql, con))
             {
                 cmd.Parameters.Add("@TrangThai", SqlDbType.NVarChar, 50).Value = trangThai;
-
                 using (SqlDataAdapter da = new SqlDataAdapter(cmd))
                 {
                     DataTable dt = new DataTable();

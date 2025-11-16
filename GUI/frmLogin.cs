@@ -19,13 +19,9 @@ namespace QUANLYNHANSU.GUI
         public frmLogin()
         {
             InitializeComponent();
-            // Đặt form ra giữa màn hình
             this.StartPosition = FormStartPosition.CenterScreen;
-            // Đặt kích thước cố định
             this.Size = new System.Drawing.Size(650, 420);
-            // Không cho resize
             this.FormBorderStyle = FormBorderStyle.FixedSingle;
-            // Ẩn nút phóng to
             this.MaximizeBox = false;
         }
         //
@@ -56,18 +52,19 @@ namespace QUANLYNHANSU.GUI
 
             NhanVienBLL nvBll = new NhanVienBLL();
             DataRow userRow = nvBll.KiemTraDangNhap(tenDangNhap, matKhau);
-            //DataRow userRow = taiKhoanBLL.DangNhap(user, pass);
             if (userRow != null)
             {
                 string vaiTro = userRow["VaiTro"].ToString();
                 string maNV = userRow["MaNV"].ToString();
-                MessageBox.Show("Đăng nhập thành công!", "Thông báo",
-                            MessageBoxButtons.OK, MessageBoxIcon.Information);
+                
                 this.Hide();
                 if (vaiTro.Equals("Quản trị viên", StringComparison.OrdinalIgnoreCase))
                     new frmMain(tenDangNhap, maNV).Show();
                 else
                     new frmMainNhanVien(maNV,tenDangNhap).Show();
+
+                MessageBox.Show("Đăng nhập thành công!", "Thông báo",
+                            MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             else
             {
@@ -78,10 +75,6 @@ namespace QUANLYNHANSU.GUI
             }
         }
 
-        private void frmLogin_Load(object sender, EventArgs e)
-        {
-
-        }
 
         private void chbHienMK_CheckedChanged(object sender, EventArgs e)
         {

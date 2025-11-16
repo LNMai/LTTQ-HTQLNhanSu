@@ -192,7 +192,6 @@ namespace QUANLYNHANSU.GUI
             this.Controls.Add(this.panel2);
             this.Name = "frmLogin";
             this.Text = "Đăng nhập";
-            this.Load += new System.EventHandler(this.frmLogin_Load);
             this.paBoxDangNhap.ResumeLayout(false);
             this.paBoxDangNhap.PerformLayout();
             this.panel4.ResumeLayout(false);

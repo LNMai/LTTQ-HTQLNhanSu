@@ -14,97 +14,97 @@ namespace QUANLYNHANSU.DAL
     {
         public DataTable LayDanhSach()
         {
-            using (SqlDataAdapter da = new SqlDataAdapter(
+            string sql =
                 "SELECT nv.MaNV, kt.MaKhenThuong, kt.NoiDung, nv.NgayKhenThuong, kt.TienKhenThuong " +
                 "FROM Khen_NhanVien nv " +
-                "JOIN KhenThuong kt ON nv.MaKhenThuong = kt.MaKhenThuong", conn))
+                "JOIN KhenThuong kt ON nv.MaKhenThuong = kt.MaKhenThuong";
+
+            using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+            using (SqlDataAdapter da = new SqlDataAdapter(sql, con))
             {
                 DataTable dt = new DataTable();
                 da.Fill(dt);
                 return dt;
             }
         }
-        public DataTable LayKhenThuonhTheoNV(string maNV)
+        public DataTable LayKhenThuongTheoNV(string maNV)
         {
             string sql = "SELECT * FROM Khen_NhanVien WHERE MaNV = @MaNV";
-            SqlDataAdapter da = new SqlDataAdapter(sql, conn);
-            da.SelectCommand.Parameters.AddWithValue("@MaNV", maNV);
+            using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(sql, con))
+            {
+                cmd.Parameters.AddWithValue("@MaNV", maNV);
 
-            DataTable dt = new DataTable();
-            da.Fill(dt);
-            return dt;
+                DataTable dt = new DataTable();
+                using (SqlDataAdapter da = new SqlDataAdapter(cmd))
+                {
+                    da.Fill(dt);
+                }
+                return dt;
+            }
         }
         public string LayMaKhenThuongLonNhat()
         {
             string sql = "SELECT MAX(MaKhenThuong) FROM KhenThuong";
-            using (SqlCommand cmd = new SqlCommand(sql, conn))
+            using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(sql, con))
             {
-                if (conn.State != ConnectionState.Open)
-                    conn.Open();
-
+                con.Open();
                 var result = cmd.ExecuteScalar();
                 return result == DBNull.Value ? null : result.ToString();
             }
         }
         public DataTable GetKhenThuongByMaNV_ThangNam(string maNV, int thang, int nam)
         {
-            DataTable dt = new DataTable();
-            try
+            string sql = @"
+                    SELECT kt.MaKhenThuong, kt.NoiDung, kt.TienKhenThuong, knv.NgayKhenThuong
+                    FROM KhenThuong kt
+                    INNER JOIN Khen_NhanVien knv ON kt.MaKhenThuong = knv.MaKhenThuong
+                    WHERE knv.MaNV = @MaNV 
+                      AND MONTH(knv.NgayKhenThuong) = @Thang
+                      AND YEAR(knv.NgayKhenThuong) = @Nam";
+
+            // Mở kết nối trước khi dùng SqlCommand
+            using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(sql, con))
             {
-                string query = @"
-            SELECT kt.MaKhenThuong, kt.NoiDung, kt.TienKhenThuong, knv.NgayKhenThuong
-            FROM KhenThuong kt
-            INNER JOIN Khen_NhanVien knv ON kt.MaKhenThuong = knv.MaKhenThuong
-            WHERE knv.MaNV = @MaNV 
-              AND MONTH(knv.NgayKhenThuong) = @Thang
-              AND YEAR(knv.NgayKhenThuong) = @Nam";
+                cmd.Parameters.AddWithValue("@MaNV", maNV);
+                cmd.Parameters.AddWithValue("@Thang", thang);
+                cmd.Parameters.AddWithValue("@Nam", nam);
 
-                // Mở kết nối trước khi dùng SqlCommand
-                if (conn.State != ConnectionState.Open)
-                    conn.Open();
-
-                using (SqlCommand cmd = new SqlCommand(query, conn))
+                DataTable dt = new DataTable();
+                using (SqlDataAdapter da = new SqlDataAdapter(cmd))
                 {
-                    cmd.Parameters.Add("@MaNV", SqlDbType.NVarChar).Value = maNV;
-                    cmd.Parameters.Add("@Thang", SqlDbType.Int).Value = thang;
-                    cmd.Parameters.Add("@Nam", SqlDbType.Int).Value = nam;
-
-                    SqlDataAdapter da = new SqlDataAdapter(cmd);
                     da.Fill(dt);
                 }
-
-                conn.Close();
+                return dt;
             }
-            catch (Exception ex)
-            {
-                if (conn.State == ConnectionState.Open) conn.Close();
-                MessageBox.Show("Lỗi lấy khen thưởng theo tháng/năm: " + ex.Message);
-            }
-            return dt;
         }
+        
 
 
 
         public bool ThemKLNV(string maKT, string maNV, DateTime ngayKT)
         {
+            string sql = "INSERT INTO Khen_NhanVien(MaKhenThuong, MaNV, NgayKhenThuong) " +
+                         "VALUES(@MaKhenThuong, @MaNV, @NgayKhenThuong)";
+
             try
             {
-                using (SqlCommand cmd = new SqlCommand(
-                    "INSERT INTO Khen_NhanVien(MaKhenThuong, MaNV, NgayKhenThuong) VALUES(@MaKhenThuong, @MaNV, @NgayKhenThuong)", conn))
+                using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+                using (SqlCommand cmd = new SqlCommand(sql, con))
                 {
                     cmd.Parameters.AddWithValue("@MaKhenThuong", maKT);
                     cmd.Parameters.AddWithValue("@MaNV", maNV);
                     cmd.Parameters.AddWithValue("@NgayKhenThuong", ngayKT);
-                    conn.Open();
+
+                    con.Open();
                     cmd.ExecuteNonQuery();
-                    conn.Close();
                 }
                 return true;
             }
             catch (Exception ex)
             {
-                if (conn.State == ConnectionState.Open) conn.Close();
-                conn.Close();
                 MessageBox.Show("Lỗi thêm chi tiết: " + ex.Message);
                 return false;
             }
@@ -113,48 +113,67 @@ namespace QUANLYNHANSU.DAL
         public void Xoa(string maKT, string maNV)
         {
             string sql = "DELETE FROM Khen_NhanVien WHERE MaKhenThuong = @MaKhenThuong AND MaNV = @MaNV";
-            SqlCommand cmd = new SqlCommand(sql, conn);
-            cmd.Parameters.AddWithValue("@MaKhenThuong", maKT);
-            cmd.Parameters.AddWithValue("@MaNV", maNV);
-            conn.Open();
-            cmd.ExecuteNonQuery();
-            conn.Close();
+            using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(sql, con))
+            {
+                cmd.Parameters.AddWithValue("@MaKhenThuong", maKT);
+                cmd.Parameters.AddWithValue("@MaNV", maNV);
+
+                con.Open();
+                cmd.ExecuteNonQuery();
+            }
+        }
+        public void Xoa(string maNV)
+        {
+            string sql = "DELETE FROM Khen_NhanVien WHERE MaNV = @MaNV";
+            using (SqlConnection connection = new SqlConnection(conn.ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(sql, connection))
+            {
+                cmd.Parameters.AddWithValue("@MaNV", maNV);
+
+                connection.Open();
+                cmd.ExecuteNonQuery();
+            }
         }
 
         public bool SuaChiTiet(string maKT, string maNV, DateTime ngayMoi)
         {
+            string sql = "UPDATE Khen_NhanVien SET NgayKhenThuong=@NgayMoi " +
+                         "WHERE MaKhenThuong=@MaKhenThuong AND MaNV=@MaNV";
+
             try
             {
-                using (SqlCommand cmd = new SqlCommand(
-                    "UPDATE Khen_NhanVien SET NgayKhenThuong=@NgayMoi " +
-                    "WHERE MaKhenThuong=@MaKhenThuong AND MaNV=@MaNV", conn))
+                using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+                using (SqlCommand cmd = new SqlCommand(sql, con))
                 {
                     cmd.Parameters.AddWithValue("@NgayMoi", ngayMoi);
                     cmd.Parameters.AddWithValue("@MaKhenThuong", maKT);
                     cmd.Parameters.AddWithValue("@MaNV", maNV);
 
-                    conn.Open();
+                    con.Open();
                     cmd.ExecuteNonQuery();
-                    conn.Close();
                 }
                 return true;
             }
             catch (Exception ex)
             {
-                if (conn.State == ConnectionState.Open) conn.Close();
                 MessageBox.Show("Lỗi cập nhật chi tiết: " + ex.Message);
                 return false;
             }
         }
         public bool TonTaiKhenNhanVien(string maKT, string maNV)
         {
-            using (SqlCommand cmd = new SqlCommand("SELECT COUNT(*) FROM Khen_NhanVien WHERE MaKhenThuong = @MaKT AND MaNV = @MaNV", conn))
+            string sql = "SELECT COUNT(*) FROM Khen_NhanVien " +
+                         "WHERE MaKhenThuong=@MaKT AND MaNV=@MaNV";
+
+            using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(sql, con))
             {
                 cmd.Parameters.AddWithValue("@MaKT", maKT);
                 cmd.Parameters.AddWithValue("@MaNV", maNV);
-                conn.Open();
+
+                con.Open();
                 int count = (int)cmd.ExecuteScalar();
-                conn.Close();
                 return count > 0;
             }
         }

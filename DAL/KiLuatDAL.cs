@@ -1,4 +1,5 @@
-﻿using System;
+﻿using QUANLYNHANSU.Models;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
@@ -13,7 +14,8 @@ namespace QUANLYNHANSU.DAL
     {
         public DataTable LayDanhSachKiLuat()
         {
-            using (SqlDataAdapter da = new SqlDataAdapter("SELECT * FROM KiLuat", conn))
+            using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+            using (SqlDataAdapter da = new SqlDataAdapter("SELECT * FROM KiLuat", con))
             {
                 DataTable dt = new DataTable();
                 da.Fill(dt);
@@ -22,85 +24,92 @@ namespace QUANLYNHANSU.DAL
         }
         public bool Them(string maKiLuat, string noiDung, decimal tienPhat)
         {
+            string sql = "INSERT INTO KiLuat(MaKiLuat, NoiDung, TienPhat) VALUES(@MaKiLuat, @NoiDung, @TienPhat)";
             try
             {
-                using (SqlCommand cmd = new SqlCommand(
-                    "INSERT INTO KiLuat(MaKiLuat, NoiDung, TienPhat) VALUES(@MaKiLuat, @NoiDung, @TienPhat)", conn))
+                using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+                using (SqlCommand cmd = new SqlCommand(sql, con))
                 {
                     cmd.Parameters.AddWithValue("@MaKiLuat", maKiLuat);
                     cmd.Parameters.AddWithValue("@NoiDung", noiDung);
                     cmd.Parameters.AddWithValue("@TienPhat", tienPhat);
 
-                    conn.Open();
+                    con.Open();
                     cmd.ExecuteNonQuery();
-                    conn.Close();
                 }
                 return true;
             }
             catch (Exception ex)
             {
-                if (conn.State == ConnectionState.Open) conn.Close();
-                MessageBox.Show("Lỗi thêm dữ liệu: " + ex.Message);
+                MessageBox.Show("Lỗi thêm kỷ luật: " + ex.Message);
                 return false;
             }
         }
 
 
-        public bool  Sua(string ma, string noiDung, decimal soTien)
+        public bool  Sua(string maKiLuat, string noiDung, decimal soTien)
         {
+            string sql = "UPDATE KiLuat SET NoiDung=@NoiDung, TienPhat=@TienPhat WHERE MaKiLuat=@MaKiLuat";
             try
             {
-                using (SqlCommand cmd = new SqlCommand(
-                    "UPDATE KiLuat SET NoiDung=@NoiDung, TienPhat=@TienPhat WHERE MaKiLuat=@MaKiLuat", conn))
+                using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+                using (SqlCommand cmd = new SqlCommand(sql, con))
                 {
-                    cmd.Parameters.AddWithValue("@MaKiLuat", ma);
+                    cmd.Parameters.AddWithValue("@MaKiLuat", maKiLuat);
                     cmd.Parameters.AddWithValue("@NoiDung", noiDung);
                     cmd.Parameters.AddWithValue("@TienPhat", soTien);
 
-                    conn.Open();
+                    con.Open();
                     cmd.ExecuteNonQuery();
-                    conn.Close();
                 }
                 return true;
             }
             catch (Exception ex)
             {
-                if (conn.State == ConnectionState.Open) conn.Close();
-                MessageBox.Show("Lỗi cập nhật: " + ex.Message);
+                MessageBox.Show("Lỗi cập nhật kỷ luật: " + ex.Message);
                 return false;
-
             }
         }
 
-        public bool Xoa(string ma)
+        public bool Xoa(string maKiLuat)
         {
+            string sql = "DELETE FROM KiLuat WHERE MaKiLuat=@MaKiLuat";
             try
             {
-                using (SqlCommand cmd = new SqlCommand("DELETE FROM KiLuat WHERE MaKiLuat=@MaKiLuat", conn))
+                using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+                using (SqlCommand cmd = new SqlCommand(sql, con))
                 {
-                    cmd.Parameters.AddWithValue("@MaKiLuat", ma);
-                    conn.Open();
+                    cmd.Parameters.AddWithValue("@MaKiLuat", maKiLuat);
+
+                    con.Open();
                     cmd.ExecuteNonQuery();
-                    conn.Close();
                 }
                 return true;
             }
             catch (Exception ex)
             {
-                if (conn.State == ConnectionState.Open) conn.Close();
-                MessageBox.Show("Lỗi xóa: " + ex.Message);
+                MessageBox.Show("Lỗi xóa kỷ luật: " + ex.Message);
                 return false;
             }
         }
         public bool TonTaiMaKiLuat(string maKiLuat)
         {
-            using (SqlCommand cmd = new SqlCommand("SELECT COUNT(*) FROM KiLuat WHERE MaKiLuat = @MaKiLuat", conn))
+            string sql = "SELECT COUNT(*) FROM KiLuat WHERE MaKiLuat = @MaKiLuat";
+            try
             {
-                cmd.Parameters.AddWithValue("@MaKiLuat", maKiLuat);
-                conn.Open();
-                int count = (int)cmd.ExecuteScalar();
-                conn.Close();
-                return count > 0;
+                using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+                using (SqlCommand cmd = new SqlCommand(sql, con))
+                {
+                    cmd.Parameters.AddWithValue("@MaKiLuat", maKiLuat);
+                    con.Open();
+                    int count = (int)cmd.ExecuteScalar();
+                    return count > 0;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi kiểm tra tồn tại kỷ luật: " + ex.Message);
+                return false;
             }
         }
 

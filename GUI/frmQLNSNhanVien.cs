@@ -202,15 +202,28 @@ namespace QUANLYNHANSU.GUI
                     MessageBox.Show("Vui lòng chọn nhân viên để xóa!");
                     return;
                 }
-
-                if (MessageBox.Show($"Bạn có chắc muốn xóa nhân viên {maNV} không?", "Xác nhận", MessageBoxButtons.YesNo) == DialogResult.Yes)
+                if (bll.KiemTraDuLieuLienQuan(maNV))
+                {
+                    if (MessageBox.Show($"Xóa tất cả thông tin về hợp đồng, bảng công, bảng lương của nhân viên {maNV}. Bạn có chắc muốn xóa không? ",
+                        "Xác nhận", MessageBoxButtons.YesNo) == DialogResult.Yes)
+                    {
+                        bll.Xoa(maNV);
+                        MessageBox.Show("Đã xóa thành công!");
+                    }
+                    else
+                    {
+                        return;
+                    }
+                }
+                else if (MessageBox.Show($"Bạn có chắc muốn xóa nhân viên {maNV} không? ", "Xác nhận", MessageBoxButtons.YesNo) == DialogResult.Yes)
                 {
                     bll.Xoa(maNV);
-                    HienThiDanhSach();
-                    ClearForm();
-                    btnLuu.Enabled = false;
                     MessageBox.Show("Đã xóa thành công!");
                 }
+                HienThiDanhSach();
+                ClearForm();
+                btnLuu.Enabled = false;
+
             }
             catch (Exception ex)
             {

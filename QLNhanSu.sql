@@ -1,4 +1,10 @@
-﻿----------Mới----------------
+﻿
+
+
+
+
+
+----------Mới----------------
 select * from NhanVien
 -- =========================================
 -- DATABASE
@@ -254,7 +260,7 @@ GO
 
 
 
-select * from TaiKhoan
+select * from HopDong
 insert into TaiKhoan values('TK02', 'staff', '123', 'NV03', N'Người dùng')
 --create database QLNhanSu
 --use QLNhanSu

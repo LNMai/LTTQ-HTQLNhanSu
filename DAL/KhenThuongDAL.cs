@@ -1,4 +1,5 @@
-﻿using System;
+﻿using QUANLYNHANSU.Models;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
@@ -13,7 +14,9 @@ namespace QUANLYNHANSU.DAL
     {
         public DataTable LayDanhSachKhenThuong()
         {
-            using (SqlDataAdapter da = new SqlDataAdapter("SELECT * FROM KhenThuong", conn))
+            string sql = "SELECT * FROM KhenThuong";
+            using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+            using (SqlDataAdapter da = new SqlDataAdapter(sql, con))
             {
                 DataTable dt = new DataTable();
                 da.Fill(dt);
@@ -22,25 +25,24 @@ namespace QUANLYNHANSU.DAL
         }
         public bool Them(string maKhenThuong, string noiDung, decimal tienKhenThuong)
         {
+            string sql = "INSERT INTO KhenThuong(MaKhenThuong, NoiDung, TienKhenThuong) VALUES(@MaKhenThuong, @NoiDung, @TienKhenThuong)";
             try
             {
-                using (SqlCommand cmd = new SqlCommand(
-                    "INSERT INTO KhenThuong(MaKhenThuong, NoiDung, TienKhenThuong) VALUES(@MaKhenThuong, @NoiDung, @TienKhenThuong)", conn))
+                using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+                using (SqlCommand cmd = new SqlCommand(sql, con))
                 {
                     cmd.Parameters.AddWithValue("@MaKhenThuong", maKhenThuong);
                     cmd.Parameters.AddWithValue("@NoiDung", noiDung);
                     cmd.Parameters.AddWithValue("@TienKhenThuong", tienKhenThuong);
 
-                    conn.Open();
+                    con.Open();
                     cmd.ExecuteNonQuery();
-                    conn.Close();
                 }
                 return true;
             }
             catch (Exception ex)
             {
-                if (conn.State == ConnectionState.Open) conn.Close();
-                MessageBox.Show("Lỗi thêm dữ liệu: " + ex.Message);
+                MessageBox.Show("Lỗi khi thêm: " + ex.Message);
                 return false;
             }
         }
@@ -48,58 +50,61 @@ namespace QUANLYNHANSU.DAL
 
         public bool Sua(string maKhenThuong, string noiDung, decimal soTien)
         {
+            string sql = "UPDATE KhenThuong SET NoiDung=@NoiDung, TienKhenThuong=@TienKhenThuong WHERE MaKhenThuong=@MaKhenThuong";
+
             try
             {
-                using (SqlCommand cmd = new SqlCommand(
-                    "UPDATE KhenThuong SET NoiDung=@NoiDung, TienKhenThuong=@TienKhenThuong WHERE MaKhenThuong=@MaKhenThuong", conn))
+                using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+                using (SqlCommand cmd = new SqlCommand(sql, con))
                 {
                     cmd.Parameters.AddWithValue("@MaKhenThuong", maKhenThuong);
                     cmd.Parameters.AddWithValue("@NoiDung", noiDung);
                     cmd.Parameters.AddWithValue("@TienKhenThuong", soTien);
 
-                    conn.Open();
+                    con.Open();
                     cmd.ExecuteNonQuery();
-                    conn.Close();
                 }
                 return true;
             }
             catch (Exception ex)
             {
-                if (conn.State == ConnectionState.Open) conn.Close();
                 MessageBox.Show("Lỗi cập nhật: " + ex.Message);
                 return false;
-
             }
         }
 
         public bool Xoa(string maKhenThuong)
         {
+            string sql = "DELETE FROM KhenThuong WHERE MaKhenThuong=@MaKhenThuong";
+
             try
             {
-                using (SqlCommand cmd = new SqlCommand("DELETE FROM KhenThuong WHERE MaKhenThuong=@MaKhenThuong", conn))
+                using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+                using (SqlCommand cmd = new SqlCommand(sql, con))
                 {
                     cmd.Parameters.AddWithValue("@MaKhenThuong", maKhenThuong);
-                    conn.Open();
+
+                    con.Open();
                     cmd.ExecuteNonQuery();
-                    conn.Close();
                 }
                 return true;
             }
             catch (Exception ex)
             {
-                if (conn.State == ConnectionState.Open) conn.Close();
                 MessageBox.Show("Lỗi xóa: " + ex.Message);
                 return false;
             }
         }
         public bool TonTaiMaKhenThuong(string maKhenThuong)
         {
-            using (SqlCommand cmd = new SqlCommand("SELECT COUNT(*) FROM KhenThuong WHERE MaKhenThuong = @MaKhenThuong", conn))
+            string sql = "SELECT COUNT(*) FROM KhenThuong WHERE MaKhenThuong = @MaKhenThuong";
+            using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(sql, con))
             {
                 cmd.Parameters.AddWithValue("@MaKhenThuong", maKhenThuong);
-                conn.Open();
+
+                con.Open();
                 int count = (int)cmd.ExecuteScalar();
-                conn.Close();
                 return count > 0;
             }
         }

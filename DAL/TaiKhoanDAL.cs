@@ -173,6 +173,20 @@ namespace QUANLYNHANSU.DAL
                 throw new Exception("Lỗi khi xóa tài khoản: " + ex.Message);
             }
         }
+        public void XoaTheoNV(string maNV)
+        {
+            string sql = "DELETE FROM TaiKhoan WHERE MaNV = @MaNV";
+
+            using (SqlConnection connection = new SqlConnection(conn.ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(sql, connection))
+            {
+                cmd.Parameters.AddWithValue("@MaNV", maNV);
+
+                connection.Open();
+                cmd.ExecuteNonQuery();
+            }
+        }
+
         //Kiểm tra 
         public DataRow KiemTraDangNhap(string tenDangNhap, string matKhau)
         {
