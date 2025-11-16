@@ -2,6 +2,8 @@
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Text;
+using System.Windows.Forms;
 
 namespace QUANLYNHANSU.DAL
 {
@@ -69,25 +71,55 @@ namespace QUANLYNHANSU.DAL
         }
 
         //Kiẻmtra
-        public bool KiemTraTonTai(string cot, string giaTri)
-        {
-            string[] allowedColumns = { "MaNV", "SDT", "CCCD", "Email" };
-            if (!allowedColumns.Contains(cot))
-                throw new ArgumentException("Cột không hợp lệ.");
+        //public bool KiemTraTonTai(string cot, string giaTri)
+        //{
+        //    string[] allowedColumns = { "MaNV", "SDT", "CCCD", "Email" };
+        //    if (!allowedColumns.Contains(cot))
+        //        throw new ArgumentException("Cột không hợp lệ.");
 
-            string sql = $"SELECT COUNT(1) FROM NhanVien WHERE {cot} = @GiaTri";
+        //    string sql = $"SELECT COUNT(1) FROM NhanVien WHERE {cot} = @GiaTri";
+
+        //    using (SqlCommand cmd = new SqlCommand(sql, conn))
+        //    {
+        //        cmd.Parameters.Add("@GiaTri", SqlDbType.NVarChar, 50).Value = giaTri;
+
+        //        if (conn.State != ConnectionState.Open)
+        //            conn.Open();
+
+        //        int count = (int)cmd.ExecuteScalar();
+        //        return count > 0;
+        //    }
+
+        //}
+        public bool KiemTraTonTai(string column, string value)
+        {
+            string col = null;
+
+            if (column == "SDT")
+                col = "SDT";
+            else if (column == "CCCD")
+                col = "CCCD";
+            else if (column == "Email")
+                col = "Email";
+            else if (column == "SoBaoHiemXaHoi")
+                col = "SoBaoHiemXaHoi";
+            else
+                throw new Exception("Tên cột không hợp lệ!");
+
+            string sql = "SELECT COUNT(*) FROM NhanVien WHERE " + col + " = @Value";
 
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
-                cmd.Parameters.Add("@GiaTri", SqlDbType.NVarChar, 50).Value = giaTri;
+                cmd.Parameters.AddWithValue("@Value", value);
 
-                if (conn.State != ConnectionState.Open)
+                if (conn.State == ConnectionState.Closed)
                     conn.Open();
 
                 int count = (int)cmd.ExecuteScalar();
+                conn.Close();
+
                 return count > 0;
             }
-
         }
 
 
@@ -127,47 +159,50 @@ namespace QUANLYNHANSU.DAL
                                       MaPhongBan, MaTrinhDo, ChucVu, SoBaoHiemXaHoi, MucDong, SoTaiKhoan)
                 VALUES (@Ma, @Ten, @GT, @NgaySinh, @SDT, @CCCD, @DiaChi, @Email, @TrangThai, 
                         @Phong, @TrinhDo, @ChucVu, @SoBH, @MucDong, @STK)";
-            //try
-            //{
-            //    using (SqlCommand cmd = new SqlCommand(sql, conn))
-            //    {
-            using (SqlConnection con = new SqlConnection(conn.ConnectionString))
-            using (SqlCommand cmd = new SqlCommand(sql, con))
+            try
             {
-                cmd.Parameters.Add("@Ma", SqlDbType.VarChar, 10).Value = ma.Trim();
-                cmd.Parameters.Add("@Ten", SqlDbType.NVarChar, 100).Value = ten;
-                cmd.Parameters.Add("@GT", SqlDbType.Bit).Value = gioiTinh;
-                cmd.Parameters.Add("@NgaySinh", SqlDbType.Date).Value = ngaySinh;
-                cmd.Parameters.Add("@SDT", SqlDbType.VarChar, 15).Value = sdt;
-                cmd.Parameters.Add("@CCCD", SqlDbType.VarChar, 12).Value = cccd;
-                cmd.Parameters.Add("@DiaChi", SqlDbType.NVarChar, 200).Value = diaChi;
-                cmd.Parameters.Add("@Email", SqlDbType.NVarChar, 100).Value = email;
-                cmd.Parameters.Add("@TrangThai", SqlDbType.NVarChar, 50).Value = trangThai;
-                cmd.Parameters.Add("@Phong", SqlDbType.VarChar, 10).Value = maPhong;
-                cmd.Parameters.Add("@TrinhDo", SqlDbType.VarChar, 10).Value = maTrinhDo;
-                cmd.Parameters.Add("@ChucVu", SqlDbType.NVarChar, 50).Value = chucVu;
-                cmd.Parameters.Add("@SoBH", SqlDbType.VarChar, 20).Value = soBH;
+                using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+                using (SqlCommand cmd = new SqlCommand(sql, con))
+                {
+                    cmd.Parameters.Add("@Ma", SqlDbType.VarChar, 10).Value = ma.Trim();
+                    cmd.Parameters.Add("@Ten", SqlDbType.NVarChar, 100).Value = ten;
+                    cmd.Parameters.Add("@GT", SqlDbType.Bit).Value = gioiTinh;
+                    cmd.Parameters.Add("@NgaySinh", SqlDbType.Date).Value = ngaySinh;
+                    cmd.Parameters.Add("@SDT", SqlDbType.VarChar, 15).Value = sdt;
+                    cmd.Parameters.Add("@CCCD", SqlDbType.VarChar, 12).Value = cccd;
+                    cmd.Parameters.Add("@DiaChi", SqlDbType.NVarChar, 200).Value = diaChi;
+                    cmd.Parameters.Add("@Email", SqlDbType.NVarChar, 100).Value = email;
+                    cmd.Parameters.Add("@TrangThai", SqlDbType.NVarChar, 50).Value = trangThai;
+                    cmd.Parameters.Add("@Phong", SqlDbType.VarChar, 10).Value = maPhong;
+                    cmd.Parameters.Add("@TrinhDo", SqlDbType.VarChar, 10).Value = maTrinhDo;
+                    cmd.Parameters.Add("@ChucVu", SqlDbType.NVarChar, 50).Value = chucVu;
+                    cmd.Parameters.Add("@SoBH", SqlDbType.VarChar, 20).Value = soBH;
 
-                var paramMucDong = cmd.Parameters.Add("@MucDong", SqlDbType.Decimal);
-                paramMucDong.Precision = 18;
-                paramMucDong.Scale = 2;
-                paramMucDong.Value = mucDong;
+                    var paramMucDong = cmd.Parameters.Add("@MucDong", SqlDbType.Decimal);
+                    paramMucDong.Precision = 18;
+                    paramMucDong.Scale = 2;
+                    paramMucDong.Value = mucDong;
 
-                cmd.Parameters.Add("@STK", SqlDbType.VarChar, 20).Value = stk;
+                    cmd.Parameters.Add("@STK", SqlDbType.VarChar, 20).Value = stk;
 
-                con.Open();
-                cmd.ExecuteNonQuery();
+                    con.Open();
+                    cmd.ExecuteNonQuery();
+                }
             }
-                //}
-                //catch (Exception ex)
-                //{
-                //    throw new Exception("Lỗi khi thêm nhân viên: " + ex.Message);
-                //}
-                //finally
-                //{
-                //    conn.Close();
-                //}
+            catch (SqlException ex)
+            {
+                // In ra toàn bộ lỗi chi tiết
+                StringBuilder sb = new StringBuilder();
+                sb.AppendLine("Lỗi SQL:");
+
+                foreach (SqlError err in ex.Errors)
+                {
+                    sb.AppendLine($"- {err.Message}");
+                }
+
+                MessageBox.Show(sb.ToString(), "Lỗi chèn dữ liệu", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
 
         public void Sua(
             string ma, string ten, bool gioiTinh, DateTime ngaySinh, string sdt, string cccd,

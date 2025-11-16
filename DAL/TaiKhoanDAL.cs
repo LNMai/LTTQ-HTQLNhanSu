@@ -105,9 +105,10 @@ namespace QUANLYNHANSU.DAL
 
 
         //Thêm, sửa, xóa
-        public bool Them(string maNguoiDung, string tenDangNhap, string matKhau, string maNV, string vaiTro)
+        public bool Them(string maNguoiDung, string maNV, string tenDangNhap, string matKhau,  string vaiTro)
         {
-            string sql = "INSERT INTO TaiKhoan VALUES(@MaNguoiDung,@MaNV, @TenDangNhap, @MatKhau, @VaiTro)";
+            string sql = "INSERT INTO TaiKhoan (MaNguoiDung, MaNV, TenDangNhap, MatKhau, VaiTro) " +
+                "VALUES(@MaNguoiDung, @MaNV, @TenDangNhap, @MatKhau, @VaiTro)";
             try
             {
                 using (SqlConnection con = new SqlConnection(conn.ConnectionString))

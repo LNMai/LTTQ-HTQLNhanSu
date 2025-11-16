@@ -48,9 +48,9 @@ namespace QUANLYNHANSU.BLL
             return dal.KiemTraTonTaiTenDangNhap(tenDangNhap, maNguoiDungHienTai);
         }
         //
-        public void Them(string maND, string tenDN, string matKhau, string maNV, string vaiTro)
+        public void Them(string maND, string maNV, string tenDN, string matKhau, string vaiTro)
         {
-            dal.Them(maND, tenDN, matKhau, maNV, vaiTro);
+            dal.Them(maND, maNV, tenDN, matKhau,  vaiTro);
         }
 
         public void CapNhat(string maND, string tenDN, string matKhau, string maNV, string vaiTro)
