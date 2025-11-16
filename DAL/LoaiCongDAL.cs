@@ -30,14 +30,21 @@ namespace QUANLYNHANSU.DAL
 
         public bool KiemTraTonTai(string maLoaiCong)
         {
-            string sql = "SELECT COUNT(*) FROM LoaiCong WHERE MaLoaiCong = @Ma";
-            SqlCommand cmd = new SqlCommand(sql, conn);
-            cmd.Parameters.AddWithValue("@Ma", maLoaiCong);
-            conn.Open();
-            int count = (int)cmd.ExecuteScalar();
-            conn.Close();
-            return count > 0;
+            if (string.IsNullOrEmpty(maLoaiCong))
+                return false; // hoặc throw exception nếu muốn
+
+            string sql = "SELECT COUNT(*) FROM LoaiCong WHERE MaLoaiCong = @MaLoaiCong";
+            using (SqlCommand cmd = new SqlCommand(sql, conn))
+            {
+                cmd.Parameters.Add("@MaLoaiCong", SqlDbType.NVarChar).Value = maLoaiCong.Trim();
+                if (conn.State != ConnectionState.Open)
+                    conn.Open();
+                int count = (int)cmd.ExecuteScalar();
+                conn.Close();
+                return count > 0;
+            }
         }
+
 
         public void Sua(string ma, string ten, decimal heSo)
         {

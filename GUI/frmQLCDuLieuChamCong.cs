@@ -136,6 +136,7 @@ namespace QUANLYNHANSU.GUI
 
         private void btnLuu_Click(object sender, EventArgs e)
         {
+            if (!ValidateChamCong()) return;
             string maNV = txtMaNV.Text.Trim();
             string maLoai = cbLoaiCong.SelectedValue?.ToString();
 
@@ -189,6 +190,68 @@ namespace QUANLYNHANSU.GUI
             btnSua.Enabled = true;
             btnXoa.Enabled = true;
         }
+        private bool ValidateChamCong()
+        {
+            ePLoiValidate.Clear();
+            bool ok = true;
+
+            string maNV = txtMaNV.Text.Trim();
+            string loaiCong = cbLoaiCong.Text.Trim();
+            DateTime? ngayCham = dtpNgayChamCong.Value;
+            TimeSpan gioVao = dtpGioVao.Value.TimeOfDay;
+            TimeSpan gioRa = dtpGioRa.Value.TimeOfDay;
+
+            // Mã nhân viên không được trống và tồn tại
+            if (string.IsNullOrEmpty(maNV))
+            {
+                ePLoiValidate.SetError(txtMaNV, "Mã nhân viên không được để trống!");
+                ok = false;
+            }
+            else if (!lcnvBll.KiemTraNhanVienTonTai(maNV))
+            {
+                ePLoiValidate.SetError(txtMaNV, "Nhân viên này chưa tồn tại!");
+                ok = false;
+            }
+
+            // Loại công không được trống và tồn tại
+            if (string.IsNullOrEmpty(loaiCong))
+            {
+                ePLoiValidate.SetError(cbLoaiCong, "Loại công không được để trống!");
+                ok = false;
+            }
+            else if (!lcBll.KiemTraTonTai(cbLoaiCong.SelectedValue?.ToString()))
+            {
+                ePLoiValidate.SetError(cbLoaiCong, "Loại công này không tồn tại!");
+                ok = false;
+            }
+
+            // Ngày chấm không được trống
+            if (ngayCham == null)
+            {
+                ePLoiValidate.SetError(dtpNgayChamCong, "Ngày chấm công không được để trống!");
+                ok = false;
+            }
+
+            // Giờ vào/ra không được trống và giờ ra > giờ vào
+            if (gioVao == null)
+            {
+                ePLoiValidate.SetError(dtpGioVao, "Giờ vào không được để trống!");
+                ok = false;
+            }
+            if (gioRa == null)
+            {
+                ePLoiValidate.SetError(dtpGioRa, "Giờ ra không được để trống!");
+                ok = false;
+            }
+            else if (gioRa <= gioVao)
+            {
+                ePLoiValidate.SetError(dtpGioRa, "Giờ ra phải lớn hơn giờ vào!");
+                ok = false;
+            }
+
+            return ok;
+        }
+
 
         private void btnXuatExcel_Click(object sender, EventArgs e)
         {

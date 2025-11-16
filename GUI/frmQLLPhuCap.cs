@@ -140,6 +140,7 @@ namespace QUANLYNHANSU.GUI
         }
         private void btnLuuPC_Click(object sender, EventArgs e)
         {
+            if (!ValidatePhuCap()) return;
             try
             {
                 if (string.IsNullOrWhiteSpace(txtMaPC.Text) || string.IsNullOrWhiteSpace(txtTenPC.Text) || string.IsNullOrWhiteSpace(txtTienPC.Text))
@@ -294,6 +295,7 @@ namespace QUANLYNHANSU.GUI
 
         private void btnLuuPCNV_Click(object sender, EventArgs e)
         {
+            if (!validatePCNV()) return;
             try
             {
                 string maNV = txtMaNV.Text.Trim();
@@ -348,6 +350,67 @@ namespace QUANLYNHANSU.GUI
                     MessageBox.Show("Lỗi khi xóa: " + ex.Message);
                 }
             }
+        }
+        private bool ValidatePhuCap()
+        {
+            ePLoiValidate.Clear(); // giả sử bạn có ErrorProvider tên errorProvider1
+            bool ok = true;
+
+            // Validate Mã phụ cấp
+            if (string.IsNullOrWhiteSpace(txtMaPC.Text))
+            {
+                ePLoiValidate.SetError(txtMaPC, "Mã phụ cấp không được để trống!");
+                ok = false;
+            }
+
+            // Validate Tên phụ cấp
+            if (string.IsNullOrWhiteSpace(txtTenPC.Text))
+            {
+                ePLoiValidate.SetError(txtTenPC, "Tên phụ cấp không được để trống!");
+                ok = false;
+            }
+
+            // Validate Tiền phụ cấp
+            if (string.IsNullOrWhiteSpace(txtTienPC.Text))
+            {
+                ePLoiValidate.SetError(txtTienPC, "Tiền phụ cấp không được để trống!");
+                ok = false;
+            }
+            else if (!int.TryParse(txtTienPC.Text, out int tien) || tien <= 0)
+            {
+                ePLoiValidate.SetError(txtTienPC, "Tiền phụ cấp phải là số nguyên lớn hơn 0!");
+                ok = false;
+            }
+
+            return ok;
+        }
+        private bool validatePCNV()
+        {
+            ePLoiValidate.Clear(); // giả sử bạn có ErrorProvider tên errorProvider1
+            bool ok = true;
+            string maNV = txtMaNV.Text.Trim();
+            if (string.IsNullOrEmpty(maNV))
+            {
+                ePLoiValidate.SetError(txtMaNV, "Mã nhân viên không được để trống!");
+                ok = false;
+            }
+            else
+            {
+                // Kiểm tra nhân viên tồn tại
+                string hoTen = pcnvbll.LayHoTenNV(maNV); // giả sử BLL trả về null nếu không tồn tại
+                if (string.IsNullOrEmpty(hoTen))
+                {
+                    ePLoiValidate.SetError(txtMaNV, "Nhân viên không tồn tại!");
+                    ok = false;
+                }
+            }
+            string maPC = cbPhuCap.SelectedValue?.ToString();
+            if (string.IsNullOrEmpty(maPC))
+            {
+                ePLoiValidate.SetError(cbPhuCap, "Vui lòng chọn phụ cấp!");
+                ok = false;
+            }
+            return ok;
         }
 
         private void btnThoat_Click(object sender, EventArgs e)

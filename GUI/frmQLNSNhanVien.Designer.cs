@@ -24,6 +24,7 @@
 
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.panel1 = new System.Windows.Forms.Panel();
             this.panel27 = new System.Windows.Forms.Panel();
             this.btnThem = new System.Windows.Forms.Button();
@@ -107,6 +108,7 @@
             this.panel23 = new System.Windows.Forms.Panel();
             this.cbLocTrinhDo = new System.Windows.Forms.ComboBox();
             this.dgvNhanVien = new System.Windows.Forms.DataGridView();
+            this.ePLoiValidate = new System.Windows.Forms.ErrorProvider(this.components);
             this.panel1.SuspendLayout();
             this.panel27.SuspendLayout();
             this.panel2.SuspendLayout();
@@ -136,6 +138,7 @@
             this.panel24.SuspendLayout();
             this.panel23.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvNhanVien)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ePLoiValidate)).BeginInit();
             this.SuspendLayout();
             // 
             // panel1
@@ -997,6 +1000,10 @@
             this.dgvNhanVien.TabIndex = 5;
             this.dgvNhanVien.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvNhanVien_CellClick);
             // 
+            // ePLoiValidate
+            // 
+            this.ePLoiValidate.ContainerControl = this;
+            // 
             // frmQLNSNhanVien
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -1058,6 +1065,7 @@
             this.panel24.ResumeLayout(false);
             this.panel23.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvNhanVien)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ePLoiValidate)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -1147,5 +1155,6 @@
         private System.Windows.Forms.ComboBox cbLocTrangThai;
         private System.Windows.Forms.Panel panel31;
         private System.Windows.Forms.ComboBox cbLocPhongBan;
+        private System.Windows.Forms.ErrorProvider ePLoiValidate;
     }
 }

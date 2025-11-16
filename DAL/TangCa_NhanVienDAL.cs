@@ -74,6 +74,21 @@ namespace QUANLYNHANSU.DAL
                 }
             }
         }
+        public bool KiemTraNhanVienTonTai(string maNV)
+        {
+            string sql = "SELECT COUNT(*) FROM NhanVien WHERE MaNV = @MaNV";
+            using (SqlConnection connection = new SqlConnection(conn.ConnectionString))
+            {
+                using (SqlCommand cmd = new SqlCommand(sql, connection))
+                {
+                    cmd.Parameters.Add("@MaNV", SqlDbType.NVarChar).Value = maNV;
+                    connection.Open();
+                    int count = (int)cmd.ExecuteScalar();
+                    return count > 0; // true nếu nhân viên tồn tại
+                }
+            }
+        }
+
 
         public bool KiemTraTonTai(DateTime ngayTC, string maNV)
         {

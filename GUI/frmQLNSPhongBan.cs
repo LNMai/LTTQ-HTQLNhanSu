@@ -6,6 +6,7 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -63,6 +64,8 @@ namespace QUANLYNHANSU.GUI
             btnLuu.Enabled = true;
             btnSua.Enabled = false;
             btnXoa.Enabled = false;
+            txtMaPB.Text = bll.TaoMaPBTiepTheo();
+
         }
         private void btnSua_Click(object sender, EventArgs e)
         {
@@ -120,6 +123,8 @@ namespace QUANLYNHANSU.GUI
         }
         private void btnLuu_Click(object sender, EventArgs e)
         {
+            if (!ValidatePhongBan())
+                return;
             try
             {
                 string maPB = txtMaPB.Text.Trim();
@@ -201,6 +206,42 @@ namespace QUANLYNHANSU.GUI
             {
                 MessageBox.Show("Lỗi khi hiển thị nhân viên theo phòng ban: " + ex.Message);
             }
+        }
+
+        //-----VALIDATE-----
+        private bool ValidatePhongBan()
+        {
+            ePLoiValidate.Clear();
+            bool ok = true;
+
+            // Mã phòng ban
+            Regex regexMaNV = new Regex(@"^PB\d{2}$");
+            if (!regexMaNV.IsMatch(txtMaPB.Text.Trim()))
+            {
+                ePLoiValidate.SetError(txtMaPB, "Mã phòng ban phải có dạng PB01, PB02 ...");
+                ok = false;
+            }
+
+            // Tên phòng ban
+            if (string.IsNullOrWhiteSpace(txtTenPB.Text))
+            {
+                ePLoiValidate.SetError(txtTenPB, "Tên phòng ban không được để trống!");
+                ok = false;
+            }
+            else if (txtTenPB.Text.Length > 50)
+            {
+                ePLoiValidate.SetError(txtTenPB, "Tên phòng ban không vượt quá 50 ký tự!");
+                ok = false;
+            }
+
+            // Mã trưởng phòng (có thể null)
+            if (!string.IsNullOrWhiteSpace(txtMaTruongPhong.Text) && txtMaTruongPhong.Text.Length > 10)
+            {
+                ePLoiValidate.SetError(txtMaTruongPhong, "Mã trưởng phòng không vượt quá 10 ký tự!");
+                ok = false;
+            }
+
+            return ok;
         }
     }
 }

@@ -138,6 +138,8 @@ namespace QUANLYNHANSU.GUI
         }
         private void btnLuu_Click(object sender, EventArgs e)
         {
+            if (!ValidateHopDong())
+                return;
             try
             {
                 string maHD = txtMaHD.Text.Trim();
@@ -303,5 +305,70 @@ namespace QUANLYNHANSU.GUI
         {
 
         }
+
+        //-----Validate-----
+        private bool ValidateHopDong()
+        {
+            ePLoiValidate.Clear();
+            bool ok = true;
+
+            // Thời hạn
+            if (!string.IsNullOrWhiteSpace(txtThoiHan.Text) && txtThoiHan.Text.Length > 50)
+            {
+                ePLoiValidate.SetError(txtThoiHan, "Thời hạn không vượt quá 50 ký tự!");
+                ok = false;
+            }
+
+            // Ngày bắt đầu
+            if (!dtpNgayBD.Checked)
+            {
+                ePLoiValidate.SetError(dtpNgayBD, "Vui lòng chọn ngày bắt đầu hợp đồng!");
+                ok = false;
+            }
+
+            // Ngày kết thúc
+            if (dtpNgayKT.Checked && dtpNgayKT.Value < dtpNgayBD.Value)
+            {
+                ePLoiValidate.SetError(dtpNgayKT, "Ngày kết thúc phải sau ngày bắt đầu!");
+                ok = false;
+            }
+
+            // Nội dung
+            if (!string.IsNullOrWhiteSpace(txtNoiDung.Text) && txtNoiDung.Text.Length > 300)
+            {
+                ePLoiValidate.SetError(txtNoiDung, "Nội dung không vượt quá 300 ký tự!");
+                ok = false;
+            }
+
+            // Hệ số lương
+            if (!string.IsNullOrWhiteSpace(txtHSLuong.Text))
+            {
+                if (!float.TryParse(txtHSLuong.Text, out float hs) || hs < 0)
+                {
+                    ePLoiValidate.SetError(txtHSLuong, "Hệ số lương phải là số >= 0!");
+                    ok = false;
+                }
+            }
+
+            // Lương cơ bản
+            if (!string.IsNullOrWhiteSpace(txtLuongCoBan.Text))
+            {
+                if (!decimal.TryParse(txtLuongCoBan.Text, out decimal luong) || luong < 0)
+                {
+                    ePLoiValidate.SetError(txtLuongCoBan, "Lương cơ bản phải >= 0!");
+                    ok = false;
+                }
+            }
+
+            // Mã nhân viên (có thể null, nhưng nếu nhập phải <=10 ký tự)
+            if (!string.IsNullOrWhiteSpace(txtMaNV.Text) && txtMaNV.Text.Length > 10)
+            {
+                ePLoiValidate.SetError(txtMaNV, "Mã nhân viên không vượt quá 10 ký tự!");
+                ok = false;
+            }
+
+            return ok;
+        }
+
     }
 }

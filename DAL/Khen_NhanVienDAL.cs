@@ -34,6 +34,18 @@ namespace QUANLYNHANSU.DAL
             da.Fill(dt);
             return dt;
         }
+        public string LayMaKhenThuongLonNhat()
+        {
+            string sql = "SELECT MAX(MaKhenThuong) FROM KhenThuong";
+            using (SqlCommand cmd = new SqlCommand(sql, conn))
+            {
+                if (conn.State != ConnectionState.Open)
+                    conn.Open();
+
+                var result = cmd.ExecuteScalar();
+                return result == DBNull.Value ? null : result.ToString();
+            }
+        }
         public DataTable GetKhenThuongByMaNV_ThangNam(string maNV, int thang, int nam)
         {
             DataTable dt = new DataTable();

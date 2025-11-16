@@ -6,6 +6,7 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -15,6 +16,7 @@ namespace QUANLYNHANSU.GUI
     {
         private KhenThuongBLL ktBLL = new KhenThuongBLL();
         private Khen_NhanVienBLL ktnvBLL = new Khen_NhanVienBLL();
+        private NhanVienBLL nvBLL = new NhanVienBLL();
         private string currentAction = "";
         public frmQLTPKhen()
         {
@@ -143,16 +145,36 @@ namespace QUANLYNHANSU.GUI
                 string noiDung = txtNoiDung.Text.Trim();
                 DateTime ngayKT = dtpNgayKhen.Value;
 
-                decimal tienKT;
-                if (!decimal.TryParse(txtTienKhen.Text.Trim(), out tienKT))
-                {
-                    MessageBox.Show("Tiền khen thưởng không hợp lệ!", "Lỗi");
-                    return;
-                }
 
                 if (string.IsNullOrEmpty(maKT) || string.IsNullOrEmpty(maNV))
                 {
                     MessageBox.Show("Mã khen thưởng và Mã nhân viên không được để trống!", "Cảnh báo");
+                    return;
+                }
+                else if (!nvBLL.KiemTraTonTai("MaNV", txtMaNV.Text.Trim()))
+                {
+                    MessageBox.Show("Không tồn tại nhân viên có mã này!", "Cảnh báo");
+                    return;
+                }
+                if (!dtpNgayKhen.Checked)
+                {
+                    MessageBox.Show("Ngày khen thưởng không được để trống!", "Cảnh báo");
+                    return;
+                }
+                else if (dtpNgayKhen.Value.Date > DateTime.Now.Date)
+                {
+                    MessageBox.Show( "Ngày khen thưởng không được lớn hơn ngày hôm nay!", "Canh bao");
+                    return;
+                }
+                if (string.IsNullOrEmpty(noiDung))
+                {
+                    MessageBox.Show("Noi dung khen thưởng không được để trống!", "Cảnh báo");
+                    return;
+                }
+                decimal tienKT;
+                if (!decimal.TryParse(txtTienKhen.Text.Trim(), out tienKT))
+                {
+                    MessageBox.Show("Tiền khen thưởng không hợp lệ!", "Lỗi");
                     return;
                 }
 
@@ -288,6 +310,60 @@ namespace QUANLYNHANSU.GUI
             {
                 MessageBox.Show("Lỗi khi tải danh sách: " + ex.Message);
             }
+        }
+        //validate
+        private bool ValidateKT()
+        {
+            ePLoiValidate.Clear();
+            bool ok = false;
+            Regex regexMaKT = new Regex(@"^KT\d{4}$");
+            if (string.IsNullOrWhiteSpace(txtMaKT.Text))
+            {
+                ePLoiValidate.SetError(txtMaKT, "Mã khen thưởng không được để trống!");
+                ok = false;
+            }
+            else if (!regexMaKT.IsMatch(txtMaKT.Text.Trim()))
+            {
+                ePLoiValidate.SetError(txtMaKT, "Mã khen thưởng phải có dạng KT0001, KT0002 ...");
+                ok = false;
+            }
+            if (string.IsNullOrWhiteSpace(txtMaNV.Text))
+            {
+                ePLoiValidate.SetError(txtMaNV, "Mã nhân viên không được để trống!");
+                ok = false;
+            }
+            else if (!nvBLL.KiemTraTonTai("MaNV", txtMaNV.Text.Trim()))   
+            {
+                ePLoiValidate.SetError(txtMaNV, "Không tồn tại nhân viên có mã này!");
+                ok = false;
+            }
+            if (dtpNgayKhen.Value.Date > DateTime.Now.Date)
+            {
+                ePLoiValidate.SetError(dtpNgayKhen, "Ngày khen thưởng không được lớn hơn ngày hôm nay!");
+                ok = false;
+            }
+
+            // 4. Validate nội dung
+            if (string.IsNullOrWhiteSpace(txtNoiDung.Text))
+            {
+                ePLoiValidate.SetError(txtNoiDung, "Nội dung không được để trống!");
+                ok = false;
+            }
+
+            // 5. Validate tiền khen thưởng
+            decimal tien;
+            if (!decimal.TryParse(txtTienKhen.Text, out tien))
+            {
+                ePLoiValidate.SetError(txtTienKhen, "Tiền khen thưởng phải là số!");
+                ok = false;
+            }
+            else if (tien < 100000)
+            {
+                ePLoiValidate.SetError(txtTienKhen, "Tiền khen thưởng phải >= 100,000!");
+                ok = false;
+            }
+
+            return ok;
         }
     }
 }

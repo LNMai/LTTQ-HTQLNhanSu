@@ -47,6 +47,50 @@ namespace QUANLYNHANSU.DAL
                 return dt;
             }
         }
+        public bool KiemTraHopDongTonTai(string maNV, DateTime ngayBatDau, DateTime ngayKetThuc, string maHDHienTai = null)
+        {
+            string sql = @"
+                SELECT COUNT(*) 
+                FROM HopDong 
+                WHERE MaNV = @MaNV
+                  AND ((NgayBatDau <= @KetThuc AND NgayKetThuc >= @BatDau))";
+
+            if (!string.IsNullOrEmpty(maHDHienTai))
+            {
+                sql += " AND MaHopDong <> @MaHD";
+            }
+
+            using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(sql, con))
+            {
+                cmd.Parameters.Add("@MaNV", SqlDbType.VarChar, 10).Value = maNV;
+                cmd.Parameters.Add("@BatDau", SqlDbType.Date).Value = ngayBatDau;
+                cmd.Parameters.Add("@KetThuc", SqlDbType.Date).Value = ngayKetThuc;
+
+                if (!string.IsNullOrEmpty(maHDHienTai))
+                {
+                    cmd.Parameters.Add("@MaHD", SqlDbType.VarChar, 10).Value = maHDHienTai;
+                }
+
+                con.Open();
+                int count = (int)cmd.ExecuteScalar();
+                con.Close();
+
+                return count > 0;
+            }
+        }
+        public string TaoMaHopDong(string maNV, DateTime ngayBatDau, DateTime ngayKetThuc)
+        {
+            string maNVPart = maNV.Length >= 4 ? maNV.Substring(maNV.Length - 4) : maNV.PadLeft(4, '0');
+
+            string namBD = ngayBatDau.Year.ToString().Substring(2, 2);
+            string namKT = ngayKetThuc.Year.ToString().Substring(2, 2);
+
+            string maHD = $"HD{maNVPart}{namBD}{namKT}";
+
+            return maHD;
+        }
+
         // ✅ Kiểm tra mã nhân viên tồn tại trong bảng NhanVien
         public bool KiemTraMaNVTonTai(string maNV)
         {

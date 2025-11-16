@@ -31,6 +31,7 @@ namespace QUANLYNHANSU.GUI
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.panel1 = new System.Windows.Forms.Panel();
             this.btnThoat = new System.Windows.Forms.Button();
             this.btnLuu = new System.Windows.Forms.Button();
@@ -59,6 +60,7 @@ namespace QUANLYNHANSU.GUI
             this.dgvLoaiCong = new System.Windows.Forms.DataGridView();
             this.panel13 = new System.Windows.Forms.Panel();
             this.panel10 = new System.Windows.Forms.Panel();
+            this.ePLoiValidate = new System.Windows.Forms.ErrorProvider(this.components);
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             this.panel6.SuspendLayout();
@@ -69,6 +71,7 @@ namespace QUANLYNHANSU.GUI
             this.panel11.SuspendLayout();
             this.panel12.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvLoaiCong)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ePLoiValidate)).BeginInit();
             this.SuspendLayout();
             // 
             // panel1
@@ -356,6 +359,10 @@ namespace QUANLYNHANSU.GUI
             this.panel10.Size = new System.Drawing.Size(100, 549);
             this.panel10.TabIndex = 23;
             // 
+            // ePLoiValidate
+            // 
+            this.ePLoiValidate.ContainerControl = this;
+            // 
             // frmQLCLoaiCong
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -385,6 +392,7 @@ namespace QUANLYNHANSU.GUI
             this.panel11.PerformLayout();
             this.panel12.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvLoaiCong)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ePLoiValidate)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -431,5 +439,6 @@ namespace QUANLYNHANSU.GUI
         private Label label3;
         private Label label4;
         private DataGridView dgvLoaiCong;
+        private ErrorProvider ePLoiValidate;
     }
 }

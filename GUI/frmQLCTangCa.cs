@@ -119,6 +119,10 @@ namespace QUANLYNHANSU.GUI
 
         private void btnLuu_Click(object sender, EventArgs e)
         {
+            if (!ValidateTangCa())
+            {
+                return;
+            }
             string maNV = txtMaNV.Text.Trim();
             string soGio = txtSoGioTC.Text.Trim();
 
@@ -173,6 +177,53 @@ namespace QUANLYNHANSU.GUI
             btnSua.Enabled = true;
             btnXoa.Enabled = true;
         
+        }
+        private bool ValidateTangCa()
+        {
+            ePLoiValidate.Clear();
+            bool ok = true;
+            string maNV = txtMaNV.Text.Trim();
+            string soGioText = txtSoGioTC.Text.Trim();
+            DateTime ngay = dtpNgayTC.Value;
+
+            // Clear lỗi cũ (nếu dùng ErrorProvider)
+            ePLoiValidate.Clear();
+
+            // Validate mã nhân viên
+            if (string.IsNullOrEmpty(maNV))
+            {
+                ePLoiValidate.SetError(txtMaNV, "Mã nhân viên không được để trống!");
+                ok = false;
+            }
+            else if (!nvtcbll.KiemTraNhanVienTonTai(maNV))
+            {
+                ePLoiValidate.SetError(txtMaNV, "Nhân viên này chưa tồn tại!");
+                ok = false;
+            }
+
+            // Validate ngày tăng ca
+            if (ngay == null)
+            {
+                ePLoiValidate.SetError(dtpNgayTC, "Ngày tăng ca không được để trống!");
+                ok = false;
+            }
+
+            // Validate số giờ tăng ca
+            if (string.IsNullOrEmpty(soGioText))
+            {
+                ePLoiValidate.SetError(txtSoGioTC, "Số giờ tăng ca không được để trống!");
+                ok = false;
+            }
+            else
+            {
+                if (!decimal.TryParse(soGioText, out decimal soGio) || soGio <= 0)
+                {
+                    ePLoiValidate.SetError(txtSoGioTC, "Số giờ tăng ca phải là số lớn hơn 0!");
+                    ok = false;
+                }
+            }
+
+            return ok;
         }
 
         private void btnThoat_Click(object sender, EventArgs e)

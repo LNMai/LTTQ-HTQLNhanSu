@@ -15,6 +15,7 @@ namespace QUANLYNHANSU.GUI
     {
         private KiLuatBLL kiluatBLL = new KiLuatBLL();
         private KiLuat_NhanVienBLL klNV_BLL = new KiLuat_NhanVienBLL();
+        private NhanVienBLL nvBLL = new NhanVienBLL();
         private string currentAction = "";
 
         public frmQLTPPhat()
@@ -140,13 +141,8 @@ namespace QUANLYNHANSU.GUI
                 DateTime ngayKL = dtpNgayKL.Value;
                 decimal tienPhat;
 
-                if (!decimal.TryParse(txtTienKL.Text.Trim(), out tienPhat))
-                {
-                    MessageBox.Show("Tiền phạt không hợp lệ!", "Lỗi nhập liệu", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
-                }
-
                 // ===== Kiểm tra dữ liệu cơ bản =====
+
                 if (string.IsNullOrEmpty(maKL))
                 {
                     MessageBox.Show("Vui lòng nhập Mã Kỷ Luật!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -155,6 +151,31 @@ namespace QUANLYNHANSU.GUI
                 if (string.IsNullOrEmpty(maNV))
                 {
                     MessageBox.Show("Vui lòng nhập Mã Nhân Viên!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+                else if (!nvBLL.KiemTraTonTai("MaNV", txtMaNV.Text.Trim()))
+                {
+                    MessageBox.Show("Không tồn tại nhân viên có mã này!", "Cảnh báo");
+                    return;
+                }
+                if (!dtpNgayKL.Checked)
+                {
+                    MessageBox.Show("Ngày kỉ luật không được để trống!", "Cảnh báo");
+                    return;
+                }
+                else if (dtpNgayKL.Value.Date > DateTime.Now.Date)
+                {
+                    MessageBox.Show("Ngày kỉ luật không được lớn hơn ngày hôm nay!", "Canh bao");
+                    return;
+                }
+                if (string.IsNullOrEmpty(noiDung))
+                {
+                    MessageBox.Show("Noi dung kỉ luật không được để trống!", "Cảnh báo");
+                    return;
+                }
+                if (!decimal.TryParse(txtTienKL.Text.Trim(), out tienPhat))
+                {
+                    MessageBox.Show("Tiền phạt không hợp lệ!", "Lỗi nhập liệu", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
 

@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.panel1 = new System.Windows.Forms.Panel();
             this.panel27 = new System.Windows.Forms.Panel();
             this.panel25 = new System.Windows.Forms.Panel();
@@ -83,6 +84,7 @@
             this.label6 = new System.Windows.Forms.Label();
             this.panel17 = new System.Windows.Forms.Panel();
             this.dgvPhuCapNhanVien = new System.Windows.Forms.DataGridView();
+            this.ePLoiValidate = new System.Windows.Forms.ErrorProvider(this.components);
             this.panel1.SuspendLayout();
             this.panel25.SuspendLayout();
             this.panel24.SuspendLayout();
@@ -105,6 +107,7 @@
             this.panel18.SuspendLayout();
             this.panel17.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvPhuCapNhanVien)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ePLoiValidate)).BeginInit();
             this.SuspendLayout();
             // 
             // panel1
@@ -638,6 +641,10 @@
             this.dgvPhuCapNhanVien.TabIndex = 1;
             this.dgvPhuCapNhanVien.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvPhuCapNhanVien_CellClick);
             // 
+            // ePLoiValidate
+            // 
+            this.ePLoiValidate.ContainerControl = this;
+            // 
             // frmQLLPhuCap
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -685,6 +692,7 @@
             this.panel18.PerformLayout();
             this.panel17.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvPhuCapNhanVien)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ePLoiValidate)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -746,5 +754,6 @@
         private System.Windows.Forms.Button btnLoc;
         private System.Windows.Forms.Button btnReset;
         private System.Windows.Forms.Button btnLuuPCNV;
+        private System.Windows.Forms.ErrorProvider ePLoiValidate;
     }
 }

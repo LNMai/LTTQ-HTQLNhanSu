@@ -24,6 +24,27 @@ namespace QUANLYNHANSU.DAL
             da.Fill(dt);
             return dt;
         }
+        // Kiểm tra nhân viên tồn tại trong bảng NhanVien
+        public bool KiemTraNhanVienTonTai(string maNV)
+        {
+            if (string.IsNullOrEmpty(maNV))
+                return false;
+
+            string sql = "SELECT COUNT(*) FROM NhanVien WHERE MaNV = @MaNV";
+
+            using (SqlCommand cmd = new SqlCommand(sql, conn))
+            {
+                cmd.Parameters.AddWithValue("@MaNV", maNV);
+
+                if (conn.State != ConnectionState.Open)
+                    conn.Open();
+
+                int count = (int)cmd.ExecuteScalar();
+                conn.Close();
+                return count > 0; // true nếu nhân viên tồn tại
+            }
+        }
+
         public DataTable LayBangCongTheoThangNam(string maNV, int thang, int nam)
         {
             string sql = @"

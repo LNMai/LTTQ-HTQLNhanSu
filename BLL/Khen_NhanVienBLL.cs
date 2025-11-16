@@ -21,7 +21,18 @@ namespace QUANLYNHANSU.BLL
         {
             return dal.GetKhenThuongByMaNV_ThangNam(maNV, thang, nam);
         }
+        public string SinhMaKhenThuongMoi()
+        {
+            string maxMa = dal.LayMaKhenThuongLonNhat();  // "NV0123"
 
+            if (maxMa == null)
+                return "KT0001";
+
+            int number = int.Parse(maxMa.Substring(2));
+            number++;
+
+            return "KT" + number.ToString("D4");
+        }
         // Thêm kỷ luật cho nhân viên
         public void Them(string maKhenThuong, string maNV, DateTime ngayKhenThuong)
         {

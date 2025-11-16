@@ -17,6 +17,13 @@ namespace QUANLYNHANSU.BLL
         {
             return dal.LayDanhSach();
         }
+        public string LayHoTenNhanVien(string maNV)
+        {
+            BangLuongDAL dal = new BangLuongDAL();
+            DataRow dr = dal.LayThongTinNhanVien(maNV); // DAL trả về DataRow từ bảng NhanVien
+            return dr != null ? dr["HoTen"].ToString() : null;
+        }
+
         public DataTable LayBangLuongNhanVien(string mnv)
         {
             return dal.LayDanhSachTheoMa(mnv);

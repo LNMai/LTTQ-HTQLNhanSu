@@ -30,6 +30,7 @@ namespace QUANLYNHANSU.GUI
 
         private void btnTimKiem_Click(object sender, EventArgs e)
         {
+            if (!ValidateBL()) return;
             string maNV = txtMaNV.Text.Trim();
             if (maNV == "")
             {
@@ -54,6 +55,7 @@ namespace QUANLYNHANSU.GUI
 
         private void btnTao_Click(object sender, EventArgs e)
         {
+            if (!ValidateBangLuong()) return;
             string maNV = txtMaNV.Text.Trim();
             int thang = int.Parse(cbThang.Text);
             int nam = int.Parse(cbNam.Text);
@@ -71,6 +73,49 @@ namespace QUANLYNHANSU.GUI
         private void btnXem_Click(object sender, EventArgs e)
         {
             dgvBangLuong.DataSource = bll.LayDanhSachBangLuong();
+        }
+        private bool ValidateBangLuong()
+        {
+            ePLoiValidate.Clear(); 
+            bool ok = true;
+
+            // Validate mã nhân viên
+            string maNV = txtMaNV.Text.Trim();
+            if (string.IsNullOrEmpty(maNV))
+            {
+                ePLoiValidate.SetError(txtMaNV, "Mã nhân viên không được để trống!");
+                ok = false;
+            }
+            else
+            {
+                // Kiểm tra xem nhân viên có tồn tại
+                BangLuongBLL bllCheck = new BangLuongBLL();
+                string hoTen = bllCheck.LayHoTenNhanVien(maNV);
+                if (string.IsNullOrEmpty(hoTen))
+                {
+                    ePLoiValidate.SetError(txtMaNV, "Nhân viên không tồn tại!");
+                    ok = false;
+                }
+            }
+            return ok;
+        }
+        private bool ValidateBL()
+        {
+            ePLoiValidate.Clear();
+            bool ok = true;
+            if (string.IsNullOrEmpty(cbThang.Text))
+            {
+                ePLoiValidate.SetError(cbThang, "Vui lòng chọn tháng!");
+                ok = false;
+            }
+
+            // Validate năm
+            if (string.IsNullOrEmpty(cbNam.Text))
+            {
+                ePLoiValidate.SetError(cbNam, "Vui lòng chọn năm!");
+                ok = false;
+            }
+            return ok;
         }
 
         private void btnXuatExcel_Click(object sender, EventArgs e)

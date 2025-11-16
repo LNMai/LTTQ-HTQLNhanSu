@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.btnThoat = new System.Windows.Forms.Button();
             this.panel2 = new System.Windows.Forms.Panel();
             this.panel11 = new System.Windows.Forms.Panel();
@@ -55,15 +56,16 @@
             this.panel13 = new System.Windows.Forms.Panel();
             this.panel12 = new System.Windows.Forms.Panel();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.panel22 = new System.Windows.Forms.Panel();
+            this.btnXuatExcel = new System.Windows.Forms.Button();
+            this.panel16 = new System.Windows.Forms.Panel();
             this.panel21 = new System.Windows.Forms.Panel();
             this.panel10 = new System.Windows.Forms.Panel();
             this.panel9 = new System.Windows.Forms.Panel();
             this.panel5 = new System.Windows.Forms.Panel();
             this.panel4 = new System.Windows.Forms.Panel();
             this.dgvBangLuong = new System.Windows.Forms.DataGridView();
-            this.btnXuatExcel = new System.Windows.Forms.Button();
-            this.panel16 = new System.Windows.Forms.Panel();
-            this.panel22 = new System.Windows.Forms.Panel();
+            this.ePLoiValidate = new System.Windows.Forms.ErrorProvider(this.components);
             this.panel2.SuspendLayout();
             this.panel11.SuspendLayout();
             this.panel3.SuspendLayout();
@@ -73,10 +75,11 @@
             this.panel17.SuspendLayout();
             this.panel15.SuspendLayout();
             this.panel1.SuspendLayout();
+            this.panel22.SuspendLayout();
             this.panel21.SuspendLayout();
             this.panel9.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvBangLuong)).BeginInit();
-            this.panel22.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.ePLoiValidate)).BeginInit();
             this.SuspendLayout();
             // 
             // btnThoat
@@ -358,6 +361,34 @@
             this.panel1.Size = new System.Drawing.Size(866, 90);
             this.panel1.TabIndex = 20;
             // 
+            // panel22
+            // 
+            this.panel22.Controls.Add(this.btnXuatExcel);
+            this.panel22.Dock = System.Windows.Forms.DockStyle.Right;
+            this.panel22.Location = new System.Drawing.Point(230, 0);
+            this.panel22.Name = "panel22";
+            this.panel22.Size = new System.Drawing.Size(152, 90);
+            this.panel22.TabIndex = 28;
+            // 
+            // btnXuatExcel
+            // 
+            this.btnXuatExcel.Location = new System.Drawing.Point(3, 26);
+            this.btnXuatExcel.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnXuatExcel.Name = "btnXuatExcel";
+            this.btnXuatExcel.Size = new System.Drawing.Size(150, 40);
+            this.btnXuatExcel.TabIndex = 5;
+            this.btnXuatExcel.Text = "Xuất ra Excel";
+            this.btnXuatExcel.UseVisualStyleBackColor = true;
+            this.btnXuatExcel.Click += new System.EventHandler(this.btnXuatExcel_Click);
+            // 
+            // panel16
+            // 
+            this.panel16.Dock = System.Windows.Forms.DockStyle.Right;
+            this.panel16.Location = new System.Drawing.Point(382, 0);
+            this.panel16.Name = "panel16";
+            this.panel16.Size = new System.Drawing.Size(40, 90);
+            this.panel16.TabIndex = 27;
+            // 
             // panel21
             // 
             this.panel21.Controls.Add(this.btnXem);
@@ -412,33 +443,9 @@
             this.dgvBangLuong.Size = new System.Drawing.Size(766, 498);
             this.dgvBangLuong.TabIndex = 22;
             // 
-            // btnXuatExcel
+            // ePLoiValidate
             // 
-            this.btnXuatExcel.Location = new System.Drawing.Point(3, 26);
-            this.btnXuatExcel.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.btnXuatExcel.Name = "btnXuatExcel";
-            this.btnXuatExcel.Size = new System.Drawing.Size(150, 40);
-            this.btnXuatExcel.TabIndex = 5;
-            this.btnXuatExcel.Text = "Xuất ra Excel";
-            this.btnXuatExcel.UseVisualStyleBackColor = true;
-            this.btnXuatExcel.Click += new System.EventHandler(this.btnXuatExcel_Click);
-            // 
-            // panel16
-            // 
-            this.panel16.Dock = System.Windows.Forms.DockStyle.Right;
-            this.panel16.Location = new System.Drawing.Point(382, 0);
-            this.panel16.Name = "panel16";
-            this.panel16.Size = new System.Drawing.Size(40, 90);
-            this.panel16.TabIndex = 27;
-            // 
-            // panel22
-            // 
-            this.panel22.Controls.Add(this.btnXuatExcel);
-            this.panel22.Dock = System.Windows.Forms.DockStyle.Right;
-            this.panel22.Location = new System.Drawing.Point(230, 0);
-            this.panel22.Name = "panel22";
-            this.panel22.Size = new System.Drawing.Size(152, 90);
-            this.panel22.TabIndex = 28;
+            this.ePLoiValidate.ContainerControl = this;
             // 
             // frmQLLBangLuong
             // 
@@ -466,10 +473,11 @@
             this.panel15.ResumeLayout(false);
             this.panel15.PerformLayout();
             this.panel1.ResumeLayout(false);
+            this.panel22.ResumeLayout(false);
             this.panel21.ResumeLayout(false);
             this.panel9.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvBangLuong)).EndInit();
-            this.panel22.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.ePLoiValidate)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -511,5 +519,6 @@
         private System.Windows.Forms.Panel panel22;
         private System.Windows.Forms.Button btnXuatExcel;
         private System.Windows.Forms.Panel panel16;
+        private System.Windows.Forms.ErrorProvider ePLoiValidate;
     }
 }

@@ -27,6 +27,16 @@ namespace QUANLYNHANSU.DAL
             da.Fill(dt);
             return dt;
         }
+        public DataRow LayThongTinNhanVien(string maNV)
+        {
+            string sql = "SELECT HoTen FROM NhanVien WHERE MaNV = @MaNV";
+            SqlDataAdapter da = new SqlDataAdapter(sql, conn);
+            da.SelectCommand.Parameters.AddWithValue("@MaNV", maNV);
+            DataTable dt = new DataTable();
+            da.Fill(dt);
+            return dt.Rows.Count > 0 ? dt.Rows[0] : null;
+        }
+
         public DataTable LayBangLuonggTheoThangNam(int thang, int nam, string maNV)
         {
             string sql = "SELECT *  " +

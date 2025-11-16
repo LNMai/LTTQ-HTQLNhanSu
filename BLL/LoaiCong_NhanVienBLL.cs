@@ -19,7 +19,10 @@ namespace QUANLYNHANSU.BLL
         {
             return lcnv.LayDanhSach();
         }
-
+        public bool KiemTraNhanVienTonTai(string maNV)
+        {
+            return lcnv.KiemTraNhanVienTonTai (maNV);
+        }
         public void Them (string maLoaiCong, string maNV, DateTime ngayLam, TimeSpan gioVao, TimeSpan gioRa)
         {
             lcnv.Them(maLoaiCong, maNV, ngayLam, gioVao, gioRa);

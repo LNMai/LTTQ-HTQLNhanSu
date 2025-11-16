@@ -13,6 +13,10 @@ namespace QUANLYNHANSU.BLL
     {
         private TaiKhoanDAL dal = new TaiKhoanDAL();
         //
+        public string TaoMaTK(string maNV)
+        {
+            return dal.TaoMaTaiKhoan(maNV);
+        }
         public DataRow DangNhap(string tenDangNhap, string matKhau)
         {
             if (string.IsNullOrWhiteSpace(tenDangNhap) || string.IsNullOrWhiteSpace(matKhau))
@@ -29,6 +33,18 @@ namespace QUANLYNHANSU.BLL
         public DataTable LayTaiKhoanTheoTenDangNhap(string tenDangNhap)
         {
             return dal.LayTaiKhoanTheoTenDangNhap(tenDangNhap);
+        }
+        public bool KiemTraNhanVien(string maNV)
+        {
+            return dal.KiemTraNhanVienTonTai(maNV);
+        }
+        public bool KiemTraTonTai(string maNV)
+        {
+            return dal.KiemTraTonTaiTaiKhoan(maNV);
+        }
+        public bool KiemTraTenDangNhap(string tenDangNhap, string maNguoiDungHienTai = null)
+        {
+            return dal.KiemTraTonTaiTenDangNhap(tenDangNhap, maNguoiDungHienTai);
         }
         public void Them(string maND, string tenDN, string matKhau, string maNV, string vaiTro)
         {

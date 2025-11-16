@@ -8,6 +8,7 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
+using System.Reflection.Emit;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -33,7 +34,7 @@ namespace QUANLYNHANSU.GUI
         {
             HienThiDanhSach();
             EnableForm(false);
-
+            
         }
         private void EnableForm(bool enable)
         {
@@ -56,7 +57,6 @@ namespace QUANLYNHANSU.GUI
             EnableForm(true);
             ClearForm();
             txtMaLC.Focus();
-
             btnSua.Enabled = false;
             btnXoa.Enabled = false;
         }
@@ -107,6 +107,7 @@ namespace QUANLYNHANSU.GUI
 
         private void btnLuu_Click(object sender, EventArgs e)
         {
+            if (!ValidateLoaiCong()) return;
             try
             {
                 string ma = txtMaLC.Text.Trim();
@@ -156,6 +157,53 @@ namespace QUANLYNHANSU.GUI
                 MessageBox.Show("Lỗi: " + ex.Message);
             }
         }
+        private bool ValidateLoaiCong()
+        {
+            ePLoiValidate.Clear();
+            bool ok = true;
+
+            // Validate mã loại công
+            if (string.IsNullOrEmpty(txtMaLC.Text))
+            {
+                ePLoiValidate.SetError(txtMaLC, "Mã loại công không được để trống");
+                ok = false;
+            }
+
+            // Validate tên loại công
+            if (string.IsNullOrWhiteSpace(txtTenLC.Text))
+            {
+                ePLoiValidate.SetError(txtTenLC, "Tên loại công không được để trống!");
+                ok = false;
+            }
+            else if (txtTenLC.Text.Length > 20)
+            {
+                ePLoiValidate.SetError(txtTenLC, "Tên loại công không vượt quá 20 ký tự!");
+                ok = false;
+            }
+
+            // Validate hệ số
+            if (string.IsNullOrWhiteSpace(txtHeSoCong.Text))
+            {
+                ePLoiValidate.SetError(txtHeSoCong, "Hệ số không được để trống!");
+                ok = false;
+            }
+            else
+            {
+                if (!decimal.TryParse(txtHeSoCong.Text, out decimal heSo))
+                {
+                    ePLoiValidate.SetError(txtHeSoCong, "Hệ số phải là một số hợp lệ!");
+                    ok = false;
+                }
+                else if (heSo <= 0 || heSo > 1)
+                {
+                    ePLoiValidate.SetError(txtHeSoCong, "Hệ số phải lớn hơn 0 và nhỏ hơn hoặc bằng 1!");
+                    ok = false;
+                }
+            }
+
+            return ok;
+        }
+
         private void btnThoat_Click(object sender, EventArgs e)
         {
             this.Close();

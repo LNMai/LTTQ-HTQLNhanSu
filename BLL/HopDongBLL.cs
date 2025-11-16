@@ -14,7 +14,14 @@ namespace QUANLYNHANSU.BLL
         {
             return dal.KiemTraMaNVTonTai(maNV);
         }
-
+        public bool KiemTraHopDongTonTai(string maNV, DateTime ngayBatDau, DateTime ngayKetThuc, string maHDHienTai = null)
+        {
+            return dal.KiemTraHopDongTonTai(maNV, ngayBatDau, ngayKetThuc, maHDHienTai);
+        }
+        public string TaoMaHD(string maNV, DateTime ngayBatDau, DateTime ngayKetThuc)
+        {
+            return dal.TaoMaHopDong(maNV, ngayBatDau, ngayKetThuc);
+        }
         public DataTable LayHopDong(string tenDangNhap)
         {
             return dal.LayHopDongTheoTenDangNhap(tenDangNhap);

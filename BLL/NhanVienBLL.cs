@@ -21,6 +21,22 @@ namespace QUANLYNHANSU.BLL
         {
             return dal.LayNhanVienTheoMa(maNV);
         }
+        public string SinhMaNhanVienMoi()
+        {
+            string maxMa = dal.LayMaNhanVienLonNhat();  // "NV0123"
+
+            if (maxMa == null)
+                return "NV0001";
+
+            int number = int.Parse(maxMa.Substring(2));
+            number++;
+
+            return "NV" + number.ToString("D4");
+        }
+        public bool KiemTraTonTai(string cot, string giaTri)
+        {
+            return dal.KiemTraTonTai(cot, giaTri);
+        }
         public DataTable LayNhanVienTheoTenDangNhap(string tenDangNhap)
         {
             return dal.LayNhanVienTheoTenDangNhap(tenDangNhap);

@@ -120,17 +120,22 @@ namespace QUANLYNHANSU.GUI
 
         private void btnLuu_Click(object sender, EventArgs e)
         {
+            if (!ValidateTaiKhoan()) return;
             try
             {
-                string maND = txtMaNgDung.Text.Trim();
+
                 string maNV = txtMaNV.Text.Trim();
                 string tenDN = txtTenDangNhap.Text.Trim();
                 string matKhau = txtMatKhau.Text.Trim();
                 string vaiTro = cbVaiTro.Text;
+                MessageBox.Show("MaNV = '" + maNV + "'");
 
-                if (string.IsNullOrWhiteSpace(maND) || string.IsNullOrWhiteSpace(tenDN))
+
+                string maND = tkBLL.TaoMaTK(maNV);
+
+                if (!tkBLL.KiemTraNhanVien(maNV))
                 {
-                    MessageBox.Show("Vui lòng nhập đầy đủ thông tin!");
+                    MessageBox.Show("Nhân viên này không tồn tại.", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
 
@@ -176,22 +181,88 @@ namespace QUANLYNHANSU.GUI
             SetDefaultButtonState();
             currentAction = "";
         }
+        private bool ValidateTaiKhoan()
+        {
+            ePLoiValidate.Clear();
+            bool ok = true;
+
+            // TenDangNhap
+            if (string.IsNullOrWhiteSpace(txtTenDangNhap.Text))
+            {
+                ePLoiValidate.SetError(txtTenDangNhap, "Tên đăng nhập không được để trống!");
+                ok = false;
+            }
+            else if (txtTenDangNhap.Text.Length > 30)
+            {
+                ePLoiValidate.SetError(txtTenDangNhap, "Tên đăng nhập không vượt quá 30 ký tự!");
+                ok = false;
+            }
+
+            // MatKhau
+            if (string.IsNullOrWhiteSpace(txtMatKhau.Text))
+            {
+                ePLoiValidate.SetError(txtMatKhau, "Mật khẩu không được để trống!");
+                ok = false;
+            }
+            else if (txtMatKhau.Text.Length > 50)
+            {
+                ePLoiValidate.SetError(txtMatKhau, "Mật khẩu không vượt quá 50 ký tự!");
+                ok = false;
+            }
+
+            //MaNV
+            if (string.IsNullOrWhiteSpace(txtMaNV.Text))
+            {
+                ePLoiValidate.SetError(txtMaNV, "Mã nhân viên không được để trống!");
+                ok = false;
+            }
+            else if (txtMaNV.Text.Length > 10)
+            {
+                ePLoiValidate.SetError(txtMaNV, "Mã nhân viên không vượt quá 10 ký tự!");
+                ok = false;
+            }
+
+            // VaiTro 
+            // VaiTro (bắt buộc chọn)
+            if (string.IsNullOrWhiteSpace(cbVaiTro.Text))
+            {
+                ePLoiValidate.SetError(cbVaiTro, "Vui lòng chọn vai trò!");
+                ok = false;
+            }
+
+
+            return ok;
+        }
+
         private void dgvTaiKhoan_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0)
-            {
-                DataGridViewRow row = dgvTaiKhoanNhanVien.Rows[e.RowIndex];
-                txtMaNgDung.Text = row.Cells["MaNguoiDung"].Value.ToString();
-                txtMaNV.Text = row.Cells["MaNhanVien"].Value.ToString();
-                txtTenDangNhap.Text = row.Cells["TenDangNhap"].Value.ToString();
-                cbVaiTro.Text = row.Cells["VaiTro"].Value.ToString();
-                txtMatKhau.Text = row.Cells["MatKhau"].Value.ToString();
-            }
+
         }
         private void btnThoat_Click(object sender, EventArgs e)
         {
             this.Close();
         }
+        private void dgvTaiKhoanNhanVien_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.RowIndex >= dgvTaiKhoanNhanVien.Rows.Count)
+                return;
 
+            DataGridViewRow row = dgvTaiKhoanNhanVien.Rows[e.RowIndex];
+
+            txtMaNgDung.Text = row.Cells["MaNguoiDung"].Value?.ToString() ?? "";
+            txtTenDangNhap.Text = row.Cells["TenDangNhap"].Value?.ToString() ?? "";
+            txtMatKhau.Text = row.Cells["MatKhau"].Value?.ToString() ?? "";
+            txtMaNV.Text = row.Cells["MaNV"].Value?.ToString() ?? "";
+
+            string vaiTro = row.Cells["VaiTro"].Value?.ToString() ?? "";
+            if (!string.IsNullOrEmpty(vaiTro))
+            {
+                cbVaiTro.SelectedItem = cbVaiTro.Items.Cast<string>().FirstOrDefault(x => x == vaiTro);
+            }
+            else
+            {
+                cbVaiTro.SelectedIndex = -1;
+            }
+        }
     }
 }

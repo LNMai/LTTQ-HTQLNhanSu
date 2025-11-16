@@ -16,7 +16,6 @@ namespace QUANLYNHANSU.BLL
         {
             return dal.LayDanhSachLoaiCong();
         }
-
         public void Them(string maLC, string tenLC, decimal heSo)
         {
             dal.Them(maLC, tenLC, heSo);

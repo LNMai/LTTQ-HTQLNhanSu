@@ -5,6 +5,7 @@ using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 
 namespace QUANLYNHANSU.BLL
 {
@@ -27,6 +28,10 @@ namespace QUANLYNHANSU.BLL
         public void Them(string maNV, int soGioTangCa, DateTime ngayTangCa)
         {
             tcnv.Them(maNV, soGioTangCa, ngayTangCa);
+        }
+        public bool KiemTraNhanVienTonTai(string maNV)
+        {
+            return tcnv.KiemTraNhanVienTonTai(maNV);
         }
 
         public bool KiemTraTonTai(DateTime ngayTangCa, string maNV)

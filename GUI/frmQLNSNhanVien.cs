@@ -8,6 +8,7 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using Excel = Microsoft.Office.Interop.Excel;
@@ -136,7 +137,6 @@ namespace QUANLYNHANSU.GUI
             btnSua.Enabled = false;
             btnXoa.Enabled = false;
             txtMaNV.Focus();
-
         }
         private void btnSua_Click(object sender, EventArgs e)
         {
@@ -151,7 +151,7 @@ namespace QUANLYNHANSU.GUI
             btnLuu.Enabled = true;
             btnThem.Enabled = false;
             btnXoa.Enabled = false;
-            txtMaNV.Enabled = false; // Không cho sửa mã nhân viên
+            txtMaNV.Enabled = true; 
             MessageBox.Show("Bạn có thể chỉnh sửa thông tin nhân viên. Nhấn 'Lưu' sau khi hoàn tất.", "Hướng dẫn", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         private void btnXoa_Click(object sender, EventArgs e)
@@ -213,6 +213,8 @@ namespace QUANLYNHANSU.GUI
         }
         private void btnLuu_Click(object sender, EventArgs e)
         {
+            if (!ValidateNhanVien())
+                return;
             try
             {
                 // ======= Lấy dữ liệu từ form =======
@@ -529,6 +531,137 @@ namespace QUANLYNHANSU.GUI
             {
                 MessageBox.Show("Lỗi khi lọc theo trạng thái: " + ex.Message);
             }
+        }
+
+        //-----Validate-----(errorProvider)
+        private void ClearErrors()
+        {
+            ePLoiValidate.Clear();
+        }
+        private bool ValidateNhanVien()
+        {
+            ClearErrors();
+            bool ok = true;
+            //Mã nhân viên
+            Regex regexMaNV = new Regex(@"^NV\d{4}$");
+            if (!regexMaNV.IsMatch(txtMaNV.Text.Trim()))
+            {
+                ePLoiValidate.SetError(txtMaNV, "Mã nhân viên phải có dạng NV0001, NV0002 ...");
+                ok = false;
+            }
+            // Họ tên
+            if (string.IsNullOrWhiteSpace(txtHoTen.Text))
+            {
+                ePLoiValidate.SetError(txtHoTen, "Họ tên không được để trống!");
+                ok = false;
+            }
+
+            // Giới tính
+            if (cbGioiTinh.SelectedIndex == -1)
+            {
+                ePLoiValidate.SetError(cbGioiTinh, "Vui lòng chọn giới tính!");
+                ok = false;
+            }
+
+
+            // Ngày sinh
+            int tuoi = DateTime.Now.Year - dtpNgaySinh.Value.Year;
+            if (tuoi < 18)
+            {
+                ePLoiValidate.SetError(dtpNgaySinh, "Nhân viên phải đủ 18 tuổi!");
+                ok = false;
+            }
+
+            // SDT 
+            if (string.IsNullOrWhiteSpace(txtSDT.Text))
+            {
+                ePLoiValidate.SetError(txtSDT, "Số điện thoại không được để trống!");
+                ok = false;
+            }
+            else if (!System.Text.RegularExpressions.Regex.IsMatch(txtSDT.Text, @"^(03|05|07|08|09)[0-9]{8}$"))
+            {
+                ePLoiValidate.SetError(txtSDT, "Số điện thoại không hợp lệ!");
+                ok = false;
+            }
+
+            // CCCD
+            if (string.IsNullOrWhiteSpace(txtCCCD.Text))
+            {
+                ePLoiValidate.SetError(txtCCCD, "Số CCCD không được để trống!");
+                ok = false;
+            }
+            else if (!System.Text.RegularExpressions.Regex.IsMatch(txtCCCD.Text, @"^[0-9]{12}$"))
+            {
+                ePLoiValidate.SetError(txtCCCD, "Số CCCD phải có đúng 12 số!");
+                ok = false;
+            }
+
+            // Địa chỉ
+            if (txtDiaChi.Text.Length > 100)
+            {
+                ePLoiValidate.SetError(txtDiaChi, "Địa chỉ không vượt quá 100 ký tự!");
+                ok = false;
+            }
+
+            // Email
+            if (string.IsNullOrWhiteSpace(txtEmail.Text))
+            {
+                ePLoiValidate.SetError(txtEmail, "Email không được để trống!");
+                ok = false;
+            }
+            else if (!System.Text.RegularExpressions.Regex.IsMatch(txtEmail.Text, @"^[^@\s]+@[^@\s]+\.[^@\s]+$"))
+            {
+                ePLoiValidate.SetError(txtEmail, "Email không hợp lệ!");
+                ok = false;
+            }
+
+            // Phòng ban
+            if (cbPhongBan.SelectedIndex == -1)
+            {
+                ePLoiValidate.SetError(cbPhongBan, "Vui lòng chọn phòng ban!");
+                ok = false;
+            }
+
+            // Trình độ
+            if (cbTrinhDo.SelectedIndex == -1)
+            {
+                ePLoiValidate.SetError(cbTrinhDo, "Vui lòng chọn trình độ!");
+                ok = false;
+            }
+
+            // Chức vụ
+            if (txtChucVu.Text.Length > 50)
+            {
+                ePLoiValidate.SetError(txtChucVu, "Chức vụ không vượt quá 50 ký tự!");
+                ok = false;
+            }
+
+            // Số BHXH
+            if (txtSoBH.Text.Length > 25)
+            {
+                ePLoiValidate.SetError(txtSoBH, "Số BHXH không vượt quá 25 ký tự!");
+                ok = false;
+            }
+
+            // Mức đóng BHXH
+            if (!decimal.TryParse(txtMucDongBH.Text, out decimal mucDong) || mucDong < 0)
+            {
+                ePLoiValidate.SetError(txtMucDongBH, "Mức đóng phải là số ≥ 0!");
+                ok = false;
+            }
+
+            // Số tài khoản
+            if (!Regex.IsMatch(txtSTK.Text.Trim(), @"^\d{10,15}$"))
+            {
+                ePLoiValidate.SetError(txtSTK, "Số tài khoản phải từ 10 đến 15 chữ số!");
+                ok = false;
+            }
+            else
+            {
+                ePLoiValidate.SetError(txtSTK, "");
+            }
+
+            return ok;
         }
     }
 }

@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.panel1 = new System.Windows.Forms.Panel();
             this.btnThoat = new System.Windows.Forms.Button();
             this.btnXuatExcel = new System.Windows.Forms.Button();
@@ -75,6 +76,7 @@
             this.dgvChamCong = new System.Windows.Forms.DataGridView();
             this.panel20 = new System.Windows.Forms.Panel();
             this.panel14 = new System.Windows.Forms.Panel();
+            this.ePLoiValidate = new System.Windows.Forms.ErrorProvider(this.components);
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             this.panel11.SuspendLayout();
@@ -88,6 +90,7 @@
             this.panel12.SuspendLayout();
             this.panel5.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvChamCong)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ePLoiValidate)).BeginInit();
             this.SuspendLayout();
             // 
             // panel1
@@ -574,6 +577,10 @@
             this.panel14.Size = new System.Drawing.Size(100, 519);
             this.panel14.TabIndex = 3;
             // 
+            // ePLoiValidate
+            // 
+            this.ePLoiValidate.ContainerControl = this;
+            // 
             // frmQLCDuLieuChamCong
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -607,6 +614,7 @@
             this.panel12.ResumeLayout(false);
             this.panel5.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvChamCong)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ePLoiValidate)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -660,5 +668,6 @@
         private System.Windows.Forms.Button btnLoc;
         private System.Windows.Forms.Panel panel12;
         private System.Windows.Forms.Button btnXemBC;
+        private System.Windows.Forms.ErrorProvider ePLoiValidate;
     }
 }
