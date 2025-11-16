@@ -16,11 +16,15 @@ namespace QUANLYNHANSU.BLL
         {
             return dal.LayDanhSachNhanVien();
         }
-
         public DataTable LayNhanVienTheoMa(string maNV)
         {
             return dal.LayNhanVienTheoMa(maNV);
         }
+        public DataTable LayNhanVienTheoTenDangNhap(string tenDangNhap)
+        {
+            return dal.LayNhanVienTheoTenDangNhap(tenDangNhap);
+        }
+        //Tạo  mã nhân vien mới
         public string SinhMaNhanVienMoi()
         {
             string maxMa = dal.LayMaNhanVienLonNhat();  // "NV0123"
@@ -33,13 +37,10 @@ namespace QUANLYNHANSU.BLL
 
             return "NV" + number.ToString("D4");
         }
+
         public bool KiemTraTonTai(string cot, string giaTri)
         {
             return dal.KiemTraTonTai(cot, giaTri);
-        }
-        public DataTable LayNhanVienTheoTenDangNhap(string tenDangNhap)
-        {
-            return dal.LayNhanVienTheoTenDangNhap(tenDangNhap);
         }
         public DataRow KiemTraDangNhap(string tenDangNhap, string matKhau)
         {
@@ -70,9 +71,9 @@ namespace QUANLYNHANSU.BLL
         {
             return dal.TimKiem(maNVTimKiem, hoTenTimKiem);
         }
-        
+
         //lấy item cho combobox
-        
+
         public DataTable LayDanhSachChucVu()
         {
             return dal.LayDanhSachChucVu();

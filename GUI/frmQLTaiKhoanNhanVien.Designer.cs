@@ -64,7 +64,6 @@
             this.label1 = new System.Windows.Forms.Label();
             this.pageSetupDialog1 = new System.Windows.Forms.PageSetupDialog();
             this.ePLoiValidate = new System.Windows.Forms.ErrorProvider(this.components);
-            this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
             this.panel4.SuspendLayout();
             this.panel15.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvTaiKhoanNhanVien)).BeginInit();
@@ -78,7 +77,6 @@
             this.panel8.SuspendLayout();
             this.panel7.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.ePLoiValidate)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
             this.SuspendLayout();
             // 
             // panel1
@@ -99,7 +97,7 @@
             // 
             // btnLuu
             // 
-            this.btnLuu.Location = new System.Drawing.Point(200, 25);
+            this.btnLuu.Location = new System.Drawing.Point(300, 25);
             this.btnLuu.Name = "btnLuu";
             this.btnLuu.Size = new System.Drawing.Size(113, 40);
             this.btnLuu.TabIndex = 3;
@@ -109,7 +107,7 @@
             // 
             // btnThoat
             // 
-            this.btnThoat.Location = new System.Drawing.Point(400, 25);
+            this.btnThoat.Location = new System.Drawing.Point(500, 25);
             this.btnThoat.Name = "btnThoat";
             this.btnThoat.Size = new System.Drawing.Size(113, 40);
             this.btnThoat.TabIndex = 2;
@@ -324,7 +322,7 @@
             this.panel9.TabIndex = 5;
             // 
             // txtMaNV
-            // 
+            //
             this.txtMaNV.Location = new System.Drawing.Point(216, 14);
             this.txtMaNV.Name = "txtMaNV";
             this.txtMaNV.Size = new System.Drawing.Size(217, 22);
@@ -397,10 +395,6 @@
             // 
             this.ePLoiValidate.ContainerControl = this;
             // 
-            // errorProvider1
-            // 
-            this.errorProvider1.ContainerControl = this;
-            // 
             // frmQLTaiKhoanNhanVien
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -433,7 +427,6 @@
             this.panel7.ResumeLayout(false);
             this.panel7.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.ePLoiValidate)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -475,6 +468,5 @@
         private System.Windows.Forms.Panel panel5;
         private System.Windows.Forms.PageSetupDialog pageSetupDialog1;
         private System.Windows.Forms.ErrorProvider ePLoiValidate;
-        private System.Windows.Forms.ErrorProvider errorProvider1;
     }
 }

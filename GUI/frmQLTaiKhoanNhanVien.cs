@@ -1,8 +1,10 @@
 ﻿using QUANLYNHANSU.BLL;
+using QUANLYNHANSU.DAL;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -21,15 +23,16 @@ namespace QUANLYNHANSU.GUI
         }
         private void frmQLTaiKhoanNhanVien_Load(object sender, EventArgs e)
         {
-            cbVaiTro.Items.AddRange(new string[] { "Admin", "Nhân viên" });
+            txtMaNgDung.ReadOnly = true;
+            cbVaiTro.Items.AddRange(new string[] { "Quản trị viên", "Người dùng" });
             HienThiDanhSach();
             EnableForm(false);
-            SetDefaultButtonState();
+            batBtn();
 
         }
         private void HienThiDanhSach()
         {
-            dgvTaiKhoanNhanVien.DataSource = tkBLL.LayDanhSach(); 
+            dgvTaiKhoanNhanVien.DataSource = tkBLL.LayDanhSach();
             if (dgvTaiKhoanNhanVien.Columns["MatKhau"] != null)
                 dgvTaiKhoanNhanVien.Columns["MatKhau"].Visible = false;
 
@@ -52,7 +55,7 @@ namespace QUANLYNHANSU.GUI
             txtMatKhau.Clear();
             cbVaiTro.SelectedIndex = -1;
         }
-        private void SetDefaultButtonState()
+        private void batBtn()
         {
             btnThem.Enabled = true;
             btnSua.Enabled = true;
@@ -60,6 +63,8 @@ namespace QUANLYNHANSU.GUI
             btnLuu.Enabled = false;
             btnThoat.Enabled = true;
         }
+
+        //--=--Thêm, sửa, xóa
         private void btnThem_Click(object sender, EventArgs e)
         {
             currentAction = "Them";
@@ -68,7 +73,7 @@ namespace QUANLYNHANSU.GUI
             btnLuu.Enabled = true;
             btnSua.Enabled = false;
             btnXoa.Enabled = false;
-            txtMaNgDung.Focus();
+            txtMaNV.Focus();
         }
 
         private void btnSua_Click(object sender, EventArgs e)
@@ -115,7 +120,7 @@ namespace QUANLYNHANSU.GUI
 
             currentAction = "";
             EnableForm(false);
-            SetDefaultButtonState();
+            batBtn();
         }
 
         private void btnLuu_Click(object sender, EventArgs e)
@@ -123,7 +128,6 @@ namespace QUANLYNHANSU.GUI
             if (!ValidateTaiKhoan()) return;
             try
             {
-
                 string maNV = txtMaNV.Text.Trim();
                 string tenDN = txtTenDangNhap.Text.Trim();
                 string matKhau = txtMatKhau.Text.Trim();
@@ -141,18 +145,14 @@ namespace QUANLYNHANSU.GUI
 
                 if (currentAction == "Them")
                 {
-                    DataTable dt = tkBLL.LayDanhSach();
-                    bool daTonTai = dt.AsEnumerable().Any(r => r.Field<string>("MaNguoiDung") == maND);
-                    if (daTonTai)
-                    {
-                        MessageBox.Show("Mã người dùng đã tồn tại!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        return;
-                    }
-                    bool nhanVienDaCoTK = dt.AsEnumerable()
-               .Any(r => r.Field<string>("MaNV") == maNV);
-                    if (nhanVienDaCoTK)
+                    if (tkBLL.KiemTraTonTai(maNV))
                     {
                         MessageBox.Show("Nhân viên này đã có tài khoản! Không thể tạo thêm.", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+                    if (tkBLL.KiemTraTenDangNhap(tenDN, maND))
+                    {
+                        MessageBox.Show("Tên đăng nhập này đã được sử dụng.", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                         return;
                     }
                     tkBLL.Them(maND, maNV, tenDN, matKhau, vaiTro);
@@ -160,6 +160,12 @@ namespace QUANLYNHANSU.GUI
                 }
                 else if (currentAction == "Sua")
                 {
+                    if (tkBLL.KiemTraTenDangNhap(tenDN, maND))
+                    {
+                        MessageBox.Show("Tên đăng nhập đã được sử dụng bởi tài khoản khác.", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+
                     tkBLL.CapNhat(maND, maNV, tenDN, matKhau, vaiTro);
                     MessageBox.Show("Cập nhật thông tin tài khoản thành công!");
                 }
@@ -176,10 +182,27 @@ namespace QUANLYNHANSU.GUI
                 MessageBox.Show("Lỗi khi lưu tài khoản: " + ex.Message);
             }
 
+
             ClearForm();
             EnableForm(false);
-            SetDefaultButtonState();
+            batBtn();
             currentAction = "";
+        }
+        private void dgvTaiKhoan_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0)
+            {
+                DataGridViewRow row = dgvTaiKhoanNhanVien.Rows[e.RowIndex];
+                txtMaNgDung.Text = row.Cells["MaNguoiDung"].Value.ToString();
+                txtMaNV.Text = row.Cells["MaNhanVien"].Value.ToString();
+                txtTenDangNhap.Text = row.Cells["TenDangNhap"].Value.ToString();
+                cbVaiTro.Text = row.Cells["VaiTro"].Value.ToString();
+                txtMatKhau.Text = row.Cells["MatKhau"].Value.ToString();
+            }
+        }
+        private void btnThoat_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
         private bool ValidateTaiKhoan()
         {
@@ -233,15 +256,6 @@ namespace QUANLYNHANSU.GUI
 
             return ok;
         }
-
-        private void dgvTaiKhoan_CellClick(object sender, DataGridViewCellEventArgs e)
-        {
-
-        }
-        private void btnThoat_Click(object sender, EventArgs e)
-        {
-            this.Close();
-        }
         private void dgvTaiKhoanNhanVien_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0 || e.RowIndex >= dgvTaiKhoanNhanVien.Rows.Count)
@@ -264,5 +278,6 @@ namespace QUANLYNHANSU.GUI
                 cbVaiTro.SelectedIndex = -1;
             }
         }
+
     }
 }

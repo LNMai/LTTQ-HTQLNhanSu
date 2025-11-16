@@ -18,18 +18,18 @@ namespace QUANLYNHANSU.DAL
             da.Fill(dt);
             return dt;
         }
-        public DataTable LayNhanVienTheoMaPhongBan(string ma)
+        public DataTable LayNhanVienTheoMaPhongBan(string maPB)
         {
             DataTable dt = new DataTable();
             string sql = @"
                 SELECT nv.MaNV, nv.HoTen, nv.MaPhong, pb.TenPhongBan
                 FROM NhanVien nv
                 INNER JOIN PhongBan pb ON nv.MaPhong = pb.MaPhongBan
-                WHERE pb.MaPhongBan = @Ma";
+                WHERE pb.MaPhongBan = @MaPB";
 
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
-                cmd.Parameters.AddWithValue("@Ma", ma);
+                cmd.Parameters.Add("@MaPB", SqlDbType.VarChar, 10).Value = maPB;
                 SqlDataAdapter da = new SqlDataAdapter(cmd);
                 da.Fill(dt);
             }
@@ -55,6 +55,7 @@ namespace QUANLYNHANSU.DAL
             }
             return dt;
         }
+        //-----
         public bool KiemTraTonTaiMa(string maPB)
         {
             string sql = "SELECT COUNT(*) FROM PhongBan WHERE MaPhongBan = @MaPB";
@@ -86,47 +87,49 @@ namespace QUANLYNHANSU.DAL
                 return count > 0;
             }
         }
-        //Tạo mã phòng ban tự động tăng
-        public string TaoMaPBTiepTheo()
+
+
+        //-----THÊM, SỬA, XÓA-----
+        public void Them(string maPB, string tenPB, string truongPhong)
         {
-            const string sql = "SELECT TOP 1 MaPhongBan FROM PhongBan ORDER BY MaPhongBan DESC";
-            using (SqlConnection connection = new SqlConnection(conn.ConnectionString))
-            using (SqlCommand cmd = new SqlCommand(sql, connection))
+            string sql = "INSERT INTO PhongBan VALUES (@MaPB, @TenPB, @TruongPhong)";
+            using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
-                if (conn.State != ConnectionState.Open)
-                    connection.Open();
+                cmd.Parameters.Add("@MaPB", SqlDbType.VarChar, 10).Value = maPB;
+                cmd.Parameters.Add("@TenPB", SqlDbType.NVarChar, 50).Value = tenPB;
+                cmd.Parameters.Add("@TruongPhong", SqlDbType.VarChar, 10).Value = string.IsNullOrEmpty(truongPhong) ? DBNull.Value : (object)truongPhong;
 
-                object result = cmd.ExecuteScalar(); // Lấy mã PB lớn nhất
-
-                if (result != null && result != DBNull.Value)
-                {
-                    string lastMa = result.ToString();   // Ví dụ: PB008
-                    int number = int.Parse(lastMa.Substring(2)); // Lấy phần số -> 8
-                    number++; // tăng lên 9
-                    return "PB" + number.ToString("D2");  // PB009
-                }
-                else
-                {
-                    return "PB01"; // nếu chưa có phòng ban nào
-                }
+                if (conn.State != ConnectionState.Open) conn.Open();
+                cmd.ExecuteNonQuery();
             }
         }
 
-
-        public void Them(string ma, string ten, string truongPhong)
+        public void Sua(string maPB, string tenPB, string truongPhong)
         {
-            string sql = "INSERT INTO PhongBan (MaPhongBan, TenPhongBan, MaTruongPhong) VALUES (@Ma, @Ten, @Truong)";
-            using (SqlConnection connection = new SqlConnection(conn.ConnectionString))
-            using (SqlCommand cmd = new SqlCommand(sql, connection))
+            string sql = "UPDATE PhongBan SET TenPhongBan=@TenPB, MaTruongPhong=@TruongPhong WHERE MaPhongBan=@MaPB";
+            using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
-                cmd.Parameters.AddWithValue("@Ma", ma);
-                cmd.Parameters.AddWithValue("@Ten", ten);
-                cmd.Parameters.AddWithValue("@Truong", string.IsNullOrEmpty(truongPhong) ? DBNull.Value : (object)truongPhong);
+                cmd.Parameters.Add("@MaPB", SqlDbType.VarChar, 10).Value = maPB;
+                cmd.Parameters.Add("@TenPB", SqlDbType.NVarChar, 50).Value = tenPB;
+                cmd.Parameters.Add("@TruongPhong", SqlDbType.VarChar, 10).Value =
+                    string.IsNullOrEmpty(truongPhong) ? DBNull.Value : (object)truongPhong;
+
+                conn.Open();
+                cmd.ExecuteNonQuery();
+            }
+        }
+
+        public void Xoa(string maPB)
+        {
+            string sql = "DELETE FROM PhongBan WHERE MaPhongBan=@MaPB";
+            using (SqlCommand cmd = new SqlCommand(sql, conn))
+            {
+                cmd.Parameters.Add("@MaPB", SqlDbType.VarChar, 10).Value = maPB;
 
                 try
                 {
                     if (conn.State != ConnectionState.Open)
-                        connection.Open();
+                        conn.Open();
 
                     cmd.ExecuteNonQuery();
                 }
@@ -137,54 +140,5 @@ namespace QUANLYNHANSU.DAL
                 }
             }
         }
-
-        public void Sua(string ma, string ten, string truongPhong)
-        {
-            string sql = "UPDATE PhongBan SET TenPhongBan=@Ten, MaTruongPhong=@Truong WHERE MaPhongBan=@Ma";
-            using (SqlConnection connection = new SqlConnection(conn.ConnectionString))
-            using (SqlCommand cmd = new SqlCommand(sql, connection))
-            {
-                cmd.Parameters.AddWithValue("@Ma", ma);
-                cmd.Parameters.AddWithValue("@Ten", ten);
-                cmd.Parameters.AddWithValue("@Truong", string.IsNullOrEmpty(truongPhong) ? DBNull.Value : (object)truongPhong);
-
-                try
-                {
-                    if (conn.State != ConnectionState.Open)
-                        connection.Open();
-
-                    cmd.ExecuteNonQuery();
-                }
-                finally
-                {
-                    if (conn.State == ConnectionState.Open)
-                        conn.Close();
-                }
-            }
-        }
-
-        public void Xoa(string ma)
-        {
-            string sql = "DELETE FROM PhongBan WHERE MaPhongBan=@Ma";
-            using (SqlConnection connection = new SqlConnection(conn.ConnectionString))
-            using (SqlCommand cmd = new SqlCommand(sql, connection))
-            {
-                cmd.Parameters.AddWithValue("@Ma", ma);
-
-                try
-                {
-                    if (conn.State != ConnectionState.Open)
-                        connection.Open();
-
-                    cmd.ExecuteNonQuery();
-                }
-                finally
-                {
-                    if (conn.State == ConnectionState.Open)
-                        conn.Close();
-                }
-            }
-        }
-
     }
 }

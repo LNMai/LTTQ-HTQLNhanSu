@@ -179,7 +179,7 @@
             this.btnLuu.Text = "Lưu";
             this.btnLuu.UseVisualStyleBackColor = true;
             this.btnLuu.Click += new System.EventHandler(this.btnLuu_Click);
-            // 
+            //
             // panel2
             // 
             this.panel2.Controls.Add(this.cbTenPhongTimKiem);
@@ -384,7 +384,7 @@
             this.txtMaTruongPhong.Location = new System.Drawing.Point(200, 201);
             this.txtMaTruongPhong.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtMaTruongPhong.Name = "txtMaTruongPhong";
-            this.txtMaTruongPhong.Size = new System.Drawing.Size(323, 22);
+            this.txtMaTruongPhong.Size = new System.Drawing.Size(309, 22);
             this.txtMaTruongPhong.TabIndex = 30;
             // 
             // label2
@@ -401,7 +401,7 @@
             this.txtTenPB.Location = new System.Drawing.Point(200, 135);
             this.txtTenPB.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtTenPB.Name = "txtTenPB";
-            this.txtTenPB.Size = new System.Drawing.Size(323, 22);
+            this.txtTenPB.Size = new System.Drawing.Size(309, 22);
             this.txtTenPB.TabIndex = 28;
             // 
             // label1
@@ -418,7 +418,7 @@
             this.txtMaPB.Location = new System.Drawing.Point(200, 75);
             this.txtMaPB.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtMaPB.Name = "txtMaPB";
-            this.txtMaPB.Size = new System.Drawing.Size(323, 22);
+            this.txtMaPB.Size = new System.Drawing.Size(309, 22);
             this.txtMaPB.TabIndex = 26;
             // 
             // panel7

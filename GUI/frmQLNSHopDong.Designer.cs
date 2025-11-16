@@ -320,7 +320,6 @@
             this.txtNoiDung.Name = "txtNoiDung";
             this.txtNoiDung.Size = new System.Drawing.Size(359, 78);
             this.txtNoiDung.TabIndex = 5;
-            this.txtNoiDung.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
             // 
             // label12
             // 
