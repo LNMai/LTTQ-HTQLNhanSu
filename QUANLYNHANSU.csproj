@@ -241,22 +241,6 @@
     <Compile Include="GUI\frmThongTinCaNhan.Designer.cs">
       <DependentUpon>frmThongTinCaNhan.cs</DependentUpon>
     </Compile>
-    <Compile Include="Models\BangLuong.cs" />
-    <Compile Include="Models\HopDong.cs" />
-    <Compile Include="Models\KhenThuong.cs" />
-    <Compile Include="Models\Khen_NhanVien.cs" />
-    <Compile Include="Models\KiLuat.cs" />
-    <Compile Include="Models\KiLuat_NhanVien.cs" />
-    <Compile Include="Models\LoaiCong.cs" />
-    <Compile Include="Models\LoaiCong_NhanVien.cs" />
-    <Compile Include="Models\NhanVien.cs" />
-    <Compile Include="Models\PhongBan.cs" />
-    <Compile Include="Models\PhuCap.cs" />
-    <Compile Include="Models\PhuCap_NhanVien.cs" />
-    <Compile Include="Models\TaiKhoan.cs" />
-    <Compile Include="Models\TangCa.cs" />
-    <Compile Include="Models\TangCa_NhanVien.cs" />
-    <Compile Include="Models\TrinhDo.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="GUI\frmBangCong.resx">

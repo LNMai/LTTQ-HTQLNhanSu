@@ -14,7 +14,7 @@ namespace QUANLYNHANSU.GUI
 {
     public partial class frmLogin : Form
     {
-        TaiKhoanBLL taiKhoanBLL = new TaiKhoanBLL();
+        //TaiKhoanBLL taiKhoanBLL = new TaiKhoanBLL();
         
         public frmLogin()
         {
@@ -63,22 +63,28 @@ namespace QUANLYNHANSU.GUI
                 else
                     new frmMainNhanVien(maNV,tenDangNhap).Show();
 
-                MessageBox.Show("Đăng nhập thành công!", "Thông báo",
-                            MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             else
             {
-                lblThongBao.Visible = true;
                 lblThongBao.Text = "Sai tên đăng nhập hoặc mật khẩu!";
-                lblThongBao.ForeColor = System.Drawing.Color.Red;
+                lblThongBao.ForeColor = Color.Red;
+                lblThongBao.Visible = true;
+
+                lblThongBao.AutoSize = true; 
                 lblThongBao.Left = (paBoxDangNhap.Width - lblThongBao.Width) / 2;
+
             }
         }
-
-
         private void chbHienMK_CheckedChanged(object sender, EventArgs e)
         {
             txtMatKhau.UseSystemPasswordChar = !chbHienMK.Checked;
         }
+
+        private void txtMatKhau_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+                btnDangNhap.PerformClick();
+        }
+
     }
 }

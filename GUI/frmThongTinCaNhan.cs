@@ -17,33 +17,57 @@ namespace QUANLYNHANSU.GUI
         private NhanVienBLL bll = new NhanVienBLL();
         private TaiKhoanBLL tkBLL = new TaiKhoanBLL();
         private string tenDangNhap;
+
         public frmThongTinCaNhan(string tenDangNhap)
         {
             InitializeComponent();
             this.tenDangNhap = tenDangNhap;
         }
+        private void CenterControl(Control c, Control container)
+        {
+            c.Left = (container.ClientSize.Width - c.Width) / 2;
+            c.Top = (container.ClientSize.Height - c.Height) / 2;
+        }
 
         private void frmThongTinCaNhan_Load(object sender, EventArgs e)
         {
-            label1.Left = (panel5.ClientSize.Width - label1.Width) / 2;
-            label1.Top = (panel5.ClientSize.Height - label1.Height) / 2;
+            CenterControl(label1, panel5);
+            CenterControl(label22, panel8);
+            CenterControl(label23, panel29);
 
-            label22.Left = (panel8.ClientSize.Width - label22.Width) / 2;
-            label22.Top = (panel8.ClientSize.Height - label22.Height) / 2;
-
-            label23.Left = (panel29.ClientSize.Width - label23.Width) / 2;
-            label23.Top = (panel29.ClientSize.Height - label23.Height) / 2;
             txtMatKhau.UseSystemPasswordChar = true;
             btnShowHide.FlatStyle = FlatStyle.Flat;
             btnShowHide.FlatAppearance.BorderSize = 0;
             btnShowHide.BackColor = Color.White;
-            btnShowHide.TabStop = false; // không hiện viền khi focus
+            btnShowHide.TabStop = false; 
             btnShowHide.Cursor = Cursors.Hand;
 
             HienThiThongTinCaNhan();
 
-
             EnableForm(false);
+        }
+        private void EnableForm(bool enable)
+        {
+            txtMaNV.ReadOnly = !enable;
+            txtHoTen.ReadOnly = !enable;
+            txtGioiTinh.ReadOnly = !enable;
+            dtpNgaySinh.Enabled = enable;
+            txtSDT.ReadOnly = !enable;
+            txtCCCD.ReadOnly = !enable;
+            txtDiaChi.ReadOnly = !enable;
+            txtEmail.ReadOnly = !enable;
+            txtTrangThai.ReadOnly = !enable;
+            txtPhongBan.ReadOnly = !enable;
+            txtTrinhDo.ReadOnly = !enable;
+            txtChucVu.ReadOnly = !enable;
+            txtSoBH.ReadOnly = !enable;
+            txtMucDongBH.ReadOnly = !enable;
+            txtSTK.ReadOnly = !enable;
+            txtTrangThai.ReadOnly = !enable;
+            txtMaNgDung.ReadOnly = !enable;
+            txtVaiTro.ReadOnly = !enable;
+            txtTenDangNhap.ReadOnly = !enable;
+            txtMatKhau.ReadOnly = !enable;
         }
         private void HienThiThongTinCaNhan()
         {
@@ -87,30 +111,7 @@ namespace QUANLYNHANSU.GUI
                 MessageBox.Show("Không tìm thấy thông tin tài khoản của nhân viên ", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
-                private void EnableForm(bool enable)
-                {
-                    // Khóa/Mở toàn bộ control nhập liệu
-                    txtMaNV.ReadOnly = !enable;
-                    txtHoTen.ReadOnly = !enable;
-                    txtGioiTinh.ReadOnly = !enable;
-                    dtpNgaySinh.Enabled = enable;
-                    txtSDT.ReadOnly = !enable;
-                    txtCCCD.ReadOnly = !enable;
-                    txtDiaChi.ReadOnly = !enable;
-                    txtEmail.ReadOnly = !enable;
-                    txtTrangThai.ReadOnly = !enable;
-                    txtPhongBan.ReadOnly = !enable;
-                    txtTrinhDo.ReadOnly = !enable;
-                    txtChucVu.ReadOnly = !enable;
-                    txtSoBH.ReadOnly = !enable;
-                    txtMucDongBH.ReadOnly = !enable;
-                    txtSTK.ReadOnly = !enable;
-                    txtTrangThai.ReadOnly = !enable;
-                    txtMaNgDung.ReadOnly = !enable;
-                    txtTenDangNhap.ReadOnly = !enable;
-                    txtMatKhau.ReadOnly = !enable;
-                    txtVaiTro.ReadOnly = !enable;
-                }
+                
         private void btnThoat_Click(object sender, EventArgs e)
         {
             this.Close();
@@ -146,17 +147,15 @@ namespace QUANLYNHANSU.GUI
                 bool result = tkBLL.CapNhatTaiKhoan(tenDangNhap, matKhau, vaiTro);
                 if (result)
                 {
-                    MessageBox.Show("Cập nhật tài khoản thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show("Cập nhật tài khoản thành công!", "Thông báo");
                     txtMatKhau.ReadOnly = true;
                     btnLuu.Enabled = false;
                 }
                 else
                 {
+                    MessageBox.Show("Không thể cập nhật tài khoản!", "Lỗi");
+                }
 
-                }
-                {
-                    MessageBox.Show("Không thể cập nhật tài khoản!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
             }
             catch (Exception ex)
             {
@@ -169,13 +168,13 @@ namespace QUANLYNHANSU.GUI
             if (isPasswordVisible)
             {
                 txtMatKhau.UseSystemPasswordChar = true;
-                btnShowHide.Text = "👁"; // biểu tượng mắt mở
+                btnShowHide.Text = "👁"; 
                 isPasswordVisible = false;
             }
             else
             {
                 txtMatKhau.UseSystemPasswordChar = false;
-                btnShowHide.Text = "🙈"; // biểu tượng mắt nhắm
+                btnShowHide.Text = "🙈"; 
                 isPasswordVisible = true;
             }
         }

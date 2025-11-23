@@ -27,10 +27,18 @@ namespace QUANLYNHANSU.GUI
         private void frmBoSungKhauTru_Load(object sender, EventArgs e)
         {
             label1.Left = (panel8.ClientSize.Width - label1.Width) / 2; 
+
             SetupDataGridView(dgvTangCa);
             SetupDataGridView(dgvKhenThuong);
             SetupDataGridView(dgvKiLuat);
             LoadTatCaKhauTru();
+
+            cbThang.DataSource = Enumerable.Range(1, 12).ToList();
+            cbNam.DataSource = Enumerable.Range(DateTime.Now.Year - 5, 10).ToList();
+
+            cbThang.SelectedIndex = DateTime.Now.Month - 1;
+            cbNam.SelectedItem = DateTime.Now.Year;
+
         }
         private void SetupDataGridView(DataGridView dgv)
         {

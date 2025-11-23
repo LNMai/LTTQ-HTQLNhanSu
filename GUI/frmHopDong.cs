@@ -27,33 +27,47 @@ namespace QUANLYNHANSU.GUI
         private void frmHopDong_Load(object sender, EventArgs e)
         {
             label1.Left = (panel8.ClientSize.Width - label1.Width) / 2;
-            HienThiThongTinCaNhan();
-            HienThiPhuCap();
+            if (HienThiThongTinCaNhan())
+                HienThiPhuCap();
             EnableForm(false);
         }
-        private void HienThiThongTinCaNhan()
+        private bool HienThiThongTinCaNhan()
         {
             DataTable dt = hopDongBLL.LayHopDong(tenDangNhap);
-            if (dt.Rows.Count > 0)
+
+            if (dt.Rows.Count == 0)
             {
-                DataRow row = dt.Rows[0];
-                txtMaHD.Text = row["MaHopDong"].ToString();
-                txtMaNV.Text = row["MaNV"].ToString();
-                txtThoiHan.Text = row["ThoiHan"].ToString();
-                txtNoiDung.Text= row["NoiDung"].ToString() ;
-                txtLanKi.Text = row["LanKi"].ToString();
-                txtHSLuong.Text = row["HeSoLuong"].ToString();
-                if (DateTime.TryParse(row["NgayBatDau"].ToString(), out DateTime nbd))
-                    dtpNgayBD.Value = nbd;
-                if (DateTime.TryParse(row["NgayKetThuc"].ToString(), out DateTime nkt))
-                    dtpNgayKT.Value = nkt;
-                txtLuongCB.Text = row["LuongCoBan"].ToString();
-                maNhanVien = row["MaNV"].ToString();
+                txtMaHD.Clear();
+                txtMaNV.Clear();
+                txtThoiHan.Clear();
+                txtNoiDung.Clear();
+                txtLanKi.Clear();
+                txtHSLuong.Clear();
+                txtLuongCB.Clear();
+                dgvPhuCap_NhanVien.DataSource = null;
+                EnableForm(false);
+
+                this.BeginInvoke(new Action(() =>
+                {
+                    MessageBox.Show("Không tìm thấy thông tin hợp đồng!", "Thông báo");
+                }));
+                return false;
             }
-            else
-            {
-                MessageBox.Show("Không tìm thấy thông tin hop dong!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            }
+            DataRow row = dt.Rows[0];
+            txtMaHD.Text = row["MaHopDong"].ToString();
+            txtMaNV.Text = row["MaNV"].ToString();
+            txtThoiHan.Text = row["ThoiHan"].ToString();
+            txtNoiDung.Text = row["NoiDung"].ToString();
+            txtLanKi.Text = row["LanKi"].ToString();
+            txtHSLuong.Text = row["HeSoLuong"].ToString();
+            if (DateTime.TryParse(row["NgayBatDau"].ToString(), out DateTime nbd))
+                dtpNgayBD.Value = nbd;
+            if (DateTime.TryParse(row["NgayKetThuc"].ToString(), out DateTime nkt))
+                dtpNgayKT.Value = nkt;
+            txtLuongCB.Text = row["LuongCoBan"].ToString();
+            maNhanVien = row["MaNV"].ToString();
+
+            return true;
         }
         private void EnableForm(bool enable)
         {
@@ -71,17 +85,29 @@ namespace QUANLYNHANSU.GUI
         private void HienThiPhuCap()
         {
             if (string.IsNullOrEmpty(maNhanVien))
+            {
+                dgvPhuCap_NhanVien.DataSource = null;
                 return;
+            }
             DataTable dtPhuCap = pcnvBLL.LayNhanVien(maNhanVien);
+
             dgvPhuCap_NhanVien.DataSource = dtPhuCap;
 
-            // Tùy chỉnh hiển thị nếu cần
+            if (dtPhuCap == null || dtPhuCap.Rows.Count == 0)
+            {
+                this.BeginInvoke(new Action(() =>
+                {
+                    MessageBox.Show("Nhân viên này chưa có phụ cấp", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }));
+                return;
+            }
+
             dgvPhuCap_NhanVien.Columns["MaNV"].HeaderText = "Mã nhân viên";
             dgvPhuCap_NhanVien.Columns["HoTen"].HeaderText = "Họ tên";
             dgvPhuCap_NhanVien.Columns["MaPhuCap"].HeaderText = "Mã phụ cấp";
             dgvPhuCap_NhanVien.Columns["TenPhuCap"].HeaderText = "Tên phụ cấp";
             dgvPhuCap_NhanVien.Columns["TienPhuCap"].HeaderText = "Tiền phụ cấp";
-            dgvPhuCap_NhanVien.Columns["TienPhuCap"].DefaultCellStyle.Format = "N0"; // định dạng số
+            dgvPhuCap_NhanVien.Columns["TienPhuCap"].DefaultCellStyle.Format = "N0"; 
         }
 
         private void btnThoat_Click(object sender, EventArgs e)

@@ -1,5 +1,4 @@
 ﻿using QUANLYNHANSU.BLL;
-using QUANLYNHANSU.Models;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -25,6 +24,7 @@ namespace QUANLYNHANSU.DAL
             da.Fill(dt);
             return dt;
         }
+
         public DataTable LayBangCongTheoThangNam(string maNV, int thang, int nam)
         {
             string sql = @"

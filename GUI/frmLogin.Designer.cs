@@ -87,6 +87,7 @@ namespace QUANLYNHANSU.GUI
             this.txtMatKhau.Size = new System.Drawing.Size(321, 22);
             this.txtMatKhau.TabIndex = 16;
             this.txtMatKhau.UseSystemPasswordChar = true;
+            this.txtMatKhau.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtMatKhau_KeyDown);
             // 
             // txtTenDangNhap
             // 

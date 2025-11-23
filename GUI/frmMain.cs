@@ -45,7 +45,7 @@ namespace QUANLYNHANSU.GUI
         }
         private void HighlightTab(Button selectedButton)
         {
-            Button[] tabs = { btnQLNhanSu, btnQLLuong, btnQLCong, btnThuongPhat, btnThongTinCaNhan };
+            Button[] tabs = { btnQLNhanSu, btnQLLuong, btnQLCong, btnThuongPhat};
 
             foreach (Button btn in tabs)
             {
@@ -65,8 +65,14 @@ namespace QUANLYNHANSU.GUI
             StyleButton(btnQLNhanSu);
             StyleButton(btnQLCong);
             StyleButton(btnQLLuong);
-            StyleButton(btnThongTinCaNhan);
             StyleButton(btnThuongPhat);
+
+            cbTTCaNhan.Items.Add("Thông tin cá nhân");
+            cbTTCaNhan.Items.Add("Bảng công");
+            cbTTCaNhan.Items.Add("Khấu trừ - Bổ sung");
+            cbTTCaNhan.Items.Add("Bảng lương");
+            cbTTCaNhan.Items.Add("Hợp đồng");
+
         }
 
         private void btnQLNhanSu_Click(object sender, EventArgs e)
@@ -114,10 +120,39 @@ namespace QUANLYNHANSU.GUI
             label1.Left = (panel3.ClientSize.Width - label1.Width) / 2;
         }
 
-        private void btnThongTinCaNhan_Click(object sender, EventArgs e)
+        private void cbTTCaNhan_SelectedIndexChanged(object sender, EventArgs e)
         {
-            MoFormCon(new frmQLTTCaNhan(tenDangNhap, maNV));
-            HighlightTab(btnThongTinCaNhan);
+            if (cbTTCaNhan.SelectedItem == null) return;
+
+            string value = cbTTCaNhan.SelectedItem.ToString();
+
+            switch (value)
+            {
+                case "Thông tin cá nhân":
+                    MoFormCon(new frmThongTinCaNhan(tenDangNhap));
+                    break;
+
+                case "Bảng công":
+                    MoFormCon(new frmBangCong(maNV));
+                    break;
+
+                case "Khấu trừ - Bổ sung":
+                    MoFormCon(new frmBoSungKhauTru(maNV));
+                    break;
+
+                case "Bảng lương":
+                    MoFormCon(new frmBangLuong(maNV));
+                    break;
+
+                case "Hợp đồng":
+                    MoFormCon(new frmHopDong(tenDangNhap));
+                    break;
+
+                default:
+                    MoFormCon(new frmThongTinCaNhan(tenDangNhap));
+                    break;
+            }
         }
+
     }
 }

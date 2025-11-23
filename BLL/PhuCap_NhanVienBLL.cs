@@ -1,5 +1,4 @@
 ﻿using QUANLYNHANSU.DAL;
-using QUANLYNHANSU.Models;
 using System;
 using System.Collections.Generic;
 using System.Data;

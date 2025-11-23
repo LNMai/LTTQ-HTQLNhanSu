@@ -26,11 +26,6 @@ namespace QUANLYNHANSU.GUI
             label1.Left = (panel8.ClientSize.Width - label1.Width) / 2;
             label1.Top = (panel8.ClientSize.Height - label1.Height) / 2;
 
-            if (string.IsNullOrEmpty(maNV))
-            {
-                MessageBox.Show("Mã nhân viên chưa được truyền vào form!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
             LoadTatCaBangCong();
         }
         private void btnXem_Click(object sender, EventArgs e)
@@ -45,66 +40,68 @@ namespace QUANLYNHANSU.GUI
             int nam = Convert.ToInt32(cbNam.SelectedItem);
 
             DataTable dt = lcnvBll.LayDanhSach();
-            if (!string.IsNullOrEmpty(maNV))
+
+            if (dt == null)
+                dt = new DataTable();
+
+            // Lọc theo nhân viên
+            if (!string.IsNullOrEmpty(maNV) && dt.Rows.Count > 0)
             {
-                var rows = dt.AsEnumerable()
-                             .Where(r => r.Field<string>("MaNV") == maNV);
-                dt = rows.Any() ? rows.CopyToDataTable() : null;
+                var rows = dt.AsEnumerable().Where(r => r.Field<string>("MaNV") == maNV);
+                dt = rows.Any() ? rows.CopyToDataTable() : new DataTable();
             }
-            if (dt != null)
+
+            // Lọc theo tháng/năm
+            if (dt.Rows.Count > 0 && dt.Columns.Contains("NgayLam"))
             {
                 var filtered = dt.AsEnumerable()
                                  .Where(r => r.Field<DateTime>("NgayLam").Month == thang &&
                                              r.Field<DateTime>("NgayLam").Year == nam);
-                dt = filtered.Any() ? filtered.CopyToDataTable() : null;
-            }
-
-            if (dt == null || dt.Rows.Count == 0)
-            {
-                dgvBangCong.DataSource = null;
-                MessageBox.Show($"Không có dữ liệu chấm công cho tháng {thang}/{nam}.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
+                dt = filtered.Any() ? filtered.CopyToDataTable() : new DataTable();
             }
 
             dgvBangCong.DataSource = dt;
+            SetupDataGridView(dgvBangCong);
+
+            if (dt.Rows.Count == 0)
+            {
+                MessageBox.Show($"Không có dữ liệu chấm công cho tháng {thang}/{nam}.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
         }
 
+        private void SetupDataGridView(DataGridView dgv)
+        {
+            dgv.ReadOnly = true;
+            dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgv.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+        }
         private void LoadTatCaBangCong()
         {
             try
             {
-                DataTable dt = lcnvBll.LayDanhSach();
+                DataTable dt = lcnvBll.LocCongNV(maNV) ?? new DataTable();
 
-                if (!string.IsNullOrEmpty(maNV))
+                if (!string.IsNullOrEmpty(maNV) && dt.Rows.Count > 0)
                 {
-                    var rows = dt.AsEnumerable()
-                                 .Where(r => r.Field<string>("MaNV") == maNV);
-                    if (rows.Any())
-                        dt = rows.CopyToDataTable();
-                    else
-                        dt = null;
-                }
-
-                if (dt == null || dt.Rows.Count == 0)
-                {
-                    dgvBangCong.DataSource = null;
-                    MessageBox.Show("Không có dữ liệu chấm công.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    return;
+                    var rows = dt.AsEnumerable().Where(r => r.Field<string>("MaNV") == maNV);
+                    dt = rows.Any() ? rows.CopyToDataTable() : new DataTable();
                 }
 
                 dgvBangCong.DataSource = dt;
-                dgvBangCong.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-                dgvBangCong.ReadOnly = true;
-                dgvBangCong.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+                SetupDataGridView(dgvBangCong);
 
-                if (dt.Columns.Contains("MaNV"))
+                if (dt.Rows.Count > 0)
                 {
-                    dgvBangCong.Columns["MaNV"].HeaderText = "Mã nhân viên";
-                    dgvBangCong.Columns["TenLoaiCong"].HeaderText = "Loại công";
-                    dgvBangCong.Columns["NgayLam"].HeaderText = "Ngày làm";
-                    dgvBangCong.Columns["GioVao"].HeaderText = "Giờ vào";
-                    dgvBangCong.Columns["GioRa"].HeaderText = "Giờ ra";
-                    dgvBangCong.Columns["HeSo"].HeaderText = "Hệ số";
+                    if (dt.Columns.Contains("MaNV")) dgvBangCong.Columns["MaNV"].HeaderText = "Mã nhân viên";
+                    if (dt.Columns.Contains("TenLoaiCong")) dgvBangCong.Columns["TenLoaiCong"].HeaderText = "Loại công";
+                    if (dt.Columns.Contains("NgayLam")) dgvBangCong.Columns["NgayLam"].HeaderText = "Ngày làm";
+                    if (dt.Columns.Contains("GioVao")) dgvBangCong.Columns["GioVao"].HeaderText = "Giờ vào";
+                    if (dt.Columns.Contains("GioRa")) dgvBangCong.Columns["GioRa"].HeaderText = "Giờ ra";
+                    if (dt.Columns.Contains("HeSo")) dgvBangCong.Columns["HeSo"].HeaderText = "Hệ số";
+                }
+                else
+                {
+                    MessageBox.Show("Không có dữ liệu chấm công.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
             }
             catch (Exception ex)
@@ -112,6 +109,7 @@ namespace QUANLYNHANSU.GUI
                 MessageBox.Show("Lỗi khi tải bảng công: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
         private void btnThoat_Click(object sender, EventArgs e)
         {
             this.Close();

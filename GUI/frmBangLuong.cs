@@ -26,8 +26,16 @@ namespace QUANLYNHANSU.GUI
         {
             label1.Left = (panel8.ClientSize.Width - label1.Width) / 2;
             label1.Top = (panel8.ClientSize.Height - label1.Height) / 2;
+
             SetupDataGridView(dgvBangLuong);
             LoadTatCaBangLuong();
+
+            cbThang.DataSource = Enumerable.Range(1, 12).ToList();
+            cbNam.DataSource = Enumerable.Range(DateTime.Now.Year - 5, 10).ToList();
+
+            cbThang.SelectedIndex = DateTime.Now.Month - 1;
+            cbNam.SelectedItem = DateTime.Now.Year;
+
         }
         private void SetupDataGridView(DataGridView dgv)
         {
@@ -36,17 +44,22 @@ namespace QUANLYNHANSU.GUI
             dgv.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         }
 
-        private void btnThoat_Click(object sender, EventArgs e)
-        {
-            this.Close();
-        }
         private void LoadTatCaBangLuong()
         {
             try
             {
                 DataTable dtBangLuong = blBLL.LayBangLuongNhanVien(maNV);
+
                 dgvBangLuong.DataSource = dtBangLuong;
-                
+                SetupDataGridView(dgvBangLuong);
+
+                if (dtBangLuong == null || dtBangLuong.Rows.Count == 0)
+                {
+                    this.BeginInvoke(new Action(() =>
+                    {
+                        MessageBox.Show("Không có dữ liệu bảng lương.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }));
+                }
             }
             catch (Exception ex)
             {
@@ -68,7 +81,17 @@ namespace QUANLYNHANSU.GUI
             try
             {
                 DataTable dtBL = blBLL.LayBangLuong(thang, nam, maNV);
+
                 dgvBangLuong.DataSource = dtBL;
+                SetupDataGridView(dgvBangLuong);
+
+                if (dtBL == null || dtBL.Rows.Count == 0)
+                {
+                    this.BeginInvoke(new Action(() =>
+                    {
+                        MessageBox.Show($"Không có bảng lương cho tháng {thang}/{nam}.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }));
+                }
             }
             catch (Exception ex)
             {
@@ -76,7 +99,7 @@ namespace QUANLYNHANSU.GUI
             }
         }
 
-        private void btnThoat_Click_1(object sender, EventArgs e)
+        private void btnThoat_Click(object sender, EventArgs e)
         {
             this.Close();
         }

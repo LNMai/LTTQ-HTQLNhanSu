@@ -43,8 +43,10 @@ namespace QUANLYNHANSU.GUI
         private void InitializeComponent()
         {
             this.panelMenu = new System.Windows.Forms.Panel();
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.btnThongTinCaNhan = new System.Windows.Forms.Button();
+            this.panel9 = new System.Windows.Forms.Panel();
+            this.cbTTCaNhan = new System.Windows.Forms.ComboBox();
+            this.panel11 = new System.Windows.Forms.Panel();
+            this.label3 = new System.Windows.Forms.Label();
             this.panel10 = new System.Windows.Forms.Panel();
             this.btnThuongPhat = new System.Windows.Forms.Button();
             this.panel1 = new System.Windows.Forms.Panel();
@@ -62,7 +64,8 @@ namespace QUANLYNHANSU.GUI
             this.label1 = new System.Windows.Forms.Label();
             this.panelView = new System.Windows.Forms.Panel();
             this.panelMenu.SuspendLayout();
-            this.panel2.SuspendLayout();
+            this.panel9.SuspendLayout();
+            this.panel11.SuspendLayout();
             this.panel10.SuspendLayout();
             this.panel1.SuspendLayout();
             this.panel7.SuspendLayout();
@@ -75,7 +78,8 @@ namespace QUANLYNHANSU.GUI
             // panelMenu
             // 
             this.panelMenu.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(10)))), ((int)(((byte)(35)))), ((int)(((byte)(100)))));
-            this.panelMenu.Controls.Add(this.panel2);
+            this.panelMenu.Controls.Add(this.panel9);
+            this.panelMenu.Controls.Add(this.panel11);
             this.panelMenu.Controls.Add(this.panel10);
             this.panelMenu.Controls.Add(this.panel1);
             this.panelMenu.Controls.Add(this.panel7);
@@ -89,28 +93,50 @@ namespace QUANLYNHANSU.GUI
             this.panelMenu.Size = new System.Drawing.Size(290, 731);
             this.panelMenu.TabIndex = 0;
             // 
-            // panel2
+            // panel9
             // 
-            this.panel2.Controls.Add(this.btnThongTinCaNhan);
-            this.panel2.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel2.Location = new System.Drawing.Point(0, 370);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(290, 50);
-            this.panel2.TabIndex = 12;
+            this.panel9.Controls.Add(this.cbTTCaNhan);
+            this.panel9.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel9.Location = new System.Drawing.Point(0, 420);
+            this.panel9.Name = "panel9";
+            this.panel9.Size = new System.Drawing.Size(290, 50);
+            this.panel9.TabIndex = 15;
             // 
-            // btnThongTinCaNhan
+            // cbTTCaNhan
             // 
-            this.btnThongTinCaNhan.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(60)))), ((int)(((byte)(140)))));
-            this.btnThongTinCaNhan.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.btnThongTinCaNhan.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnThongTinCaNhan.ForeColor = System.Drawing.Color.White;
-            this.btnThongTinCaNhan.Location = new System.Drawing.Point(0, 0);
-            this.btnThongTinCaNhan.Name = "btnThongTinCaNhan";
-            this.btnThongTinCaNhan.Size = new System.Drawing.Size(290, 50);
-            this.btnThongTinCaNhan.TabIndex = 3;
-            this.btnThongTinCaNhan.Text = "Thông tin cá nhân";
-            this.btnThongTinCaNhan.UseVisualStyleBackColor = false;
-            this.btnThongTinCaNhan.Click += new System.EventHandler(this.btnThongTinCaNhan_Click);
+            this.cbTTCaNhan.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.cbTTCaNhan.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(60)))), ((int)(((byte)(140)))));
+            this.cbTTCaNhan.FormattingEnabled = true;
+            this.cbTTCaNhan.Location = new System.Drawing.Point(0, 0);
+            this.cbTTCaNhan.Name = "cbTTCaNhan";
+            this.cbTTCaNhan.Size = new System.Drawing.Size(290, 24);
+            this.cbTTCaNhan.TabIndex = 0;
+            this.cbTTCaNhan.Text = "Chọn thông tin cần xem";
+            this.cbTTCaNhan.SelectedIndexChanged += new System.EventHandler(this.cbTTCaNhan_SelectedIndexChanged);
+            // 
+            // panel11
+            // 
+            this.panel11.Controls.Add(this.label3);
+            this.panel11.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel11.Location = new System.Drawing.Point(0, 370);
+            this.panel11.Name = "panel11";
+            this.panel11.Size = new System.Drawing.Size(290, 50);
+            this.panel11.TabIndex = 13;
+            // 
+            // label3
+            // 
+            this.label3.AllowDrop = true;
+            this.label3.AutoSize = true;
+            this.label3.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(163)));
+            this.label3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(230)))), ((int)(((byte)(230)))));
+            this.label3.Location = new System.Drawing.Point(0, 0);
+            this.label3.Name = "label3";
+            this.label3.Padding = new System.Windows.Forms.Padding(40, 13, 40, 10);
+            this.label3.Size = new System.Drawing.Size(281, 49);
+            this.label3.TabIndex = 17;
+            this.label3.Text = "Thông tin cá nhân";
+            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // panel10
             // 
@@ -245,7 +271,7 @@ namespace QUANLYNHANSU.GUI
             this.label2.Name = "label2";
             this.label2.Padding = new System.Windows.Forms.Padding(40, 13, 40, 10);
             this.label2.Size = new System.Drawing.Size(290, 49);
-            this.label2.TabIndex = 0;
+            this.label2.TabIndex = 16;
             this.label2.Text = "Chức năng quản lý";
             this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
@@ -304,7 +330,9 @@ namespace QUANLYNHANSU.GUI
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.Load += new System.EventHandler(this.frmMain_Load);
             this.panelMenu.ResumeLayout(false);
-            this.panel2.ResumeLayout(false);
+            this.panel9.ResumeLayout(false);
+            this.panel11.ResumeLayout(false);
+            this.panel11.PerformLayout();
             this.panel10.ResumeLayout(false);
             this.panel1.ResumeLayout(false);
             this.panel7.ResumeLayout(false);
@@ -330,14 +358,16 @@ namespace QUANLYNHANSU.GUI
         private System.Windows.Forms.Panel panel4;
         private System.Windows.Forms.Button btnQLNhanSu;
         private System.Windows.Forms.Panel panel3;
-        private System.Windows.Forms.Label label2;
         private Label label1;
         private Panel panel1;
         private Button btnDangXuat;
         private Panel panel8;
         private Panel panel10;
-        private Panel panel2;
-        private Button btnThongTinCaNhan;
         private Button btnThuongPhat;
+        private Panel panel9;
+        private ComboBox cbTTCaNhan;
+        private Panel panel11;
+        private Label label3;
+        private Label label2;
     }
 }
