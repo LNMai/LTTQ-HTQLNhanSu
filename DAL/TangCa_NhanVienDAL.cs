@@ -32,7 +32,29 @@ namespace QUANLYNHANSU.DAL
             da.Fill(dt);
             return dt;
         }
-        public DataTable LayTangCaTheoThangNam(int thang, int nam, string maNV)
+        
+        public DataTable LocTCThangNam(int thang, int nam)
+        {
+            string sql = "SELECT MaNV, SoGioTangCa, NgayTangCa " +
+                         "FROM TangCa_NhanVien " +
+                         "WHERE MONTH(NgayTangCa) = @Thang AND YEAR(NgayTangCa) = @Nam";
+
+
+            using (SqlConnection connection = new SqlConnection(conn.ConnectionString))
+            {
+                using (SqlCommand cmd = new SqlCommand(sql, connection))
+                {
+                    cmd.Parameters.AddWithValue("@Thang", thang);
+                    cmd.Parameters.AddWithValue("@Nam", nam);
+
+                    SqlDataAdapter da = new SqlDataAdapter(cmd);
+                    DataTable dt = new DataTable();
+                    da.Fill(dt);
+                    return dt;
+                }
+            }
+        }
+        public DataTable LayTangCaTheoNVThangNam(int thang, int nam, string maNV)
         {
             string sql = "SELECT MaNV, SoGioTangCa, NgayTangCa " +
                          "FROM TangCa_NhanVien " +

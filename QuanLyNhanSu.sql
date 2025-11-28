@@ -62,7 +62,7 @@ GO
 
 -- HỢP ĐỒNG
 CREATE TABLE HopDong (
-    MaHopDong VARCHAR(10) PRIMARY KEY NOT NULL,
+    MaHopDong VARCHAR(50) PRIMARY KEY NOT NULL,
     ThoiHan NVARCHAR(50),
     NgayBatDau DATE NOT NULL,
     NgayKetThuc DATE NOT NULL,
@@ -77,6 +77,7 @@ GO
 
 
 
+
 -- LOẠI CÔNG
 CREATE TABLE LoaiCong (
     MaLoaiCong VARCHAR(10) PRIMARY KEY NOT NULL,
@@ -85,9 +86,9 @@ CREATE TABLE LoaiCong (
 );
 GO
 insert into LoaiCong
-values('LC01', 'Ngày thường', 1),
-	('LC02', 'Chủ nhật', 1.3),
-	('LC03', 'Ngày lễ', 1.7);
+values('LC01', N'Ngày thường', 1),
+	('LC02', N'Chủ nhật', 1.3),
+	('LC03', N'Ngày lễ', 1.7);
 
 
 -- PHỤ CẤP
@@ -98,9 +99,10 @@ CREATE TABLE PhuCap (
 );
 GO
 insert into PhuCap values
-('PC01', 'Phụ cấp xăng xe', 500000),
+('PC01', N'Phụ cấp xăng xe', 500000),
 ('PC02', N'Phụ cấp trách nhiệm', 1000000),
 ('PC03', N'Phụ cấp công tác', 3000000);
+
 
 -- KHEN THƯỞNG
 CREATE TABLE KhenThuong (
@@ -118,7 +120,21 @@ CREATE TABLE KiLuat (
 );
 GO
 insert into KiLuat values
-('KL01', 'Đi làm muộn', 100000);
+('KL01', N'Đi làm muộn', 100000);
+
+INSERT INTO KiLuat VALUES
+('KL02', N'Về sớm không lý do', 100000),
+('KL03', N'Nghỉ không phép', 300000),
+('KL04', N'Không chấm công / quên chấm công', 50000),
+('KL05', N'Không mặc đồng phục', 50000),
+('KL06', N'Không đeo thẻ nhân viên', 50000),
+('KL07', N'Sử dụng điện thoại trong giờ làm', 80000),
+('KL08', N'Hút thuốc sai quy định', 100000),
+('KL09', N'Không hoàn thành công việc được giao', 200000),
+('KL10', N'Gây thất thoát tài sản', 1000000),
+('KL11', N'Làm việc riêng trong giờ làm', 50000),
+('KL12', N'Chậm tiến độ dự án', 150000);
+
 
 -- TÀI KHOẢN
 CREATE TABLE TaiKhoan (
@@ -148,28 +164,76 @@ VALUES
  'PB03', 'TD02', N'Nhân viên',
  '099204003950', 1000000, '1209338921'),
 
+ --NV3
 ('NV0003', N'Lê Văn C', 1, '1999-08-20', '0912987678', '987234321098',
  N'Hà Nội', 'vanC@example.com', N'Đang làm việc',
  'PB06', 'TD02', N'Nhân viên',
  '09293933040', 800000, '7829330482');
- select * from TaiKhoan
+go
+INSERT INTO NhanVien (
+    MaNV, HoTen, GioiTinh, NgaySinh, SDT, CCCD, DiaChi,
+    Email, TrangThai, MaPhongBan, MaTrinhDo, ChucVu,
+    SoBaoHiemXaHoi, MucDong, SoTaiKhoan
+)
+VALUES
+-- Nhân viên 4
+('NV0004', N'Phạm Thị D', 0, '1998-03-15', '0908877665', '456789123456',
+ N'Đà Nẵng', 'thid@example.com', N'Đang làm việc',
+ 'PB02', 'TD02', N'Nhân viên',
+ '033929483920', 900000, '1029384756'),
+
+-- Nhân viên 5
+('NV0005', N'Võ Minh E', 1, '1992-11-02', '0905566778', '654321987654',
+ N'Hải Phòng', 'minhe@example.com', N'Đang làm việc',
+ 'PB01', 'TD03', N'Trưởng phòng',
+ '044839203940', 1200000, '5647382910');
+
+
 INSERT INTO TaiKhoan VALUES 
 ('TK0001', 'admin', '123', 'NV0001', N'Quản trị viên'),
 ('TK0002', 'staff', '123', 'NV0002', N'Người dùng'),
 ('TK0003', 'levanc', '123', 'NV0003', N'Người dùng');
+go
+INSERT INTO TaiKhoan VALUES 
+('TK0004', 'thid', '123', 'NV0004', N'Người dùng'),
+('TK0005', 'minhe', '123', 'NV0005', N'Người dùng');
+
 GO
-select * from HopDong
+
 INSERT INTO HopDong ( MaHopDong, ThoiHan, NgayBatDau, NgayKetThuc, NoiDung, LanKi, HeSoLuong, MaNV, LuongCoBan)
 VALUES (
     'HD00022424', N'12 tháng', '2024-01-01', '2024-12-31',
     N'Hợp đồng lao động thời hạn 12 tháng cho vị trí Nhân viên Marketing.',
     1, 2, 'NV0002', 700000);
-
+go
 INSERT INTO HopDong ( MaHopDong, ThoiHan, NgayBatDau, NgayKetThuc, NoiDung, LanKi, HeSoLuong, MaNV, LuongCoBan)
 VALUES
 ('HD0003', N'24 tháng', '2024-01-01', '2025-12-31',
  N'Hợp đồng lao động thời hạn 24 tháng cho nhân viên Lê Văn C.',
  1, 2.4, 'NV0003', 7000000);
+ go
+ INSERT INTO HopDong (
+    MaHopDong, ThoiHan, NgayBatDau, NgayKetThuc,
+    NoiDung, LanKi, HeSoLuong, MaNV, LuongCoBan
+)
+VALUES (
+    'HD00042025X1', N'12 tháng', '2025-01-01', '2025-12-31',
+    N'Hợp đồng lao động 12 tháng cho nhân viên Phạm Thị D.',
+    1, 2.0, 'NV0004', 8500000
+);
+go
+INSERT INTO HopDong (
+    MaHopDong, ThoiHan, NgayBatDau, NgayKetThuc,
+    NoiDung, LanKi, HeSoLuong, MaNV, LuongCoBan
+)
+VALUES (
+    'HD00052025Z9', N'36 tháng', '2025-01-01', '2027-12-31',
+    N'Hợp đồng lao động 36 tháng cho Trưởng phòng Võ Minh E.',
+    1, 3.2, 'NV0005', 15000000
+);
+go
+
+
 -- BẢNG LƯƠNG
 CREATE TABLE BangLuong (
     MaBangLuong VARCHAR(10) PRIMARY KEY,
@@ -230,8 +294,7 @@ VALUES
 ('LC01', 'NV0002', '2024-11-28', '08:00', '17:00'),
 ('LC01', 'NV0002', '2024-11-29', '08:06', '17:10'),
 ('LC01', 'NV0002', '2024-11-30', '08:00', '17:02');
-
-
+go
 INSERT INTO LoaiCong_NhanVien (MaLoaiCong, MaNV, NgayLam, GioVao, GioRa)
 VALUES
 ('LC01','NV0003','2024-12-02','07:55','17:00'),
@@ -260,8 +323,72 @@ VALUES
 ('LC01','NV0003','2024-12-28','07:55','17:08'),
 ('LC01','NV0003','2024-12-30','08:00','17:00'),
 ('LC01','NV0003','2024-12-31','07:57','17:10');
+go
 
-
+INSERT INTO LoaiCong_NhanVien (MaLoaiCong, MaNV, NgayLam, GioVao, GioRa)
+VALUES
+('LC01', 'NV0004', '2024-11-01', '08:00', '17:00'),
+('LC01', 'NV0004', '2024-11-02', '08:03', '17:05'),
+('LC02', 'NV0004', '2024-11-03', '08:20', '16:40'),
+('LC01', 'NV0004', '2024-11-04', '08:02', '17:03'),
+('LC01', 'NV0004', '2024-11-05', '08:00', '17:10'),
+('LC02', 'NV0004', '2024-11-06', '08:25', '16:45'),
+('LC01', 'NV0004', '2024-11-07', '08:01', '17:04'),
+('LC01', 'NV0004', '2024-11-08', '08:00', '17:00'),
+('LC02', 'NV0004', '2024-11-09', '08:15', '16:50'),
+('LC01', 'NV0004', '2024-11-11', '08:03', '17:05'),
+('LC01', 'NV0004', '2024-11-12', '08:00', '17:00'),
+('LC02', 'NV0004', '2024-11-13', '08:25', '16:40'),
+('LC01', 'NV0004', '2024-11-14', '08:07', '17:08'),
+('LC01', 'NV0004', '2024-11-15', '08:00', '17:00'),
+('LC01', 'NV0004', '2024-11-16', '08:02', '17:10'),
+('LC01', 'NV0004', '2024-11-18', '08:00', '17:00'),
+('LC02', 'NV0004', '2024-11-19', '08:30', '16:30'),
+('LC01', 'NV0004', '2024-11-20', '08:01', '17:04'),
+('LC01', 'NV0004', '2024-11-21', '08:00', '17:03'),
+('LC01', 'NV0004', '2024-11-22', '08:03', '17:00'),
+('LC02', 'NV0004', '2024-11-23', '08:20', '16:40'),
+('LC01', 'NV0004', '2024-11-25', '08:00', '17:05'),
+('LC01', 'NV0004', '2024-11-26', '08:04', '17:00'),
+('LC02', 'NV0004', '2024-11-27', '08:25', '16:50'),
+('LC01', 'NV0004', '2024-11-28', '08:00', '17:00'),
+('LC01', 'NV0004', '2024-11-29', '08:06', '17:10'),
+('LC01', 'NV0004', '2024-11-30', '08:00', '17:02');
+go
+INSERT INTO LoaiCong_NhanVien (MaLoaiCong, MaNV, NgayLam, GioVao, GioRa)
+VALUES
+('LC01', 'NV0005', '2024-12-01', '08:00', '17:00'),
+('LC01', 'NV0005', '2024-12-02', '08:02', '17:05'),
+('LC02', 'NV0005', '2024-12-03', '08:25', '16:50'),
+('LC01', 'NV0005', '2024-12-04', '08:01', '17:04'),
+('LC01', 'NV0005', '2024-12-05', '08:00', '17:00'),
+('LC01', 'NV0005', '2024-12-06', '08:03', '17:06'),
+('LC01', 'NV0005', '2024-12-07', '08:00', '17:08'),
+('LC02', 'NV0005', '2024-12-08', '08:20', '16:40'),
+('LC01', 'NV0005', '2024-12-09', '08:02', '17:04'),
+('LC01', 'NV0005', '2024-12-10', '08:00', '17:05'),
+('LC02', 'NV0005', '2024-12-11', '08:30', '16:35'),
+('LC01', 'NV0005', '2024-12-12', '08:01', '17:03'),
+('LC01', 'NV0005', '2024-12-13', '08:00', '17:00'),
+('LC02', 'NV0005', '2024-12-14', '08:22', '16:45'),
+('LC01', 'NV0005', '2024-12-15', '08:03', '17:05'),
+('LC01', 'NV0005', '2024-12-16', '08:00', '17:00'),
+('LC02', 'NV0005', '2024-12-17', '08:28', '16:55'),
+('LC01', 'NV0005', '2024-12-18', '08:00', '17:02'),
+('LC01', 'NV0005', '2024-12-19', '08:01', '17:05'),
+('LC01', 'NV0005', '2024-12-20', '08:00', '17:00'),
+('LC01', 'NV0005', '2024-12-21', '08:03', '17:03'),
+('LC02', 'NV0005', '2024-12-22', '08:20', '16:40'),
+('LC01', 'NV0005', '2024-12-23', '08:00', '17:05'),
+('LC01', 'NV0005', '2024-12-24', '08:04', '17:00'),
+('LC02', 'NV0005', '2024-12-25', '08:25', '16:50'),
+('LC01', 'NV0005', '2024-12-26', '08:00', '17:00'),
+('LC01', 'NV0005', '2024-12-27', '08:06', '17:10'),
+('LC01', 'NV0005', '2024-12-28', '08:00', '17:02'),
+('LC01', 'NV0005', '2024-12-29', '08:03', '17:05'),
+('LC01', 'NV0005', '2024-12-30', '08:00', '17:00'),
+('LC01', 'NV0005', '2024-12-31', '08:02', '17:10');
+go
 
 -- TĂNG CA - NHÂN VIÊN
 CREATE TABLE TangCa_NhanVien (
@@ -302,6 +429,12 @@ INSERT INTO PhuCap_NhanVien (MaPhuCap, MaNV)
 VALUES
 ('PC01', 'NV0003'),
 ('PC03', 'NV0003');
+INSERT INTO PhuCap_NhanVien (MaPhuCap, MaNV)
+VALUES
+('PC01', 'NV0004');
+INSERT INTO PhuCap_NhanVien (MaPhuCap, MaNV)
+VALUES
+('PC01', 'NV0005');
 
 
 -- KHEN THƯỞNG - NHÂN VIÊN
@@ -316,6 +449,16 @@ CREATE TABLE Khen_NhanVien (
 GO
 INSERT INTO KhenThuong VALUES
 ('KT01', N'Thưởng đạt KPI tháng', 500000);
+INSERT INTO KhenThuong VALUES
+('KT02', N'Nhân viên xuất sắc tháng', 700000),
+('KT03', N'Thưởng vượt KPI tháng', 800000),
+('KT04', N'Thưởng chuyên cần', 300000),
+('KT05', N'Teamwork xuất sắc', 400000),
+('KT06', N'Sáng kiến cải tiến quy trình', 1000000),
+('KT07', N'Đề xuất tiết kiệm chi phí', 1200000),
+('KT08', N'Thưởng đột xuất', 500000);
+
+
 INSERT INTO Khen_NhanVien (MaKhenThuong, MaNV, NgayKhenThuong)
 VALUES
 ('KT01', 'NV0002', '2024-11-15');
@@ -334,5 +477,4 @@ GO
 INSERT INTO KiLuat_NhanVien (MaKiLuat, MaNV, NgayKiLuat)
 VALUES
 ('KL01', 'NV0003', '2024-12-10');
-
 

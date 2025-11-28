@@ -81,27 +81,24 @@ namespace QUANLYNHANSU.GUI
             {
                 DataTable dt = lcnvBll.LocCongNV(maNV) ?? new DataTable();
 
-                if (!string.IsNullOrEmpty(maNV) && dt.Rows.Count > 0)
-                {
-                    var rows = dt.AsEnumerable().Where(r => r.Field<string>("MaNV") == maNV);
-                    dt = rows.Any() ? rows.CopyToDataTable() : new DataTable();
-                }
-
                 dgvBangCong.DataSource = dt;
                 SetupDataGridView(dgvBangCong);
 
-                if (dt.Rows.Count > 0)
+                if (dt == null || dt.Rows.Count == 0)
                 {
+                    this.BeginInvoke(new Action(() =>
+                    {
+                        MessageBox.Show("Không có dữ liệu chấm công.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }));
+                }else if (dt.Rows.Count > 0)
+                {
+                    if (dt.Columns.Contains("MaLoaiCong")) dgvBangCong.Columns["MaLoaiCong"].HeaderText = "Mã loại công";
                     if (dt.Columns.Contains("MaNV")) dgvBangCong.Columns["MaNV"].HeaderText = "Mã nhân viên";
                     if (dt.Columns.Contains("TenLoaiCong")) dgvBangCong.Columns["TenLoaiCong"].HeaderText = "Loại công";
                     if (dt.Columns.Contains("NgayLam")) dgvBangCong.Columns["NgayLam"].HeaderText = "Ngày làm";
                     if (dt.Columns.Contains("GioVao")) dgvBangCong.Columns["GioVao"].HeaderText = "Giờ vào";
                     if (dt.Columns.Contains("GioRa")) dgvBangCong.Columns["GioRa"].HeaderText = "Giờ ra";
                     if (dt.Columns.Contains("HeSo")) dgvBangCong.Columns["HeSo"].HeaderText = "Hệ số";
-                }
-                else
-                {
-                    MessageBox.Show("Không có dữ liệu chấm công.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
             }
             catch (Exception ex)

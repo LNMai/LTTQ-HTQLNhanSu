@@ -37,8 +37,8 @@ namespace QUANLYNHANSU.GUI
             if (dtLoaiCong != null && dtLoaiCong.Rows.Count > 0)
             {
                 cbLoaiCong.DataSource = dtLoaiCong;
-                cbLoaiCong.DisplayMember = "TenLoaiCong";  // cột hiển thị
-                cbLoaiCong.ValueMember = "MaLoaiCong";     // giá trị thực
+                cbLoaiCong.DisplayMember = "TenLoaiCong";  
+                cbLoaiCong.ValueMember = "MaLoaiCong";     
                 cbLoaiCong.SelectedIndex = -1;
             }
         }
@@ -47,6 +47,8 @@ namespace QUANLYNHANSU.GUI
         {
             LoadDanhSach();
             EnableForm(false);
+            txtMaNV.Enabled = true;
+            txtTenNV.Enabled = false;
             dgvChamCong.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvChamCong.ReadOnly = true;
             LoadLoaiCong();
@@ -54,6 +56,15 @@ namespace QUANLYNHANSU.GUI
         private void LoadDanhSach()
         {
             dgvChamCong.DataSource = lcnvBll.LayDanhSach();
+
+            dgvChamCong.Columns["MaLoaiCong"].HeaderText = "Mã loại công";
+            dgvChamCong.Columns["TenLoaiCong"].HeaderText = "Tên loại công";
+            dgvChamCong.Columns["HeSo"].HeaderText = "Hệ số";
+            dgvChamCong.Columns["MaNV"].HeaderText = "Mã nhân viên";
+            dgvChamCong.Columns["NgayLam"].HeaderText = "Ngày làm";
+            dgvChamCong.Columns["GioVao"].HeaderText = "Giờ vào";
+            dgvChamCong.Columns["GioRa"].HeaderText = "Giờ ra";
+
         }
         private void EnableForm(bool enable)
         {
@@ -62,7 +73,6 @@ namespace QUANLYNHANSU.GUI
             dtpNgayChamCong.Enabled = enable;
             dtpGioVao.Enabled = enable;
             dtpGioRa.Enabled = enable;
-
         }
         private void ClearForm()
         {
@@ -85,7 +95,6 @@ namespace QUANLYNHANSU.GUI
             txtMaNV.Enabled = true;
             cbLoaiCong.Enabled = true;
 
-            btnSua.Enabled = false;
             btnXoa.Enabled = false;
         }
         private void dgvChamCong_CellClick(object sender, DataGridViewCellEventArgs e)
@@ -187,7 +196,6 @@ namespace QUANLYNHANSU.GUI
 
             currentAction = "";
             btnThem.Enabled = true;
-            btnSua.Enabled = true;
             btnXoa.Enabled = true;
         }
         private bool ValidateChamCong()
@@ -201,7 +209,6 @@ namespace QUANLYNHANSU.GUI
             TimeSpan gioVao = dtpGioVao.Value.TimeOfDay;
             TimeSpan gioRa = dtpGioRa.Value.TimeOfDay;
 
-            // Mã nhân viên không được trống và tồn tại
             if (string.IsNullOrEmpty(maNV))
             {
                 ePLoiValidate.SetError(txtMaNV, "Mã nhân viên không được để trống!");
@@ -213,7 +220,6 @@ namespace QUANLYNHANSU.GUI
                 ok = false;
             }
 
-            // Loại công không được trống và tồn tại
             if (string.IsNullOrEmpty(loaiCong))
             {
                 ePLoiValidate.SetError(cbLoaiCong, "Loại công không được để trống!");
@@ -225,14 +231,13 @@ namespace QUANLYNHANSU.GUI
                 ok = false;
             }
 
-            // Ngày chấm không được trống
             if (ngayCham == null)
             {
                 ePLoiValidate.SetError(dtpNgayChamCong, "Ngày chấm công không được để trống!");
                 ok = false;
             }
 
-            // Giờ vào/ra không được trống và giờ ra > giờ vào
+            
             if (gioVao == null)
             {
                 ePLoiValidate.SetError(dtpGioVao, "Giờ vào không được để trống!");
@@ -271,13 +276,11 @@ namespace QUANLYNHANSU.GUI
                 Excel.Worksheet worksheet = workbook.ActiveSheet;
                 worksheet.Name = "ChamCong";
 
-                // Ghi tiêu đề cột
                 for (int i = 1; i <= dt.Columns.Count; i++)
                 {
                     worksheet.Cells[1, i] = dt.Columns[i - 1].ColumnName;
                 }
 
-                // Ghi dữ liệu
                 for (int i = 0; i < dt.Rows.Count; i++)
                 {
                     for (int j = 0; j < dt.Columns.Count; j++)
@@ -286,7 +289,6 @@ namespace QUANLYNHANSU.GUI
                     }
                 }
 
-                // Định dạng
                 Excel.Range headerRange = worksheet.Range[worksheet.Cells[1, 1], worksheet.Cells[1, dt.Columns.Count]];
                 headerRange.Font.Bold = true;
                 worksheet.Columns.AutoFit();
@@ -385,6 +387,7 @@ namespace QUANLYNHANSU.GUI
                 dgvChamCong.DataSource = dt;
                 MessageBox.Show($"Đã tìm thấy {dt.Rows.Count} dòng dữ liệu phù hợp.",
                                 "Kết quả", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                
             }
             catch (Exception ex)
             {
@@ -396,6 +399,9 @@ namespace QUANLYNHANSU.GUI
         private void btnXemBC_Click(object sender, EventArgs e)
         {
             LoadDanhSach();
+            txtNgay.Clear();
+            txtThang.Clear();
+            txtNam.Clear();
         }
 
         

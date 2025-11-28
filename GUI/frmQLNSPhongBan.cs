@@ -38,6 +38,10 @@ namespace QUANLYNHANSU.GUI
         private void HienThiDanhSach()
         {
             dgvPhongBan.DataSource = bll.LayDanhSach();
+
+            dgvPhongBan.Columns["MaPhongBan"].HeaderText = "Mã phòng ban";
+            dgvPhongBan.Columns["TenPhongBan"].HeaderText = "Tên phòng ban";
+            dgvPhongBan.Columns["MaTruongPhong"].HeaderText = "Trưởng phòng";
             dgvPhongBan.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         }
         private void ClearForm()
@@ -91,7 +95,7 @@ namespace QUANLYNHANSU.GUI
                 string maPB = dgvPhongBan.CurrentRow.Cells["MaPhongBan"].Value.ToString();
 
                 DialogResult result = MessageBox.Show(
-$"Bạn có chắc muốn xóa phòng ban {maPB} không?",
+                    $"Bạn có chắc muốn xóa phòng ban {maPB} không?",
                     "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
                 if (result == DialogResult.Yes)
@@ -200,30 +204,25 @@ $"Bạn có chắc muốn xóa phòng ban {maPB} không?",
             cbTenPhongTimKiem.Enabled = false;
             dgvNVPhongBan.DataSource = null;
 
-            // Chạy query ở background thread
             DataTable dt = await Task.Run(() => bllNV.LayNhanVienTheoPhongBan(maPhongBan));
 
             dgvNVPhongBan.DataSource = dt;
             cbTenPhongTimKiem.Enabled = true;
-            //try
-            //{
-            //    if (cbTenPhongTimKiem.SelectedIndex == -1)
-            //        return;
 
-            //    string maPhongBan = cbTenPhongTimKiem.SelectedValue?.ToString();
-            //    if (string.IsNullOrEmpty(maPhongBan))
-            //        return;
+            dgvNVPhongBan.Columns["MaNV"].HeaderText = "Mã nhân viên";
+            dgvNVPhongBan.Columns["HoTen"].HeaderText = "Họ tên";
+            dgvNVPhongBan.Columns["GioiTinh"].HeaderText = "Giới tính";
+            dgvNVPhongBan.Columns["NgaySinh"].HeaderText = "Ngày sinh";
+            dgvNVPhongBan.Columns["SDT"].HeaderText = "Số điện thoại";
+            dgvNVPhongBan.Columns["DiaChi"].HeaderText = "Địa chỉ";
+            dgvNVPhongBan.Columns["TrangThai"].HeaderText = "Trạng thái";
+            dgvNVPhongBan.Columns["MaPhongBan"].HeaderText = "Phòng ban";
+            dgvNVPhongBan.Columns["MaTrinhDo"].HeaderText = "Trình độ";
+            dgvNVPhongBan.Columns["ChucVu"].HeaderText = "Chức vụ";
+            dgvNVPhongBan.Columns["SoBaoHiemXaHoi"].HeaderText = "Số bảo hiẻm xã hội";
+            dgvNVPhongBan.Columns["MucDong"].HeaderText = "Mức đóng";
+            dgvNVPhongBan.Columns["SoTaiKhoan"].HeaderText = "Số tài khoản";
 
-            //    DataTable dt = bllNV.LayNhanVienTheoPhongBan(maPhongBan);
-
-            //    dgvNVPhongBan.AutoGenerateColumns = true;
-            //    dgvNVPhongBan.DataSource = dt;
-
-            //}
-            //catch (Exception ex)
-            //{
-            //    MessageBox.Show("Lỗi khi hiển thị nhân viên theo phòng ban: " + ex.Message);
-            //}
         }
 
 

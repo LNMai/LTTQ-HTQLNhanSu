@@ -64,7 +64,17 @@ namespace QUANLYNHANSU.DAL
         }
         public DataRow LayThongTinHD(string maNV)
         {
-            string sql = "SELECT HeSoLuong, LuongCoBan FROM HopDong WHERE MaNV = @MaNV";
+            //string sql = "SELECT HeSoLuong, LuongCoBan FROM HopDong WHERE MaNV = @MaNV";
+            //SqlDataAdapter da = new SqlDataAdapter(sql, conn);
+            //da.SelectCommand.Parameters.AddWithValue("@MaNV", maNV);
+            //DataTable dt = new DataTable();
+            //da.Fill(dt);
+            //return dt.Rows.Count > 0 ? dt.Rows[0] : null;
+            string sql = @"
+                SELECT HeSoLuong, LuongCoBan, NgayBatDau, NgayKetThuc
+                FROM HopDong
+                WHERE MaNV = @MaNV";
+
             SqlDataAdapter da = new SqlDataAdapter(sql, conn);
             da.SelectCommand.Parameters.AddWithValue("@MaNV", maNV);
             DataTable dt = new DataTable();

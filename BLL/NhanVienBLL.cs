@@ -11,7 +11,7 @@ namespace QUANLYNHANSU.BLL
     public class NhanVienBLL
     {
         private NhanVienDAL dal = new NhanVienDAL();
-        private HopDongDAL HopDongDAL = new HopDongDAL();
+        private HopDongDAL hopDongDAL = new HopDongDAL();
         private KhenThuong_NhanVienDAL khenDAL = new KhenThuong_NhanVienDAL();
         private KiLuat_NhanVienDAL phatDAL = new KiLuat_NhanVienDAL();
         private LoaiCong_NhanVienDAL congDAL = new LoaiCong_NhanVienDAL();
@@ -45,7 +45,7 @@ namespace QUANLYNHANSU.BLL
 
             return "NV" + number.ToString("D4");
         }
-        //
+        //Kiểm tra
         public bool KiemTraDuLieuLienQuan(string maNV)
         {
             return dal.KiemTraDuLieuLienQuan(maNV);
@@ -58,6 +58,7 @@ namespace QUANLYNHANSU.BLL
         {
             return dal.KiemTraDangNhap(tenDangNhap, matKhau);
         }
+        //Thêm, sửa, xóa
         public void Them(string maNV, string hoTen, bool gioiTinh, DateTime ngaySinh,
                          string sdt, string cccd, string diaChi, string email, string trangThai,
                          string maPhongBan, string maTrinhDo, string chucVu,
@@ -77,8 +78,8 @@ namespace QUANLYNHANSU.BLL
         }
         public void Xoa(string maNV)
         {
-            HopDongDAL.XoaTheoNV(maNV);
-            khenDAL.Xoa(maNV);
+            hopDongDAL.XoaTheoNV(maNV);
+            khenDAL.XoaTheoNV(maNV);
             phatDAL.Xoa(maNV);
             congDAL.Xoa(maNV);
             phucapDAL.Xoa(maNV);
@@ -87,6 +88,7 @@ namespace QUANLYNHANSU.BLL
 
             dal.Xoa(maNV);
         }
+        //
         public DataTable TimKiem(string maNVTimKiem, string hoTenTimKiem)
         {
             return dal.TimKiem(maNVTimKiem, hoTenTimKiem);
@@ -118,6 +120,14 @@ namespace QUANLYNHANSU.BLL
         public DataTable LocTheoTrangThai(string trangThai)
         {
             return dal.LocTheoTrangThai(trangThai);
+        }
+
+        public DataRow LayThongTinNhanVien(string maNV)
+        {
+            DataTable dt = dal.LayNhanVienTheoMa(maNV);
+            if (dt.Rows.Count > 0)
+                return dt.Rows[0];
+            return null;
         }
 
     }

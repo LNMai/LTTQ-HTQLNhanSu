@@ -13,8 +13,8 @@ namespace QUANLYNHANSU.GUI
 {
     public partial class frmQLTPPhat : Form
     {
-        private KiLuatBLL kiluatBLL = new KiLuatBLL();
-        private KiLuat_NhanVienBLL klNV_BLL = new KiLuat_NhanVienBLL();
+        private KiLuatBLL klBLL = new KiLuatBLL();
+        private KiLuat_NhanVienBLL klNVBLL = new KiLuat_NhanVienBLL();
         private NhanVienBLL nvBLL = new NhanVienBLL();
         private string currentAction = "";
 
@@ -25,8 +25,8 @@ namespace QUANLYNHANSU.GUI
 
         private void frmQLTPPhat_Load(object sender, EventArgs e)
         {
-
-            HienThiDanhSach();
+            HienThiDSKL();
+            HienThiDSKL_NV();
             dgvKiLuat.ReadOnly = true;
             dgvKiLuat.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvKiLuat.AllowUserToAddRows = false;
@@ -36,7 +36,7 @@ namespace QUANLYNHANSU.GUI
         }
         private void EnableForm(bool enable)
         {
-            txtMaKiLuat.Enabled = enable;
+            txtMaKL.Enabled = enable;
             txtMaNV.Enabled = enable;
             txtNoiDung.Enabled = enable;
             txtTienKL.Enabled = enable;
@@ -49,17 +49,40 @@ namespace QUANLYNHANSU.GUI
             btnXoa.Enabled = true;
             btnThoat.Enabled = true;
         }
-        private void HienThiDanhSach()
+        private void HienThiDSKL()
         {
-            DataTable dt = klNV_BLL.LayDanhSach();
+            DataTable dt = klBLL.LayDanhSach();
             dgvKiLuat.DataSource = dt;
+
+            dgvKiLuat.Columns["MaKiLuat"].HeaderText = "Mã kỉ luật";
+            dgvKiLuat.Columns["TienPhat"].HeaderText = "Tiền phạt";
+            dgvKiLuat.Columns["NoiDung"].HeaderText = "Nội dung";
+            dgvKiLuat.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+        }
+        private void HienThiDSKL_NV()
+        {
+            DataTable dt = klNVBLL.LayDanhSach();
+            dgvKiLuat.DataSource = dt;
+
+            dgvKiLuat.Columns["MaKiLuat"].HeaderText = "Mã kỉ luật";
+            dgvKiLuat.Columns["NgayKiLuat"].HeaderText = "Ngày kỉ luật";
+            dgvKiLuat.Columns["MaNV"].HeaderText = "Mã nhân viên";
+            dgvKiLuat.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         }
         private void btnThem_Click(object sender, EventArgs e)
         {
             currentAction = "Them";
             EnableForm(true);
+
+            txtMaKL.Enabled = true;
+            txtMaNV.Enabled = true;
+            dtpNgayKL.Enabled = true;
+
+            txtNoiDung.Enabled = false;
+            txtTienKL.Enabled = false;
+
             ClearForm();
-            txtMaKiLuat.Focus();
+            txtMaKL.Focus();
 
             btnSua.Enabled = false;
             btnXoa.Enabled = false;
@@ -67,16 +90,18 @@ namespace QUANLYNHANSU.GUI
         }
         private void btnSua_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(txtMaKiLuat.Text))
+            if (string.IsNullOrWhiteSpace(txtMaKL.Text))
             {
-                MessageBox.Show("Vui lòng chọn dòng cần sửa!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Vui lòng chọn khen thưởng cần sửa!", "Cảnh báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             currentAction = "Sua";
-            EnableForm(true);
-            txtMaKiLuat.Enabled = false; // Không cho sửa mã
-            txtMaNV.Enabled = false;
+
+            txtMaKL.Enabled = true;
+            txtMaNV.Enabled = true;
+            dtpNgayKL.Enabled = true;
 
             btnThem.Enabled = false;
             btnXoa.Enabled = false;
@@ -99,9 +124,9 @@ namespace QUANLYNHANSU.GUI
             {
                 try
                 {
-                    klNV_BLL.Xoa(maKL, maNV);
-                    kiluatBLL.Xoa(maKL);
-                    HienThiDanhSach();
+                    klNVBLL.Xoa(maKL, maNV);
+                    klBLL.Xoa(maKL);
+                    HienThiDSKL_NV();
                     ClearForm();
                     MessageBox.Show("Xóa kỷ luật thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
@@ -116,7 +141,7 @@ namespace QUANLYNHANSU.GUI
             if (e.RowIndex >= 0)
             {
                 DataGridViewRow row = dgvKiLuat.Rows[e.RowIndex];
-                txtMaKiLuat.Text = row.Cells["MaKiLuat"].Value.ToString();
+                txtMaKL.Text = row.Cells["MaKiLuat"].Value.ToString();
                 txtMaNV.Text = row.Cells["MaNV"].Value.ToString();
                 txtNoiDung.Text = row.Cells["NoiDung"].Value.ToString();
                 dtpNgayKL.Value = Convert.ToDateTime(row.Cells["NgayKiLuat"].Value);
@@ -125,7 +150,7 @@ namespace QUANLYNHANSU.GUI
         }
         private void ClearForm()
         {
-            txtMaKiLuat.Clear();
+            txtMaKL.Clear();
             txtMaNV.Clear();
             dtpNgayKL.Value = DateTime.Now;
             txtNoiDung.Clear();
@@ -135,7 +160,7 @@ namespace QUANLYNHANSU.GUI
         {
             try
             {
-                string maKL = txtMaKiLuat.Text.Trim();
+                string maKL = txtMaKL.Text.Trim();
                 string maNV = txtMaNV.Text.Trim();
                 string noiDung = txtNoiDung.Text.Trim();
                 DateTime ngayKL = dtpNgayKL.Value;
@@ -182,28 +207,28 @@ namespace QUANLYNHANSU.GUI
                 if (currentAction == "Them")
                 {
                     // Kiểm tra trùng mã
-                    if (kiluatBLL.KiemTraTrungMa(maKL))
+                    if (klBLL.KiemTraTrungMa(maKL))
                     {
                         MessageBox.Show($" Mã kỷ luật '{maKL}' đã tồn tại!", "Trùng mã", MessageBoxButtons.OK, MessageBoxIcon.Error);
                         return;
                     }
 
-                    if (klNV_BLL.KiemTraTrung(maKL, maNV))
+                    if (klNVBLL.KiemTraTrung(maKL, maNV))
                     {
                         MessageBox.Show("Nhân viên này đã có kỷ luật với mã này rồi!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                         return;
                     }
 
                     // Thêm mới
-                    kiluatBLL.Them(maKL, noiDung, tienPhat);
-                    klNV_BLL.Them(maKL, maNV, ngayKL);
+                    klBLL.Them(maKL, noiDung, tienPhat);
+                    klNVBLL.Them(maKL, maNV, ngayKL);
 
                     MessageBox.Show("Thêm kỷ luật mới thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
                 else if (currentAction == "Sua")
                 {
-                    kiluatBLL.CapNhat(maKL, noiDung, tienPhat);
-                    klNV_BLL.CapNhat(maKL, maNV, ngayKL);
+                    klBLL.CapNhat(maKL, noiDung, tienPhat);
+                    klNVBLL.CapNhat(maKL, maNV, ngayKL);
 
                     MessageBox.Show("Cập nhật kỷ luật thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
@@ -214,7 +239,7 @@ namespace QUANLYNHANSU.GUI
                 }
 
                 // Làm mới
-                HienThiDanhSach();
+                HienThiDSKL_NV();
                 ClearForm();
                 EnableForm(false);
                 currentAction = "";
@@ -244,7 +269,7 @@ namespace QUANLYNHANSU.GUI
                     return;
                 }
 
-                DataTable dt = klNV_BLL.LayDanhSach();
+                DataTable dt = klNVBLL.LayDanhSach();
 
                 // Lọc dữ liệu theo mã nhân viên
                 var ketQua = dt.AsEnumerable()
@@ -274,7 +299,7 @@ namespace QUANLYNHANSU.GUI
                 int.TryParse(txtThangLoc.Text.Trim(), out thang);
                 int.TryParse(txtNamLoc.Text.Trim(), out nam);
 
-                DataTable dt = klNV_BLL.LayDanhSach();
+                DataTable dt = klNVBLL.LayDanhSach();
                 var ketQua = dt.AsEnumerable();
 
                 if (thang > 0)
@@ -304,7 +329,7 @@ namespace QUANLYNHANSU.GUI
         {
             try
             {
-                HienThiDanhSach();
+                HienThiDSKL_NV();
                 txtMaNVTimKiem.Clear();
                 ClearForm();
                 EnableForm(false);
@@ -315,6 +340,26 @@ namespace QUANLYNHANSU.GUI
             {
                 MessageBox.Show("Lỗi khi tải danh sách: " + ex.Message);
             }
+        }
+
+        private void panel3_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void btnThemNDKT_Click(object sender, EventArgs e)
+        {
+            currentAction = "ThemND";
+
+            txtMaKL.Enabled = true;
+            txtNoiDung.Enabled = true;
+            txtTienKL.Enabled = true;
+
+            txtMaNV.Enabled = false;
+            dtpNgayKL.Enabled = false;
+
+            ClearForm();
+            txtMaKL.Focus();
         }
     }
 }

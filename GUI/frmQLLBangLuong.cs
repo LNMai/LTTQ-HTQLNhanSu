@@ -1,4 +1,5 @@
 ﻿using QUANLYNHANSU.BLL;
+using QUANLYNHANSU.DAL;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -16,6 +17,7 @@ namespace QUANLYNHANSU.GUI
     public partial class frmQLLBangLuong : Form
     {
         private BangLuongBLL bll = new BangLuongBLL();
+        private BangLuongDAL dal = new BangLuongDAL();
         public frmQLLBangLuong()
         {
             InitializeComponent();
@@ -24,20 +26,44 @@ namespace QUANLYNHANSU.GUI
         {
             cbThang.Enabled = false;
             cbNam.Enabled = false;
-            dgvBangLuong.DataSource = bll.LayDanhSachBangLuong();
+            hienThiBangLuong();
             btnTao.Enabled = false;
+        }
+        private void hienThiBangLuong()
+        {
+            dgvBangLuong.DataSource = bll.LayDanhSachBangLuong();
+
+            dgvBangLuong.Columns["MaBangLuong"].HeaderText = "Mã bảng lương";
+            dgvBangLuong.Columns["MaNV"].HeaderText = "Mã nhân viên";
+            dgvBangLuong.Columns["Thang"].HeaderText = "Tháng";
+            dgvBangLuong.Columns["Nam"].HeaderText = "Năm";
+            dgvBangLuong.Columns["SoNgayCong"].HeaderText = "Số ngày công";
+            dgvBangLuong.Columns["SoGioTangCa"].HeaderText = "Số giờ tăng ca";
+            dgvBangLuong.Columns["TongPhuCap"].HeaderText = "Tổng phụ cấp";
+            dgvBangLuong.Columns["TongThuong"].HeaderText = "Tổng tiền thưởng";
+            dgvBangLuong.Columns["TongPhat"].HeaderText = "Tổng tiền phạt";
+            dgvBangLuong.Columns["LuongCoBan"].HeaderText = "Lương cơ bản";
+            dgvBangLuong.Columns["HeSoLuong"].HeaderText = "Hệ số lương";
+            dgvBangLuong.Columns["LuongThucLinh"].HeaderText = "Lương thực lĩnh";
         }
 
         private void btnTimKiem_Click(object sender, EventArgs e)
         {
-            if (!ValidateBL()) return;
             string maNV = txtMaNV.Text.Trim();
             if (maNV == "")
             {
                 MessageBox.Show("Vui lòng nhập mã nhân viên!");
                 return;
             }
-            MessageBox.Show("Đã hiển thị các bảng lương của nhân viên!");
+            DataTable dt = bll.LayBangLuongNhanVien(maNV);
+
+            if (dt == null || dt.Rows.Count == 0)
+            {
+                MessageBox.Show("Không tìm thấy bảng lương cho nhân viên này!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                dgvBangLuong.DataSource = null;
+                return;
+            }
+            MessageBox.Show("Đã hiển thị các bảng lương của nhân viên!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
             dgvBangLuong.DataSource = bll.LayBangLuongNhanVien(maNV);
         }
 
@@ -55,20 +81,21 @@ namespace QUANLYNHANSU.GUI
 
         private void btnTao_Click(object sender, EventArgs e)
         {
-            if (!ValidateBangLuong()) return;
             string maNV = txtMaNV.Text.Trim();
             int thang = int.Parse(cbThang.Text);
             int nam = int.Parse(cbNam.Text);
 
-            bool taoMoi = bll.TaoBangLuong(maNV, thang, nam);
-            if (taoMoi)
-                MessageBox.Show("Đã tạo bảng lương mới!");
-            else
-                MessageBox.Show("Bảng lương tháng này đã tồn tại!");
+            bool thanhCong = bll.TaoBangLuong(maNV, thang, nam, out string thongBao);
+            MessageBox.Show(thongBao, "Thông báo", MessageBoxButtons.OK,
+                thanhCong ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
 
-            cbThang.SelectedIndex = -1;
-            dgvBangLuong.DataSource = bll.LayDanhSachBangLuong();
+            if (thanhCong)
+            {
+                dgvBangLuong.DataSource = bll.LayDanhSachBangLuong();
+                cbThang.SelectedIndex = -1;
+            }
         }
+
 
         private void btnXem_Click(object sender, EventArgs e)
         {

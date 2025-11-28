@@ -29,7 +29,7 @@ namespace QUANLYNHANSU.DAL
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             using (SqlDataAdapter da = new SqlDataAdapter(cmd))
             {
-                cmd.Parameters.Add("@MaNV", SqlDbType.VarChar, 10).Value = maNV;
+                cmd.Parameters.Add("@ma", SqlDbType.VarChar, 10).Value = maNV;
 
                 DataTable dt = new DataTable();
                 da.Fill(dt);
@@ -77,7 +77,7 @@ namespace QUANLYNHANSU.DAL
                 (SELECT COUNT(*) FROM BangLuong WHERE MaNV = @MaNV) +
                 (SELECT COUNT(*) FROM LoaiCong_NhanVien WHERE MaNV = @MaNV) +
                 (SELECT COUNT(*) FROM TangCa_NhanVien WHERE MaNV = @MaNV) +
-                (SELECT COUNT(*) FROM PhuCap_NhanVIen WHERE MaNV = @MaNV) +
+                (SELECT COUNT(*) FROM PhuCap_NhanVien WHERE MaNV = @MaNV) +
                 (SELECT COUNT(*) FROM Khen_NhanVien WHERE MaNV = @MaNV) +
                 (SELECT COUNT(*) FROM KiLuat_NhanVien WHERE MaNV = @MaNV) 
             AS TotalCount;
@@ -227,9 +227,11 @@ namespace QUANLYNHANSU.DAL
                 cmd.Parameters.Add("@TrinhDo", SqlDbType.VarChar, 10).Value = maTrinhDo;
                 cmd.Parameters.Add("@ChucVu", SqlDbType.NVarChar, 50).Value = chucVu;
                 cmd.Parameters.Add("@SoBH", SqlDbType.VarChar, 20).Value = soBH;
-                cmd.Parameters.Add("@MucDong", SqlDbType.Decimal).Value = mucDong;
-                cmd.Parameters["@MucDong"].Precision = 18;
-                cmd.Parameters["@MucDong"].Scale = 2;
+                var paramMucDong = cmd.Parameters.Add("@MucDong", SqlDbType.Decimal);
+                paramMucDong.Precision = 18;
+                paramMucDong.Scale = 2;
+                paramMucDong.Value = mucDong;
+
 
                 cmd.Parameters.Add("@STK", SqlDbType.VarChar, 20).Value = stk;
 
@@ -380,5 +382,6 @@ namespace QUANLYNHANSU.DAL
                 }
             }
         }
+
     }
 }

@@ -8,7 +8,6 @@ namespace QUANLYNHANSU.BLL
     {
         private KhenThuong_NhanVienDAL dal = new KhenThuong_NhanVienDAL();
 
-        // Lấy danh sách KhenThuong của nhân viên
         public DataTable LayDanhSach()
         {
             return dal.LayDanhSach();
@@ -17,38 +16,28 @@ namespace QUANLYNHANSU.BLL
         {
             return dal.LayKhenThuongTheoNV(maNV);
         }
-        public DataTable GetKhenThuongByMaNV_ThangNam(string maNV, int thang, int nam)
+        public DataTable layKhenThuongTheoMaNV_ThangNam(string maNV, int thang, int nam)
         {
-            return dal.GetKhenThuongByMaNV_ThangNam(maNV, thang, nam);
+            return dal.layKhenThuongTheoMaNV_ThangNam(maNV, thang, nam);
         }
-        public string SinhMaKhenThuongMoi()
-        {
-            string maxMa = dal.LayMaKhenThuongLonNhat();  // "NV0123"
-
-            if (maxMa == null)
-                return "KT0001";
-
-            int number = int.Parse(maxMa.Substring(2));
-            number++;
-
-            return "KT" + number.ToString("D4");
-        }
-        // Thêm kỷ luật cho nhân viên
+        
         public void Them(string maKhenThuong, string maNV, DateTime ngayKhenThuong)
         {
-            dal.ThemKLNV(maKhenThuong, maNV, ngayKhenThuong);
+            dal.Them(maKhenThuong, maNV, ngayKhenThuong);
         }
 
-        // Sửa chi tiết kỷ luật của nhân viên
-        public void CapNhat(string maKhenThuong, string maNV, DateTime ngayMoi)
+        public void Sua(string maKhenThuong, string maNV, DateTime ngayMoi)
         {
-            dal.SuaChiTiet(maKhenThuong, maNV, ngayMoi);
+            dal.Sua(maKhenThuong, maNV, ngayMoi);
         }
 
-        // Xóa kỷ luật của nhân viên
-        public void Xoa(string maKhenThuong, string maNV)
+        public void Xoa(string makt, string mnv)
         {
-            dal.Xoa(maKhenThuong, maNV);
+            dal.Xoa(makt, mnv);
+        }
+        public void XoaTheoNV(string maNV)
+        {
+            dal.XoaTheoNV(maNV);
         }
         public bool KiemTraTrung(string maKhenThuong, string maNV)
         {

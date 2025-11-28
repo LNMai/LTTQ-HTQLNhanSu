@@ -41,6 +41,12 @@ namespace QUANLYNHANSU.GUI
         {
             DataTable dt = nvtcbll.LayDanhSach();
             dgvTangCa.DataSource = dt;
+
+            dgvTangCa.Columns["MaNV"].HeaderText = "Mã nhân viên";
+            dgvTangCa.Columns["NgayTangCa"].HeaderText = "Ngày tăng ca";
+            dgvTangCa.Columns["SoGioTangCa"].HeaderText = "Số giờ tăng ca";
+            dgvTangCa.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+
         }
 
         private void ClearForm()
@@ -92,7 +98,6 @@ namespace QUANLYNHANSU.GUI
             currentAction = "Sua";
             EnableForm(true);
 
-            // Không cho sửa khóa chính
             txtMaNV.Enabled = false;
 
             btnThem.Enabled = false;
@@ -177,6 +182,67 @@ namespace QUANLYNHANSU.GUI
             btnXoa.Enabled = true;
         
         }
+        
+        private void btnThoat_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void btnXemBC_Click(object sender, EventArgs e)
+        {
+            HienThiDanhSach();
+            txtThang.Clear();
+            txtNam.Clear();
+        }
+
+        private void btnLoc_Click_1(object sender, EventArgs e)
+        {
+            string thangStr = txtThang.Text.Trim();
+            string namStr = txtNam.Text.Trim();
+
+            if (string.IsNullOrEmpty(thangStr) || string.IsNullOrEmpty(namStr))
+            {
+                MessageBox.Show("Vui lòng nhập Tháng/Năm để lọc!",
+                                "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            if (!int.TryParse(thangStr, out int thang))
+            {
+                MessageBox.Show("Tháng nhập không hợp lệ!", "Thông báo",
+                                MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (!int.TryParse(namStr, out int nam))
+            {
+                MessageBox.Show("Năm nhập không hợp lệ!", "Thông báo",
+                                MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            try
+            {
+                DataTable dt = nvtcbll.LocTangCaThangNam(thang, nam);
+
+                if (dt == null || dt.Rows.Count == 0)
+                {
+                    MessageBox.Show("Không tìm thấy dữ liệu phù hợp!",
+                                    "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    dgvTangCa.DataSource = null;
+                    return;
+                }
+
+                dgvTangCa.DataSource = dt;
+                MessageBox.Show($"Đã tìm thấy {dt.Rows.Count} dòng dữ liệu phù hợp.",
+                                "Kết quả", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi khi lọc dữ liệu: " + ex.Message,
+                                "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
         private bool ValidateTangCa()
         {
             ePLoiValidate.Clear();
@@ -185,7 +251,6 @@ namespace QUANLYNHANSU.GUI
             string soGioText = txtSoGioTC.Text.Trim();
             DateTime ngay = dtpNgayTC.Value;
 
-            // Clear lỗi cũ (nếu dùng ErrorProvider)
             ePLoiValidate.Clear();
 
             // Validate mã nhân viên
@@ -224,11 +289,5 @@ namespace QUANLYNHANSU.GUI
 
             return ok;
         }
-
-        private void btnThoat_Click(object sender, EventArgs e)
-        {
-            this.Close();
-        }
-
     }
 }

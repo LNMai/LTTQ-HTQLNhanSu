@@ -13,10 +13,7 @@ namespace QUANLYNHANSU.DAL
     {
         public DataTable LayDanhSach()
         {
-            string sql = @"
-                SELECT nv.MaNV, kl.MaKiLuat, kl.NoiDung, nv.NgayKiLuat, kl.TienPhat
-                FROM KiLuat_NhanVien nv
-                JOIN KiLuat kl ON nv.MaKiLuat = kl.MaKiLuat";
+            string sql = "SELECT * FROM KiLuat_NhanVien";
 
             using (SqlConnection con = new SqlConnection(conn.ConnectionString))
             using (SqlDataAdapter da = new SqlDataAdapter(sql, con))

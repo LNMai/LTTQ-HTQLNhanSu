@@ -45,9 +45,7 @@ namespace QUANLYNHANSU.DAL
                 return false;
             }
         }
-
-
-        public bool Sua(string maKhenThuong, string noiDung, decimal soTien)
+        public bool Sua(string maKhenThuong, string noiDung, decimal tienKT)
         {
             string sql = "UPDATE KhenThuong SET NoiDung=@NoiDung, TienKhenThuong=@TienKhenThuong WHERE MaKhenThuong=@MaKhenThuong";
 
@@ -58,7 +56,7 @@ namespace QUANLYNHANSU.DAL
                 {
                     cmd.Parameters.AddWithValue("@MaKhenThuong", maKhenThuong);
                     cmd.Parameters.AddWithValue("@NoiDung", noiDung);
-                    cmd.Parameters.AddWithValue("@TienKhenThuong", soTien);
+                    cmd.Parameters.AddWithValue("@TienKhenThuong", tienKT);
 
                     con.Open();
                     cmd.ExecuteNonQuery();
@@ -71,7 +69,6 @@ namespace QUANLYNHANSU.DAL
                 return false;
             }
         }
-
         public bool Xoa(string maKhenThuong)
         {
             string sql = "DELETE FROM KhenThuong WHERE MaKhenThuong=@MaKhenThuong";
@@ -107,6 +104,18 @@ namespace QUANLYNHANSU.DAL
                 return count > 0;
             }
         }
+
+        //public string LayMaKhenThuongLonNhat()
+        //{
+        //    string sql = "SELECT MAX(MaKhenThuong) FROM KhenThuong";
+        //    using (SqlConnection con = new SqlConnection(conn.ConnectionString))
+        //    using (SqlCommand cmd = new SqlCommand(sql, con))
+        //    {
+        //        con.Open();
+        //        var result = cmd.ExecuteScalar();
+        //        return result == DBNull.Value ? null : result.ToString();
+        //    }
+        //}
 
     }
 }

@@ -53,6 +53,19 @@ namespace QUANLYNHANSU.GUI
                 dgvBangLuong.DataSource = dtBangLuong;
                 SetupDataGridView(dgvBangLuong);
 
+                dgvBangLuong.Columns["MaBangLuong"].HeaderText = "Mã bảng lương";
+                dgvBangLuong.Columns["MaNV"].HeaderText = "Mã nhân viên";
+                dgvBangLuong.Columns["Thang"].HeaderText = "Tháng";
+                dgvBangLuong.Columns["Nam"].HeaderText = "Năm";
+                dgvBangLuong.Columns["SoNgayCong"].HeaderText = "Số ngày công";
+                dgvBangLuong.Columns["SoGioTangCa"].HeaderText = "Số giờ tăng ca";
+                dgvBangLuong.Columns["TongPhuCap"].HeaderText = "Tổng phụ cấp";
+                dgvBangLuong.Columns["TongThuong"].HeaderText = "Tổng tiền thưởng";
+                dgvBangLuong.Columns["TongPhat"].HeaderText = "Tổng tiền phạt";
+                dgvBangLuong.Columns["LuongCoBan"].HeaderText = "Lương cơ bản";
+                dgvBangLuong.Columns["HeSoLuong"].HeaderText = "Hệ số lương";
+                dgvBangLuong.Columns["LuongThucLinh"].HeaderText = "Lương thực lĩnh";
+
                 if (dtBangLuong == null || dtBangLuong.Rows.Count == 0)
                 {
                     this.BeginInvoke(new Action(() =>

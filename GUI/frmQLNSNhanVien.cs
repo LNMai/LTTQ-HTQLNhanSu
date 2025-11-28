@@ -41,7 +41,6 @@ namespace QUANLYNHANSU.GUI
             HienThiDanhSach();
 
             EnableForm(false);
-            batBtn();
             LoadComboBoxLoc();
 
             isLoading = false;
@@ -100,7 +99,7 @@ namespace QUANLYNHANSU.GUI
             //
             cbLocTrangThai.Items.Clear();
             cbLocTrangThai.Items.Add("-- Chọn trạng thái --");
-            cbLocTrangThai.Items.Add("Đang làm");
+            cbLocTrangThai.Items.Add("Đang làm việc");
             cbLocTrangThai.Items.Add("Nghỉ làm");
             cbLocTrangThai.SelectedIndex = 0;
         }
@@ -123,16 +122,23 @@ namespace QUANLYNHANSU.GUI
             txtMucDongBH.Enabled = enable;
             txtSTK.Enabled = enable;
         }
-        private void batBtn()
-        {
-            btnThem.Enabled = true;
-            btnSua.Enabled = true;
-            btnXoa.Enabled = true;
-            btnThoat.Enabled = true;
-        }
         private void HienThiDanhSach()
         {
             dgvNhanVien.DataSource = bll.LayDanhSach();
+
+            dgvNhanVien.Columns["MaNV"].HeaderText = "Mã nhân viên";
+            dgvNhanVien.Columns["HoTen"].HeaderText = "Họ tên";
+            dgvNhanVien.Columns["GioiTinh"].HeaderText = "Giới tính";
+            dgvNhanVien.Columns["NgaySinh"].HeaderText = "Ngày sinh";
+            dgvNhanVien.Columns["SDT"].HeaderText = "Số điện thoại";
+            dgvNhanVien.Columns["DiaChi"].HeaderText = "Địa chỉ";
+            dgvNhanVien.Columns["TrangThai"].HeaderText = "Trạng thái";
+            dgvNhanVien.Columns["MaPhongBan"].HeaderText = "Phòng ban";
+            dgvNhanVien.Columns["MaTrinhDo"].HeaderText = "Trình độ";
+            dgvNhanVien.Columns["ChucVu"].HeaderText = "Chức vụ";
+            dgvNhanVien.Columns["SoBaoHiemXaHoi"].HeaderText = "Số bảo hiẻm xã hội";
+            dgvNhanVien.Columns["MucDong"].HeaderText = "Mức đóng";
+            dgvNhanVien.Columns["SoTaiKhoan"].HeaderText = "Số tài khoản";
         }
         private void ClearForm()
         {
@@ -185,9 +191,8 @@ namespace QUANLYNHANSU.GUI
 
             currentAction = "Sua";
             EnableForm(true);
-            batBtn();
             btnThem.Enabled = false;
-            btnXoa.Enabled = false;
+            btnLuu.Enabled = true;
             txtMaNV.ReadOnly = true;
             MessageBox.Show("Bạn có thể chỉnh sửa thông tin nhân viên. Nhấn 'Lưu' sau khi hoàn tất.", "Hướng dẫn", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
@@ -230,7 +235,6 @@ namespace QUANLYNHANSU.GUI
             }
             currentAction = "";
             EnableForm(false);
-            batBtn();
         }
         private void dgvNhanVien_CellClick(object sender, DataGridViewCellEventArgs e)
         {
@@ -259,6 +263,7 @@ namespace QUANLYNHANSU.GUI
                 txtSTK.Text = row.Cells["SoTaiKhoan"].Value.ToString();
 
                 btnSua.Enabled = true;
+                btnXoa.Enabled = true;
             }
         }
         private void btnLuu_Click(object sender, EventArgs e)
@@ -319,34 +324,37 @@ namespace QUANLYNHANSU.GUI
                 }
                 else if (currentAction == "Sua")
                 {
-                    if (bll.KiemTraTonTai("SDT", sdt))
+                    // Lấy dữ liệu gốc của nhân viên đang sửa
+                    DataRow original = bll.LayThongTinNhanVien(maNV); // cần tạo hàm này trong BLL
+
+                    if (sdt != original["SDT"].ToString() && bll.KiemTraTonTai("SDT", sdt))
                     {
                         MessageBox.Show("Số điện thoại đã tồn tại!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                         return;
                     }
 
-                    if (bll.KiemTraTonTai("CCCD", cccd))
+                    if (cccd != original["CCCD"].ToString() && bll.KiemTraTonTai("CCCD", cccd))
                     {
                         MessageBox.Show("CCCD đã tồn tại!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                         return;
                     }
 
-                    if (!string.IsNullOrEmpty(email) && bll.KiemTraTonTai("Email", email))
+                    if (!string.IsNullOrEmpty(email) && email != original["Email"].ToString() && bll.KiemTraTonTai("Email", email))
                     {
                         MessageBox.Show("Email đã tồn tại!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                         return;
                     }
 
-                    if (!string.IsNullOrEmpty(soBH) && bll.KiemTraTonTai("SoBaoHiemXaHoi", soBH))
+                    if (!string.IsNullOrEmpty(soBH) && soBH != original["SoBaoHiemXaHoi"].ToString() && bll.KiemTraTonTai("SoBaoHiemXaHoi", soBH))
                     {
                         MessageBox.Show("Số BHXH đã tồn tại!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                         return;
                     }
                     bll.CapNhat(maNV, hoTen, gioiTinh, ngaySinh, sdt, cccd,
-                                diaChi, email, trangThai, maPhongBan, maTrinhDo,
-                                chucVu, soBH, mucDong, stk);
+                                 diaChi, email, trangThai, maPhongBan, maTrinhDo,
+                                 chucVu, soBH, mucDong, stk);
 
-                    MessageBox.Show("Cập nhật thông tin nhân viên thành công!", "Thông báo");
+                    MessageBox.Show("Sửa thông tin nhân viên thành công!", "Thông báo");
                 }
                 else
                 {
@@ -357,7 +365,6 @@ namespace QUANLYNHANSU.GUI
 
                 ClearForm();
                 EnableForm(false);
-                batBtn();
                 currentAction = "";
                 btnLuu.Enabled = false;
 
@@ -456,7 +463,6 @@ namespace QUANLYNHANSU.GUI
                 txtHoTenTimKiem.Clear();
                 ClearForm();
                 EnableForm(false);
-                batBtn();
 
                 isLoading = true;
                 cbLocTrinhDo.SelectedIndex = 0;
@@ -584,11 +590,10 @@ namespace QUANLYNHANSU.GUI
             cbLocGioiTinh.SelectedIndex = 0;
             try
             {
-                if (cbLocTrangThai.SelectedIndex == -1)
-                    return;
-
                 string trangThai = cbLocTrangThai.SelectedItem?.ToString();
-                if (string.IsNullOrEmpty(trangThai)) return;
+
+                if (string.IsNullOrEmpty(trangThai) || trangThai == "-- Chọn trạng thái --")
+                    return;
 
                 DataTable dt = bll.LocTheoTrangThai(trangThai);
                 dgvNhanVien.DataSource = dt;

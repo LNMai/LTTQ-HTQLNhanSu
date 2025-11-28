@@ -17,6 +17,7 @@ namespace QUANLYNHANSU.GUI
         private KhenThuongBLL ktBLL = new KhenThuongBLL();
         private Khen_NhanVienBLL ktnvBLL = new Khen_NhanVienBLL();
         private NhanVienBLL nvBLL = new NhanVienBLL();
+
         private string currentAction = "";
         public frmQLTPKhen()
         {
@@ -25,13 +26,15 @@ namespace QUANLYNHANSU.GUI
 
         private void frmQLTPKhen_Load(object sender, EventArgs e)
         {
-            HienThiDanhSach();
-            dgvKhenThuong.ReadOnly = true;
-            dgvKhenThuong.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvKhenThuong.AllowUserToAddRows = false;
-            dgvKhenThuong.CellClick += dgvKhenThuong_CellClick;
+            //dgvKhenThuong.ReadOnly = true;
+            //dgvKhenThuong.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            //dgvKhenThuong.AllowUserToAddRows = false;
+            //dgvKhenThuong.CellClick += dgvKhenThuong_CellClick;
             EnableForm(false);
             SetDefaultButtonState();
+
+            hienThiDSKT();
+            hienThiDSKT_NV();
         }
         private void EnableForm(bool enable)
         {
@@ -41,6 +44,14 @@ namespace QUANLYNHANSU.GUI
             dtpNgayKhen.Enabled = enable;
             txtTienKhen.Enabled = enable;
         }
+        private void ClearForm()
+        {
+            txtMaKT.Clear();
+            txtMaNV.Clear();
+            dtpNgayKhen.Value = DateTime.Now;
+            txtNoiDung.Clear();
+            txtTienKhen.Clear();
+        }
         private void SetDefaultButtonState()
         {
             btnThem.Enabled = true;
@@ -48,12 +59,26 @@ namespace QUANLYNHANSU.GUI
             btnXoa.Enabled = true;
             btnThoat.Enabled = true;
         }
-        private void HienThiDanhSach()
+        private void hienThiDSKT()
+        {
+            DataTable dt = ktBLL.LayDanhSach();
+            dgvKT.DataSource = dt;
+
+            dgvKT.Columns["MaKhenThuong"].HeaderText = "Mã khen thưởng";
+            dgvKT.Columns["TienKhenThuong"].HeaderText = "Tiền khen thưởng";
+            dgvKT.Columns["NoiDung"].HeaderText = "Nội dung";
+            dgvKT.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+        }
+        private void hienThiDSKT_NV()
         {
             DataTable dt = ktnvBLL.LayDanhSach();
             dgvKhenThuong.DataSource = dt;
-        }
 
+            dgvKhenThuong.Columns["MaKhenThuong"].HeaderText = "Mã khen thưởng";
+            dgvKhenThuong.Columns["NgayKhenThuong"].HeaderText = "Ngày khen thưởng";
+            dgvKhenThuong.Columns["MaNV"].HeaderText = "Mã nhân viên";
+            dgvKhenThuong.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+        }
         private void dgvKhenThuong_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex >= 0)
@@ -61,15 +86,24 @@ namespace QUANLYNHANSU.GUI
                 DataGridViewRow row = dgvKhenThuong.Rows[e.RowIndex];
                 txtMaKT.Text = row.Cells["MaKhenThuong"].Value.ToString();
                 txtMaNV.Text = row.Cells["MaNV"].Value.ToString();
-                txtNoiDung.Text = row.Cells["NoiDung"].Value.ToString();
                 dtpNgayKhen.Value = Convert.ToDateTime(row.Cells["NgayKhenThuong"].Value);
-                txtTienKhen.Text = row.Cells["TienKhenThuong"].Value.ToString();
             }
         }
+
+
+        //
         private void btnThem_Click(object sender, EventArgs e)
         {
             currentAction = "Them";
             EnableForm(true);
+
+            txtMaKT.Enabled = true;
+            txtMaNV.Enabled = true;
+            dtpNgayKhen.Enabled = true;
+
+            txtNoiDung.Enabled = false;
+            txtTienKhen.Enabled = false;
+
             ClearForm();
             txtMaKT.Focus();
 
@@ -87,10 +121,10 @@ namespace QUANLYNHANSU.GUI
             }
 
             currentAction = "Sua";
-            EnableForm(true);
 
             txtMaKT.Enabled = true;
             txtMaNV.Enabled = true;
+             dtpNgayKhen.Enabled = true;
 
             btnThem.Enabled = false;
             btnXoa.Enabled = false;
@@ -116,9 +150,8 @@ namespace QUANLYNHANSU.GUI
                 try
                 {
                     ktnvBLL.Xoa(maKT, maNV);
-                    ktBLL.Xoa(maKT);
 
-                    HienThiDanhSach();
+                    hienThiDSKT_NV();
                     ClearForm();
                     MessageBox.Show("Xóa khen thưởng thành công!");
                 }
@@ -128,81 +161,86 @@ namespace QUANLYNHANSU.GUI
                 }
             }
         }
-        private void ClearForm()
+        private void btnThemNDKT_Click(object sender, EventArgs e)
         {
-            txtMaKT.Clear();
-            txtMaNV.Clear();
-            dtpNgayKhen.Value = DateTime.Now;
-            txtNoiDung.Clear();
-            txtTienKhen.Clear();
+            currentAction = "ThemND";
+
+            txtMaKT.Enabled = true;
+            txtNoiDung.Enabled = true;
+            txtTienKhen.Enabled = true;
+
+            txtMaNV.Enabled = false;
+            dtpNgayKhen.Enabled = false;
+
+            ClearForm();
+            txtMaKT.Focus();
+
         }
         private void btnLuu_Click(object sender, EventArgs e)
         {
             try
             {
+
                 string maKT = txtMaKT.Text.Trim();
                 string maNV = txtMaNV.Text.Trim();
                 string noiDung = txtNoiDung.Text.Trim();
                 DateTime ngayKT = dtpNgayKhen.Value;
-
-
-                if (string.IsNullOrEmpty(maKT) || string.IsNullOrEmpty(maNV))
-                {
-                    MessageBox.Show("Mã khen thưởng và Mã nhân viên không được để trống!", "Cảnh báo");
-                    return;
-                }
-                else if (!nvBLL.KiemTraTonTai("MaNV", txtMaNV.Text.Trim()))
-                {
-                    MessageBox.Show("Không tồn tại nhân viên có mã này!", "Cảnh báo");
-                    return;
-                }
-                if (!dtpNgayKhen.Checked)
-                {
-                    MessageBox.Show("Ngày khen thưởng không được để trống!", "Cảnh báo");
-                    return;
-                }
-                else if (dtpNgayKhen.Value.Date > DateTime.Now.Date)
-                {
-                    MessageBox.Show( "Ngày khen thưởng không được lớn hơn ngày hôm nay!", "Canh bao");
-                    return;
-                }
-                if (string.IsNullOrEmpty(noiDung))
-                {
-                    MessageBox.Show("Noi dung khen thưởng không được để trống!", "Cảnh báo");
-                    return;
-                }
-                decimal tienKT;
-                if (!decimal.TryParse(txtTienKhen.Text.Trim(), out tienKT))
-                {
-                    MessageBox.Show("Tiền khen thưởng không hợp lệ!", "Lỗi");
-                    return;
-                }
+                
 
                 if (currentAction == "Them")
                 {
-                    if (ktBLL.KiemTraTrungMa(maKT))
+                    if (!ValidateKTNV())
                     {
-                        MessageBox.Show("Mã khen thưởng đã tồn tại!");
+                        MessageBox.Show("Vui lòng kiểm tra lại thông tin!", "Cảnh báo",
+                                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
                         return;
                     }
-
+                    if (!ktBLL.KiemTraTrungMa(maKT))
+                    {
+                        MessageBox.Show("Mã khen thưởng chưa tồn tại! Vui lòng thêm nội dung khen thưởng mới", "Cảnh báo");
+                        txtMaKT.Focus();
+                        return;
+                    }
                     if (ktnvBLL.KiemTraTrung(maKT, maNV))
                     {
                         MessageBox.Show("Nhân viên đã có khen thưởng này!");
                         return;
                     }
 
-                    ktBLL.Them(maKT, noiDung, tienKT);
                     ktnvBLL.Them(maKT, maNV, ngayKT);
 
-                    MessageBox.Show("Thêm khen thưởng mới thành công!");
+                    MessageBox.Show("Thêm chi tiết khen thưởng cho nhân viên thành công!");
                 }
                 else if (currentAction == "Sua")
                 {
-                    ktBLL.CapNhat(maKT, noiDung, tienKT);
-                    ktnvBLL.CapNhat(maKT, maNV, ngayKT);
+                    if (!ValidateKTNV())
+                        return;
+                    ktnvBLL.Sua(maKT, maNV, ngayKT);
 
-                    MessageBox.Show("Cập nhật khen thưởng thành công!");
+                    MessageBox.Show("Cập nhật chi tiết khen thưởng thành công!");
+                }
+                else if (currentAction == "ThemND") 
+                {
+                    if (!decimal.TryParse(txtTienKhen.Text.Trim(), out decimal tienKT))
+                    {
+                        MessageBox.Show("Tiền khen thưởng phải là số!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        return;
+                    }
+                    if (!ValidateKT())
+                    {
+                        MessageBox.Show("Vui lòng kiểm tra lại thông tin!", "Cảnh báo",
+                                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+                    if (ktBLL.KiemTraTrungMa(maKT))
+                    {
+                        MessageBox.Show("Mã khen thưởng đã tồn tại!", "Cảnh báo");
+                        txtMaKT.Focus();
+                        return;
+                    }
+
+                    ktBLL.Them(maKT, noiDung, tienKT);
+                    MessageBox.Show("Thêm loại khen thưởng mới thành công!");
                 }
                 else
                 {
@@ -210,7 +248,8 @@ namespace QUANLYNHANSU.GUI
                     return;
                 }
 
-                HienThiDanhSach();
+                hienThiDSKT();
+                hienThiDSKT_NV();
                 ClearForm();
                 EnableForm(false);
                 currentAction = "";
@@ -218,11 +257,24 @@ namespace QUANLYNHANSU.GUI
                 btnSua.Enabled = true;
                 btnXoa.Enabled = true;
             }
+            catch (System.Data.SqlClient.SqlException sqlEx)
+            {
+                // Hiển thị chi tiết lỗi SQL
+                StringBuilder sb = new StringBuilder();
+                sb.AppendLine("Lỗi SQL khi lưu:");
+                foreach (System.Data.SqlClient.SqlError err in sqlEx.Errors)
+                {
+                    sb.AppendLine($"- Lỗi {err.Number}: {err.Message} (Line {err.LineNumber})");
+                }
+                MessageBox.Show(sb.ToString(), "Lỗi SQL", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
             catch (Exception ex)
             {
+                // Các lỗi khác
                 MessageBox.Show("Lỗi khi lưu: " + ex.Message);
             }
         }
+
         private void btnThoat_Click(object sender, EventArgs e)
         {
             this.Close();
@@ -299,7 +351,7 @@ namespace QUANLYNHANSU.GUI
         {
             try
             {
-                HienThiDanhSach();
+                hienThiDSKT_NV();
                 txtMaNVTimKiem.Clear();
                 ClearForm();
                 EnableForm(false);
@@ -315,8 +367,9 @@ namespace QUANLYNHANSU.GUI
         private bool ValidateKT()
         {
             ePLoiValidate.Clear();
-            bool ok = false;
-            Regex regexMaKT = new Regex(@"^KT\d{4}$");
+            bool ok = true;
+            Regex regexMaKT = new Regex(@"^KT\d{2}$");
+            
             if (string.IsNullOrWhiteSpace(txtMaKT.Text))
             {
                 ePLoiValidate.SetError(txtMaKT, "Mã khen thưởng không được để trống!");
@@ -324,33 +377,15 @@ namespace QUANLYNHANSU.GUI
             }
             else if (!regexMaKT.IsMatch(txtMaKT.Text.Trim()))
             {
-                ePLoiValidate.SetError(txtMaKT, "Mã khen thưởng phải có dạng KT0001, KT0002 ...");
+                ePLoiValidate.SetError(txtMaKT, "Mã khen thưởng phải có dạng KT01, KT02 ...");
                 ok = false;
             }
-            if (string.IsNullOrWhiteSpace(txtMaNV.Text))
-            {
-                ePLoiValidate.SetError(txtMaNV, "Mã nhân viên không được để trống!");
-                ok = false;
-            }
-            else if (!nvBLL.KiemTraTonTai("MaNV", txtMaNV.Text.Trim()))   
-            {
-                ePLoiValidate.SetError(txtMaNV, "Không tồn tại nhân viên có mã này!");
-                ok = false;
-            }
-            if (dtpNgayKhen.Value.Date > DateTime.Now.Date)
-            {
-                ePLoiValidate.SetError(dtpNgayKhen, "Ngày khen thưởng không được lớn hơn ngày hôm nay!");
-                ok = false;
-            }
-
-            // 4. Validate nội dung
             if (string.IsNullOrWhiteSpace(txtNoiDung.Text))
             {
                 ePLoiValidate.SetError(txtNoiDung, "Nội dung không được để trống!");
                 ok = false;
             }
 
-            // 5. Validate tiền khen thưởng
             decimal tien;
             if (!decimal.TryParse(txtTienKhen.Text, out tien))
             {
@@ -365,5 +400,40 @@ namespace QUANLYNHANSU.GUI
 
             return ok;
         }
+        private bool ValidateKTNV()
+        {
+            ePLoiValidate.Clear();
+            bool ok = true;
+            Regex regexMaKT = new Regex(@"^KT\d{2}$");
+
+            if (string.IsNullOrWhiteSpace(txtMaKT.Text))
+            {
+                ePLoiValidate.SetError(txtMaKT, "Mã khen thưởng không được để trống!");
+                ok = false;
+            }
+            else if (!regexMaKT.IsMatch(txtMaKT.Text.Trim()))
+            {
+                ePLoiValidate.SetError(txtMaKT, "Mã khen thưởng phải có dạng KT01, KT02 ...");
+                ok = false;
+            }
+            if (string.IsNullOrWhiteSpace(txtMaNV.Text))
+            {
+                ePLoiValidate.SetError(txtMaNV, "Mã nhân viên không được để trống!");
+                ok = false;
+            }
+            else if (!nvBLL.KiemTraTonTai("MaNV", txtMaNV.Text.Trim()))
+            {
+                ePLoiValidate.SetError(txtMaNV, "Không tồn tại nhân viên có mã này!");
+                ok = false;
+            }
+            if (dtpNgayKhen.Value.Date > DateTime.Now.Date)
+            {
+                ePLoiValidate.SetError(dtpNgayKhen, "Ngày khen thưởng không được lớn hơn ngày hôm nay!");
+                ok = false;
+            }
+            return ok;
+        }
+
+        
     }
 }

@@ -28,6 +28,11 @@ namespace QUANLYNHANSU.GUI
         private void HienThiDanhSach()
         {
             dgvLoaiCong.DataSource = LoaiCongBll.LayDanhSach();
+
+            dgvLoaiCong.Columns["MaLoaiCong"].HeaderText = "Mã loại công";
+            dgvLoaiCong.Columns["TenLoaiCong"].HeaderText = "Tên loại công";
+            dgvLoaiCong.Columns["HeSo"].HeaderText = "Hệ số";
+            dgvLoaiCong.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         }
         private void frmQLCLoaiCong_Load(object sender, EventArgs e)
         {
@@ -193,9 +198,9 @@ namespace QUANLYNHANSU.GUI
                     ePLoiValidate.SetError(txtHeSoCong, "Hệ số phải là một số hợp lệ!");
                     ok = false;
                 }
-                else if (heSo <= 0 || heSo > 1)
+                else if (heSo < 1)
                 {
-                    ePLoiValidate.SetError(txtHeSoCong, "Hệ số phải lớn hơn 0 và nhỏ hơn hoặc bằng 1!");
+                    ePLoiValidate.SetError(txtHeSoCong, "Hệ số phải lớn hơn hoặc bằng 1");
                     ok = false;
                 }
             }

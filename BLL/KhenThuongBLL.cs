@@ -22,9 +22,9 @@ namespace QUANLYNHANSU.BLL
             dal.Them(maKhenThuong, noiDung, soTien);
         }
 
-        public void CapNhat(string maKhenThuong, string noiDung, decimal soTien)
+        public void Sua(string maKhenThuong, string noiDung, decimal tienKT)
         {
-            dal.Sua(maKhenThuong, noiDung, soTien);
+            dal.Sua(maKhenThuong, noiDung, tienKT);
         }
 
         public void Xoa(string maKhenThuong)
@@ -35,6 +35,17 @@ namespace QUANLYNHANSU.BLL
         {
             return dal.TonTaiMaKhenThuong(maKhenThuong);
         }
+        //public string SinhMaKhenThuongMoi()
+        //{
+        //    string maxMa = dal.LayMaKhenThuongLonNhat(); 
+
+        //    if (maxMa == null)
+        //        return "KT0001";
+
+        //    int number = int.Parse(maxMa.Substring(2));
+        //    number++;
+        //    return "KT" + number.ToString("D4");
+        //}
 
     }
 }

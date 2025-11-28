@@ -283,8 +283,8 @@
             // 
             this.cbTrangThai.FormattingEnabled = true;
             this.cbTrangThai.Items.AddRange(new object[] {
-            "Đang làm",
-            "Đã nghỉ"});
+            "Đang làm việc",
+            "Nghỉ làm"});
             this.cbTrangThai.Location = new System.Drawing.Point(150, 9);
             this.cbTrangThai.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.cbTrangThai.Name = "cbTrangThai";
@@ -622,7 +622,7 @@
             this.dtpNgaySinh.Location = new System.Drawing.Point(150, 9);
             this.dtpNgaySinh.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dtpNgaySinh.Name = "dtpNgaySinh";
-            this.dtpNgaySinh.Size = new System.Drawing.Size(177, 22);
+            this.dtpNgaySinh.Size = new System.Drawing.Size(391, 22);
             this.dtpNgaySinh.TabIndex = 2;
             // 
             // label5

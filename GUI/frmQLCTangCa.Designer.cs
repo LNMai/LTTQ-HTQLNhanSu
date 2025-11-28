@@ -54,12 +54,20 @@ namespace QUANLYNHANSU.GUI
             this.panel5 = new System.Windows.Forms.Panel();
             this.panel9 = new System.Windows.Forms.Panel();
             this.panel3 = new System.Windows.Forms.Panel();
-            this.label1 = new System.Windows.Forms.Label();
+            this.btnXemBC = new System.Windows.Forms.Button();
             this.panel4 = new System.Windows.Forms.Panel();
             this.dgvTangCa = new System.Windows.Forms.DataGridView();
             this.panel13 = new System.Windows.Forms.Panel();
             this.panel12 = new System.Windows.Forms.Panel();
             this.ePLoiValidate = new System.Windows.Forms.ErrorProvider(this.components);
+            this.panel15 = new System.Windows.Forms.Panel();
+            this.panel14 = new System.Windows.Forms.Panel();
+            this.panel16 = new System.Windows.Forms.Panel();
+            this.btnLoc = new System.Windows.Forms.Button();
+            this.txtNam = new System.Windows.Forms.TextBox();
+            this.txtThang = new System.Windows.Forms.TextBox();
+            this.label7 = new System.Windows.Forms.Label();
+            this.label6 = new System.Windows.Forms.Label();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             this.panel8.SuspendLayout();
@@ -70,6 +78,7 @@ namespace QUANLYNHANSU.GUI
             this.panel4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvTangCa)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.ePLoiValidate)).BeginInit();
+            this.panel16.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel1
@@ -289,7 +298,9 @@ namespace QUANLYNHANSU.GUI
             // 
             // panel3
             // 
-            this.panel3.Controls.Add(this.label1);
+            this.panel3.Controls.Add(this.panel16);
+            this.panel3.Controls.Add(this.panel14);
+            this.panel3.Controls.Add(this.panel15);
             this.panel3.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel3.Location = new System.Drawing.Point(700, 0);
             this.panel3.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -297,16 +308,16 @@ namespace QUANLYNHANSU.GUI
             this.panel3.Size = new System.Drawing.Size(1131, 90);
             this.panel3.TabIndex = 2;
             // 
-            // label1
+            // btnXemBC
             // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(163)));
-            this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(10)))), ((int)(((byte)(35)))), ((int)(((byte)(100)))));
-            this.label1.Location = new System.Drawing.Point(398, 29);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(334, 32);
-            this.label1.TabIndex = 7;
-            this.label1.Text = "Bảng tăng ca nhân viên";
+            this.btnXemBC.Location = new System.Drawing.Point(828, 22);
+            this.btnXemBC.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnXemBC.Name = "btnXemBC";
+            this.btnXemBC.Size = new System.Drawing.Size(150, 40);
+            this.btnXemBC.TabIndex = 5;
+            this.btnXemBC.Text = "Xem bảng công";
+            this.btnXemBC.UseVisualStyleBackColor = true;
+            this.btnXemBC.Click += new System.EventHandler(this.btnXemBC_Click);
             // 
             // panel4
             // 
@@ -353,6 +364,80 @@ namespace QUANLYNHANSU.GUI
             // 
             this.ePLoiValidate.ContainerControl = this;
             // 
+            // panel15
+            // 
+            this.panel15.Dock = System.Windows.Forms.DockStyle.Left;
+            this.panel15.Location = new System.Drawing.Point(0, 0);
+            this.panel15.Name = "panel15";
+            this.panel15.Size = new System.Drawing.Size(50, 90);
+            this.panel15.TabIndex = 16;
+            // 
+            // panel14
+            // 
+            this.panel14.Dock = System.Windows.Forms.DockStyle.Right;
+            this.panel14.Location = new System.Drawing.Point(1031, 0);
+            this.panel14.Name = "panel14";
+            this.panel14.Size = new System.Drawing.Size(100, 90);
+            this.panel14.TabIndex = 17;
+            // 
+            // panel16
+            // 
+            this.panel16.Controls.Add(this.btnLoc);
+            this.panel16.Controls.Add(this.txtNam);
+            this.panel16.Controls.Add(this.txtThang);
+            this.panel16.Controls.Add(this.label7);
+            this.panel16.Controls.Add(this.label6);
+            this.panel16.Controls.Add(this.btnXemBC);
+            this.panel16.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel16.Location = new System.Drawing.Point(50, 0);
+            this.panel16.Name = "panel16";
+            this.panel16.Size = new System.Drawing.Size(981, 90);
+            this.panel16.TabIndex = 18;
+            // 
+            // btnLoc
+            // 
+            this.btnLoc.Location = new System.Drawing.Point(443, 26);
+            this.btnLoc.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnLoc.Name = "btnLoc";
+            this.btnLoc.Size = new System.Drawing.Size(150, 40);
+            this.btnLoc.TabIndex = 20;
+            this.btnLoc.Text = "Lọc";
+            this.btnLoc.UseVisualStyleBackColor = true;
+            // 
+            // txtNam
+            // 
+            this.txtNam.Location = new System.Drawing.Point(243, 31);
+            this.txtNam.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.txtNam.Name = "txtNam";
+            this.txtNam.Size = new System.Drawing.Size(73, 22);
+            this.txtNam.TabIndex = 19;
+            // 
+            // txtThang
+            // 
+            this.txtThang.Location = new System.Drawing.Point(91, 31);
+            this.txtThang.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.txtThang.Name = "txtThang";
+            this.txtThang.Size = new System.Drawing.Size(73, 22);
+            this.txtThang.TabIndex = 18;
+            // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.Location = new System.Drawing.Point(201, 34);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(36, 16);
+            this.label7.TabIndex = 17;
+            this.label7.Text = "Năm";
+            // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.Location = new System.Drawing.Point(41, 34);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(46, 16);
+            this.label6.TabIndex = 16;
+            this.label6.Text = "Tháng";
+            // 
             // frmQLCTangCa
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -377,10 +462,11 @@ namespace QUANLYNHANSU.GUI
             this.panel11.ResumeLayout(false);
             this.panel11.PerformLayout();
             this.panel3.ResumeLayout(false);
-            this.panel3.PerformLayout();
             this.panel4.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvTangCa)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.ePLoiValidate)).EndInit();
+            this.panel16.ResumeLayout(false);
+            this.panel16.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -430,8 +516,16 @@ namespace QUANLYNHANSU.GUI
         private Label label5;
         private Panel panel13;
         private Panel panel12;
-        private Label label1;
         private DataGridView dgvTangCa;
         private ErrorProvider ePLoiValidate;
+        private Button btnXemBC;
+        private Panel panel16;
+        private Button btnLoc;
+        private TextBox txtNam;
+        private TextBox txtThang;
+        private Label label7;
+        private Label label6;
+        private Panel panel14;
+        private Panel panel15;
     }
 }

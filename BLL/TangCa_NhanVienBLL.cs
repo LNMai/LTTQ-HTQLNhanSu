@@ -23,7 +23,11 @@ namespace QUANLYNHANSU.BLL
         }
         public DataTable LayTangCa(int thang, int nam, string maNV )
         {
-            return tcnv.LayTangCaTheoThangNam(thang, nam, maNV);
+            return tcnv.LayTangCaTheoNVThangNam(thang, nam, maNV);
+        }
+        public DataTable LocTangCaThangNam(int thang, int nam)
+        {
+            return tcnv.LocTCThangNam(thang, nam);
         }
         public void Them(string maNV, int soGioTangCa, DateTime ngayTangCa)
         {

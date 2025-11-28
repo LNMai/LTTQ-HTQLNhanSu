@@ -33,6 +33,13 @@ namespace QUANLYNHANSU.GUI
         private void HienThiDanhSach()
         {
             dgvTaiKhoanNhanVien.DataSource = tkBLL.LayDanhSach();
+
+            dgvTaiKhoanNhanVien.Columns["MaNguoiDung"].HeaderText = "Mã người dùng";
+            dgvTaiKhoanNhanVien.Columns["TenDangNhap"].HeaderText = "Tên đăng nhập";
+            dgvTaiKhoanNhanVien.Columns["MaNV"].HeaderText = "Mã nhân viên";
+            dgvTaiKhoanNhanVien.Columns["VaiTro"].HeaderText = "Vai trò";
+            dgvTaiKhoanNhanVien.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+
             if (dgvTaiKhoanNhanVien.Columns["MatKhau"] != null)
                 dgvTaiKhoanNhanVien.Columns["MatKhau"].Visible = false;
 

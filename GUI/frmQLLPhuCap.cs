@@ -23,10 +23,19 @@ namespace QUANLYNHANSU.GUI
         private void hienThiDSPC()
         {
             dgvPhuCap.DataSource = pcbll.LayDanhSachPC();
+
+            dgvPhuCap.Columns["MaPhuCap"].HeaderText = "Mã phụ cấp";
+            dgvPhuCap.Columns["TenPhuCap"].HeaderText = "Tên phụ cấp";
+            dgvPhuCap.Columns["TienPhuCap"].HeaderText = "Tiền phụ cấp";
+            dgvPhuCap.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         }
         private void hienThiDSPCNV()
         {
             dgvPhuCapNhanVien.DataSource = pcnvbll.LayDanhSach();
+
+            dgvPhuCapNhanVien.Columns["MaPhuCap"].HeaderText = "Mã phụ cấp";
+            dgvPhuCapNhanVien.Columns["TenPhuCap"].HeaderText = "Tên phụ cấp";
+            dgvPhuCapNhanVien.Columns["MaNV"].HeaderText = "Mã nhân viên";
         }
         private void btnReset_Click(object sender, EventArgs e)
         {
@@ -203,7 +212,9 @@ namespace QUANLYNHANSU.GUI
                 txtMaPC.Text = dgvPhuCap.Rows[e.RowIndex].Cells["MaPhuCap"].Value.ToString();
                 txtTenPC.Text = dgvPhuCap.Rows[e.RowIndex].Cells["TenPhuCap"].Value.ToString();
                 //txtTienPC.Text = dgvPhuCap.Rows[e.RowIndex].Cells["TienPhuCap"].Value.ToString();
-                txtTienPC.Text = Convert.ToInt32(dgvPhuCap.Rows[e.RowIndex].Cells["TienPhuCap"].Value).ToString();
+                var val = dgvPhuCap.Rows[e.RowIndex].Cells["TienPhuCap"].Value;
+                txtTienPC.Text = val == DBNull.Value ? "0" : val.ToString();
+
 
             }
             tatBtn();
@@ -337,6 +348,12 @@ namespace QUANLYNHANSU.GUI
                 {
                     string maNV = dgvPhuCapNhanVien.CurrentRow.Cells["MaNV"].Value.ToString();
                     string maPhuCap = dgvPhuCapNhanVien.CurrentRow.Cells["MaPhuCap"].Value.ToString();
+
+                    if (dgvPhuCapNhanVien.CurrentRow == null)
+                    {
+                        MessageBox.Show("Vui lòng chọn phụ cấp nhân viên để xóa!");
+                        return;
+                    }
 
                     pcnvbll.Xoa(maPhuCap, maNV);
                     MessageBox.Show("Xóa phụ cấp thành công!");

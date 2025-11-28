@@ -44,11 +44,17 @@
             this.panel8 = new System.Windows.Forms.Panel();
             this.txtMaNV = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
-            this.panel7 = new System.Windows.Forms.Panel();
+            this.panel13 = new System.Windows.Forms.Panel();
             this.txtMaKT = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
-            this.panel6 = new System.Windows.Forms.Panel();
+            this.panel7 = new System.Windows.Forms.Panel();
             this.label9 = new System.Windows.Forms.Label();
+            this.panel6 = new System.Windows.Forms.Panel();
+            this.dgvKT = new System.Windows.Forms.DataGridView();
+            this.panel16 = new System.Windows.Forms.Panel();
+            this.panel15 = new System.Windows.Forms.Panel();
+            this.panel14 = new System.Windows.Forms.Panel();
+            this.label10 = new System.Windows.Forms.Label();
             this.txtMaNVTimKiem = new System.Windows.Forms.TextBox();
             this.label8 = new System.Windows.Forms.Label();
             this.btnTimKiem = new System.Windows.Forms.Button();
@@ -64,21 +70,23 @@
             this.label6 = new System.Windows.Forms.Label();
             this.dgvKhenThuong = new System.Windows.Forms.DataGridView();
             this.ePLoiValidate = new System.Windows.Forms.ErrorProvider(this.components);
-            this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
+            this.btnThemNDKT = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             this.panel11.SuspendLayout();
             this.panel10.SuspendLayout();
             this.panel9.SuspendLayout();
             this.panel8.SuspendLayout();
+            this.panel13.SuspendLayout();
             this.panel7.SuspendLayout();
             this.panel6.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvKT)).BeginInit();
+            this.panel14.SuspendLayout();
             this.panel3.SuspendLayout();
             this.panel12.SuspendLayout();
             this.panel4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvKhenThuong)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.ePLoiValidate)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
             this.SuspendLayout();
             // 
             // panel1
@@ -89,10 +97,10 @@
             this.panel1.Controls.Add(this.btnSua);
             this.panel1.Controls.Add(this.btnThem);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panel1.Location = new System.Drawing.Point(0, 516);
+            this.panel1.Location = new System.Drawing.Point(0, 804);
             this.panel1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1692, 90);
+            this.panel1.Size = new System.Drawing.Size(1708, 90);
             this.panel1.TabIndex = 2;
             // 
             // btnThoat
@@ -156,13 +164,14 @@
             this.panel2.Controls.Add(this.panel10);
             this.panel2.Controls.Add(this.panel9);
             this.panel2.Controls.Add(this.panel8);
+            this.panel2.Controls.Add(this.panel13);
             this.panel2.Controls.Add(this.panel7);
             this.panel2.Controls.Add(this.panel6);
             this.panel2.Dock = System.Windows.Forms.DockStyle.Left;
             this.panel2.Location = new System.Drawing.Point(0, 0);
             this.panel2.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(700, 516);
+            this.panel2.Size = new System.Drawing.Size(900, 804);
             this.panel2.TabIndex = 3;
             // 
             // panel11
@@ -170,27 +179,27 @@
             this.panel11.Controls.Add(this.txtTienKhen);
             this.panel11.Controls.Add(this.label5);
             this.panel11.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel11.Location = new System.Drawing.Point(0, 365);
+            this.panel11.Location = new System.Drawing.Point(0, 650);
             this.panel11.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel11.Name = "panel11";
-            this.panel11.Size = new System.Drawing.Size(700, 60);
-            this.panel11.TabIndex = 6;
+            this.panel11.Size = new System.Drawing.Size(900, 60);
+            this.panel11.TabIndex = 41;
             // 
             // txtTienKhen
             // 
-            this.txtTienKhen.Location = new System.Drawing.Point(247, 19);
+            this.txtTienKhen.Location = new System.Drawing.Point(294, 19);
             this.txtTienKhen.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtTienKhen.Name = "txtTienKhen";
             this.txtTienKhen.Size = new System.Drawing.Size(351, 22);
-            this.txtTienKhen.TabIndex = 2;
+            this.txtTienKhen.TabIndex = 4;
             // 
             // label5
             // 
             this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(109, 22);
+            this.label5.Location = new System.Drawing.Point(156, 22);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(109, 16);
-            this.label5.TabIndex = 1;
+            this.label5.TabIndex = 3;
             this.label5.Text = "Tiền khen thưởng";
             // 
             // panel10
@@ -198,28 +207,28 @@
             this.panel10.Controls.Add(this.txtNoiDung);
             this.panel10.Controls.Add(this.label4);
             this.panel10.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel10.Location = new System.Drawing.Point(0, 305);
+            this.panel10.Location = new System.Drawing.Point(0, 590);
             this.panel10.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel10.Name = "panel10";
-            this.panel10.Size = new System.Drawing.Size(700, 60);
-            this.panel10.TabIndex = 5;
+            this.panel10.Size = new System.Drawing.Size(900, 60);
+            this.panel10.TabIndex = 40;
             // 
             // txtNoiDung
             // 
-            this.txtNoiDung.Location = new System.Drawing.Point(247, 19);
+            this.txtNoiDung.Location = new System.Drawing.Point(294, 19);
             this.txtNoiDung.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtNoiDung.Multiline = true;
             this.txtNoiDung.Name = "txtNoiDung";
             this.txtNoiDung.Size = new System.Drawing.Size(351, 22);
-            this.txtNoiDung.TabIndex = 2;
+            this.txtNoiDung.TabIndex = 4;
             // 
             // label4
             // 
             this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(109, 22);
+            this.label4.Location = new System.Drawing.Point(156, 22);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(61, 16);
-            this.label4.TabIndex = 1;
+            this.label4.TabIndex = 3;
             this.label4.Text = "Nội dung";
             // 
             // panel9
@@ -227,27 +236,27 @@
             this.panel9.Controls.Add(this.dtpNgayKhen);
             this.panel9.Controls.Add(this.label3);
             this.panel9.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel9.Location = new System.Drawing.Point(0, 245);
+            this.panel9.Location = new System.Drawing.Point(0, 530);
             this.panel9.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel9.Name = "panel9";
-            this.panel9.Size = new System.Drawing.Size(700, 60);
-            this.panel9.TabIndex = 4;
+            this.panel9.Size = new System.Drawing.Size(900, 60);
+            this.panel9.TabIndex = 39;
             // 
             // dtpNgayKhen
             // 
-            this.dtpNgayKhen.Location = new System.Drawing.Point(247, 22);
+            this.dtpNgayKhen.Location = new System.Drawing.Point(294, 19);
             this.dtpNgayKhen.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dtpNgayKhen.Name = "dtpNgayKhen";
             this.dtpNgayKhen.Size = new System.Drawing.Size(351, 22);
-            this.dtpNgayKhen.TabIndex = 3;
+            this.dtpNgayKhen.TabIndex = 5;
             // 
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(109, 27);
+            this.label3.Location = new System.Drawing.Point(156, 24);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(115, 16);
-            this.label3.TabIndex = 1;
+            this.label3.TabIndex = 4;
             this.label3.Text = "Ngày khen thưởng";
             // 
             // panel8
@@ -255,66 +264,65 @@
             this.panel8.Controls.Add(this.txtMaNV);
             this.panel8.Controls.Add(this.label2);
             this.panel8.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel8.Location = new System.Drawing.Point(0, 185);
+            this.panel8.Location = new System.Drawing.Point(0, 470);
             this.panel8.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel8.Name = "panel8";
-            this.panel8.Size = new System.Drawing.Size(700, 60);
-            this.panel8.TabIndex = 3;
+            this.panel8.Size = new System.Drawing.Size(900, 60);
+            this.panel8.TabIndex = 38;
             // 
             // txtMaNV
             // 
-            this.txtMaNV.Location = new System.Drawing.Point(247, 16);
+            this.txtMaNV.Location = new System.Drawing.Point(294, 19);
             this.txtMaNV.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtMaNV.Name = "txtMaNV";
             this.txtMaNV.Size = new System.Drawing.Size(351, 22);
-            this.txtMaNV.TabIndex = 3;
+            this.txtMaNV.TabIndex = 5;
             // 
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(109, 19);
+            this.label2.Location = new System.Drawing.Point(156, 22);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(86, 16);
-            this.label2.TabIndex = 1;
+            this.label2.TabIndex = 4;
             this.label2.Text = "Mã nhân viên";
             // 
-            // panel7
+            // panel13
             // 
-            this.panel7.Controls.Add(this.txtMaKT);
-            this.panel7.Controls.Add(this.label1);
-            this.panel7.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel7.Location = new System.Drawing.Point(0, 125);
-            this.panel7.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.panel7.Name = "panel7";
-            this.panel7.Size = new System.Drawing.Size(700, 60);
-            this.panel7.TabIndex = 2;
+            this.panel13.Controls.Add(this.txtMaKT);
+            this.panel13.Controls.Add(this.label1);
+            this.panel13.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel13.Location = new System.Drawing.Point(0, 410);
+            this.panel13.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.panel13.Name = "panel13";
+            this.panel13.Size = new System.Drawing.Size(900, 60);
+            this.panel13.TabIndex = 37;
             // 
             // txtMaKT
             // 
-            this.txtMaKT.Location = new System.Drawing.Point(247, 16);
+            this.txtMaKT.Location = new System.Drawing.Point(294, 19);
             this.txtMaKT.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtMaKT.Name = "txtMaKT";
             this.txtMaKT.Size = new System.Drawing.Size(351, 22);
-            this.txtMaKT.TabIndex = 1;
+            this.txtMaKT.TabIndex = 3;
             // 
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(109, 19);
+            this.label1.Location = new System.Drawing.Point(156, 22);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(101, 16);
-            this.label1.TabIndex = 0;
+            this.label1.TabIndex = 2;
             this.label1.Text = "Mã khen thưởng";
             // 
-            // panel6
+            // panel7
             // 
-            this.panel6.Controls.Add(this.label9);
-            this.panel6.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel6.Location = new System.Drawing.Point(0, 0);
-            this.panel6.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.panel6.Name = "panel6";
-            this.panel6.Size = new System.Drawing.Size(700, 125);
-            this.panel6.TabIndex = 1;
+            this.panel7.Controls.Add(this.label9);
+            this.panel7.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel7.Location = new System.Drawing.Point(0, 350);
+            this.panel7.Name = "panel7";
+            this.panel7.Size = new System.Drawing.Size(900, 60);
+            this.panel7.TabIndex = 36;
             // 
             // label9
             // 
@@ -322,13 +330,79 @@
             this.label9.AutoSize = true;
             this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(163)));
             this.label9.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(10)))), ((int)(((byte)(35)))), ((int)(((byte)(100)))));
-            this.label9.Location = new System.Drawing.Point(182, 60);
+            this.label9.Location = new System.Drawing.Point(232, 6);
             this.label9.Name = "label9";
             this.label9.Padding = new System.Windows.Forms.Padding(30, 13, 30, 10);
             this.label9.Size = new System.Drawing.Size(337, 48);
-            this.label9.TabIndex = 35;
+            this.label9.TabIndex = 36;
             this.label9.Text = "Nhập thông tin khen thưởng";
             this.label9.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // panel6
+            // 
+            this.panel6.Controls.Add(this.dgvKT);
+            this.panel6.Controls.Add(this.panel16);
+            this.panel6.Controls.Add(this.panel15);
+            this.panel6.Controls.Add(this.panel14);
+            this.panel6.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel6.Location = new System.Drawing.Point(0, 0);
+            this.panel6.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.panel6.Name = "panel6";
+            this.panel6.Size = new System.Drawing.Size(900, 350);
+            this.panel6.TabIndex = 1;
+            // 
+            // dgvKT
+            // 
+            this.dgvKT.BackgroundColor = System.Drawing.SystemColors.ActiveCaption;
+            this.dgvKT.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvKT.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dgvKT.Location = new System.Drawing.Point(90, 125);
+            this.dgvKT.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.dgvKT.Name = "dgvKT";
+            this.dgvKT.RowHeadersWidth = 51;
+            this.dgvKT.RowTemplate.Height = 24;
+            this.dgvKT.Size = new System.Drawing.Size(720, 225);
+            this.dgvKT.TabIndex = 42;
+            // 
+            // panel16
+            // 
+            this.panel16.Dock = System.Windows.Forms.DockStyle.Right;
+            this.panel16.Location = new System.Drawing.Point(810, 125);
+            this.panel16.Name = "panel16";
+            this.panel16.Size = new System.Drawing.Size(90, 225);
+            this.panel16.TabIndex = 41;
+            // 
+            // panel15
+            // 
+            this.panel15.Dock = System.Windows.Forms.DockStyle.Left;
+            this.panel15.Location = new System.Drawing.Point(0, 125);
+            this.panel15.Name = "panel15";
+            this.panel15.Size = new System.Drawing.Size(90, 225);
+            this.panel15.TabIndex = 40;
+            // 
+            // panel14
+            // 
+            this.panel14.Controls.Add(this.btnThemNDKT);
+            this.panel14.Controls.Add(this.label10);
+            this.panel14.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel14.Location = new System.Drawing.Point(0, 0);
+            this.panel14.Name = "panel14";
+            this.panel14.Size = new System.Drawing.Size(900, 125);
+            this.panel14.TabIndex = 38;
+            // 
+            // label10
+            // 
+            this.label10.AllowDrop = true;
+            this.label10.AutoSize = true;
+            this.label10.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(163)));
+            this.label10.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(10)))), ((int)(((byte)(35)))), ((int)(((byte)(100)))));
+            this.label10.Location = new System.Drawing.Point(246, 73);
+            this.label10.Name = "label10";
+            this.label10.Padding = new System.Windows.Forms.Padding(30, 13, 30, 10);
+            this.label10.Size = new System.Drawing.Size(300, 48);
+            this.label10.TabIndex = 38;
+            this.label10.Text = "Danh sách khen thưởng";
+            this.label10.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // txtMaNVTimKiem
             // 
@@ -361,10 +435,10 @@
             // panel5
             // 
             this.panel5.Dock = System.Windows.Forms.DockStyle.Right;
-            this.panel5.Location = new System.Drawing.Point(1592, 0);
+            this.panel5.Location = new System.Drawing.Point(1598, 0);
             this.panel5.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel5.Name = "panel5";
-            this.panel5.Size = new System.Drawing.Size(100, 516);
+            this.panel5.Size = new System.Drawing.Size(110, 804);
             this.panel5.TabIndex = 7;
             // 
             // panel3
@@ -373,17 +447,17 @@
             this.panel3.Controls.Add(this.txtMaNVTimKiem);
             this.panel3.Controls.Add(this.label8);
             this.panel3.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel3.Location = new System.Drawing.Point(700, 0);
+            this.panel3.Location = new System.Drawing.Point(900, 0);
             this.panel3.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(892, 75);
+            this.panel3.Size = new System.Drawing.Size(698, 75);
             this.panel3.TabIndex = 13;
             // 
             // panel12
             // 
             this.panel12.Controls.Add(this.btnTimKiem);
             this.panel12.Dock = System.Windows.Forms.DockStyle.Right;
-            this.panel12.Location = new System.Drawing.Point(742, 0);
+            this.panel12.Location = new System.Drawing.Point(548, 0);
             this.panel12.Name = "panel12";
             this.panel12.Size = new System.Drawing.Size(150, 75);
             this.panel12.TabIndex = 13;
@@ -394,7 +468,7 @@
             this.btnXemDSKT.Location = new System.Drawing.Point(0, 0);
             this.btnXemDSKT.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnXemDSKT.Name = "btnXemDSKT";
-            this.btnXemDSKT.Size = new System.Drawing.Size(200, 50);
+            this.btnXemDSKT.Size = new System.Drawing.Size(119, 50);
             this.btnXemDSKT.TabIndex = 13;
             this.btnXemDSKT.Text = "Xem danh sách khen thưởng";
             this.btnXemDSKT.UseVisualStyleBackColor = true;
@@ -402,34 +476,33 @@
             // 
             // panel4
             // 
-            this.panel4.Controls.Add(this.btnXemDSKT);
             this.panel4.Controls.Add(this.btnLoc);
+            this.panel4.Controls.Add(this.btnXemDSKT);
             this.panel4.Controls.Add(this.txtNamLoc);
             this.panel4.Controls.Add(this.label7);
             this.panel4.Controls.Add(this.txtThangLoc);
             this.panel4.Controls.Add(this.label6);
             this.panel4.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel4.Location = new System.Drawing.Point(700, 75);
+            this.panel4.Location = new System.Drawing.Point(900, 75);
             this.panel4.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(892, 50);
+            this.panel4.Size = new System.Drawing.Size(698, 50);
             this.panel4.TabIndex = 14;
             // 
             // btnLoc
             // 
             this.btnLoc.Dock = System.Windows.Forms.DockStyle.Right;
-            this.btnLoc.Location = new System.Drawing.Point(742, 0);
+            this.btnLoc.Location = new System.Drawing.Point(548, 0);
             this.btnLoc.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnLoc.Name = "btnLoc";
             this.btnLoc.Size = new System.Drawing.Size(150, 50);
-            this.btnLoc.TabIndex = 13;
+            this.btnLoc.TabIndex = 14;
             this.btnLoc.Text = "Lọc";
             this.btnLoc.UseVisualStyleBackColor = true;
-            this.btnLoc.Click += new System.EventHandler(this.btnLoc_Click);
             // 
             // txtNamLoc
             // 
-            this.txtNamLoc.Location = new System.Drawing.Point(570, 14);
+            this.txtNamLoc.Location = new System.Drawing.Point(409, 14);
             this.txtNamLoc.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtNamLoc.Name = "txtNamLoc";
             this.txtNamLoc.Size = new System.Drawing.Size(100, 22);
@@ -438,7 +511,7 @@
             // label7
             // 
             this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(520, 17);
+            this.label7.Location = new System.Drawing.Point(359, 17);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(36, 16);
             this.label7.TabIndex = 7;
@@ -446,7 +519,7 @@
             // 
             // txtThangLoc
             // 
-            this.txtThangLoc.Location = new System.Drawing.Point(370, 14);
+            this.txtThangLoc.Location = new System.Drawing.Point(209, 14);
             this.txtThangLoc.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtThangLoc.Name = "txtThangLoc";
             this.txtThangLoc.Size = new System.Drawing.Size(100, 22);
@@ -455,7 +528,7 @@
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(320, 17);
+            this.label6.Location = new System.Drawing.Point(159, 17);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(46, 16);
             this.label6.TabIndex = 5;
@@ -466,27 +539,35 @@
             this.dgvKhenThuong.BackgroundColor = System.Drawing.SystemColors.ActiveCaption;
             this.dgvKhenThuong.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvKhenThuong.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dgvKhenThuong.Location = new System.Drawing.Point(700, 125);
+            this.dgvKhenThuong.Location = new System.Drawing.Point(900, 125);
             this.dgvKhenThuong.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dgvKhenThuong.Name = "dgvKhenThuong";
             this.dgvKhenThuong.RowHeadersWidth = 51;
             this.dgvKhenThuong.RowTemplate.Height = 24;
-            this.dgvKhenThuong.Size = new System.Drawing.Size(892, 391);
+            this.dgvKhenThuong.Size = new System.Drawing.Size(698, 679);
             this.dgvKhenThuong.TabIndex = 15;
+            this.dgvKhenThuong.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvKhenThuong_CellClick);
             // 
             // ePLoiValidate
             // 
             this.ePLoiValidate.ContainerControl = this;
             // 
-            // errorProvider1
+            // btnThemNDKT
             // 
-            this.errorProvider1.ContainerControl = this;
+            this.btnThemNDKT.Location = new System.Drawing.Point(661, 77);
+            this.btnThemNDKT.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnThemNDKT.Name = "btnThemNDKT";
+            this.btnThemNDKT.Size = new System.Drawing.Size(149, 47);
+            this.btnThemNDKT.TabIndex = 39;
+            this.btnThemNDKT.Text = "Thêm nội dung khen thưởng mới";
+            this.btnThemNDKT.UseVisualStyleBackColor = true;
+            this.btnThemNDKT.Click += new System.EventHandler(this.btnThemNDKT_Click);
             // 
             // frmQLTPKhen
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1692, 606);
+            this.ClientSize = new System.Drawing.Size(1708, 894);
             this.Controls.Add(this.dgvKhenThuong);
             this.Controls.Add(this.panel4);
             this.Controls.Add(this.panel3);
@@ -507,10 +588,14 @@
             this.panel9.PerformLayout();
             this.panel8.ResumeLayout(false);
             this.panel8.PerformLayout();
+            this.panel13.ResumeLayout(false);
+            this.panel13.PerformLayout();
             this.panel7.ResumeLayout(false);
             this.panel7.PerformLayout();
             this.panel6.ResumeLayout(false);
-            this.panel6.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvKT)).EndInit();
+            this.panel14.ResumeLayout(false);
+            this.panel14.PerformLayout();
             this.panel3.ResumeLayout(false);
             this.panel3.PerformLayout();
             this.panel12.ResumeLayout(false);
@@ -518,7 +603,6 @@
             this.panel4.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvKhenThuong)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.ePLoiValidate)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -526,43 +610,49 @@
         #endregion
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Panel panel2;
-        private System.Windows.Forms.Panel panel11;
-        private System.Windows.Forms.Panel panel10;
-        private System.Windows.Forms.Panel panel9;
-        private System.Windows.Forms.Panel panel8;
-        private System.Windows.Forms.Panel panel7;
-        private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Panel panel6;
-        private System.Windows.Forms.TextBox txtTienKhen;
-        private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.TextBox txtNoiDung;
-        private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.TextBox txtMaKT;
         private System.Windows.Forms.Button btnThoat;
         private System.Windows.Forms.Button btnLuu;
         private System.Windows.Forms.Button btnXoa;
         private System.Windows.Forms.Button btnSua;
         private System.Windows.Forms.Button btnThem;
-        private System.Windows.Forms.DateTimePicker dtpNgayKhen;
         private System.Windows.Forms.Button btnTimKiem;
         private System.Windows.Forms.TextBox txtMaNVTimKiem;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Panel panel5;
         private System.Windows.Forms.Panel panel3;
         private System.Windows.Forms.Panel panel4;
-        private System.Windows.Forms.TextBox txtMaNV;
         private System.Windows.Forms.Label label6;
-        private System.Windows.Forms.Button btnLoc;
         private System.Windows.Forms.TextBox txtNamLoc;
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.TextBox txtThangLoc;
         private System.Windows.Forms.DataGridView dgvKhenThuong;
         private System.Windows.Forms.Button btnXemDSKT;
         private System.Windows.Forms.Panel panel12;
-        private System.Windows.Forms.Label label9;
         private System.Windows.Forms.ErrorProvider ePLoiValidate;
-        private System.Windows.Forms.ErrorProvider errorProvider1;
+        private System.Windows.Forms.Panel panel7;
+        private System.Windows.Forms.Panel panel11;
+        private System.Windows.Forms.TextBox txtTienKhen;
+        private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.Panel panel10;
+        private System.Windows.Forms.TextBox txtNoiDung;
+        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.Panel panel9;
+        private System.Windows.Forms.DateTimePicker dtpNgayKhen;
+        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.Panel panel8;
+        private System.Windows.Forms.TextBox txtMaNV;
+        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Panel panel13;
+        private System.Windows.Forms.TextBox txtMaKT;
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label label9;
+        private System.Windows.Forms.DataGridView dgvKT;
+        private System.Windows.Forms.Panel panel16;
+        private System.Windows.Forms.Panel panel15;
+        private System.Windows.Forms.Panel panel14;
+        private System.Windows.Forms.Label label10;
+        private System.Windows.Forms.Button btnLoc;
+        private System.Windows.Forms.Button btnThemNDKT;
     }
 }

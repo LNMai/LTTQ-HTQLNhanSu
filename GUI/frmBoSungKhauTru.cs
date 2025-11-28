@@ -60,6 +60,21 @@ namespace QUANLYNHANSU.GUI
                 dgvKhenThuong.DataSource = dtKhenThuong;
                 DataTable dtKiLuat = kiLuatBll.LayKLTheoMaNhanVien(maNV);
                 dgvKiLuat.DataSource = dtKiLuat;
+
+                dgvTangCa.Columns["MaNV"].HeaderText = "Mã nhân viên";
+                dgvTangCa.Columns["NgayTangCa"].HeaderText = "Ngày tăng ca";
+                dgvTangCa.Columns["SoGioTangCa"].HeaderText = "Số giờ tăng ca";
+                dgvTangCa.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+
+                dgvKhenThuong.Columns["MaKhenThuong"].HeaderText = "Mã khen thưởng";
+                dgvKhenThuong.Columns["NgayKhenThuong"].HeaderText = "Ngày khen thưởng";
+                dgvKhenThuong.Columns["MaNV"].HeaderText = "Mã nhân viên";
+                dgvKhenThuong.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+
+                dgvKiLuat.Columns["MaKiLuat"].HeaderText = "Mã kỉ luật";
+                dgvKiLuat.Columns["NgayKiLuat"].HeaderText = "Ngày kỉ luật";
+                dgvKiLuat.Columns["MaNV"].HeaderText = "Mã nhân viên";
+                dgvKiLuat.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             }
             catch (Exception ex)
             {
@@ -85,7 +100,7 @@ namespace QUANLYNHANSU.GUI
                 dgvTangCa.DataSource = dtTangCa;
 
                 // Khen thưởng
-                DataTable dtKhenThuong = khenBll.GetKhenThuongByMaNV_ThangNam(maNV, thang, nam);
+                DataTable dtKhenThuong = khenBll.layKhenThuongTheoMaNV_ThangNam(maNV, thang, nam);
                 dgvKhenThuong.DataSource = dtKhenThuong;
 
                 // Kỷ luật
