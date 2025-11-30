@@ -30,8 +30,8 @@
         {
             this.panel3 = new System.Windows.Forms.Panel();
             this.panel6 = new System.Windows.Forms.Panel();
-            this.btnThoat = new System.Windows.Forms.Button();
             this.panel5 = new System.Windows.Forms.Panel();
+            this.btnThoat = new System.Windows.Forms.Button();
             this.dgvPhuCap_NhanVien = new System.Windows.Forms.DataGridView();
             this.panel16 = new System.Windows.Forms.Panel();
             this.label9 = new System.Windows.Forms.Label();
@@ -69,6 +69,7 @@
             this.panel1 = new System.Windows.Forms.Panel();
             this.panel8 = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
+            this.panel18 = new System.Windows.Forms.Panel();
             this.panel3.SuspendLayout();
             this.panel5.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvPhuCap_NhanVien)).BeginInit();
@@ -85,6 +86,7 @@
             this.panel14.SuspendLayout();
             this.panel27.SuspendLayout();
             this.panel8.SuspendLayout();
+            this.panel18.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel3
@@ -109,18 +111,9 @@
             this.panel6.Size = new System.Drawing.Size(384, 60);
             this.panel6.TabIndex = 26;
             // 
-            // btnThoat
-            // 
-            this.btnThoat.Location = new System.Drawing.Point(579, 599);
-            this.btnThoat.Name = "btnThoat";
-            this.btnThoat.Size = new System.Drawing.Size(150, 40);
-            this.btnThoat.TabIndex = 20;
-            this.btnThoat.Text = "Thoát";
-            this.btnThoat.UseVisualStyleBackColor = true;
-            // 
             // panel5
             // 
-            this.panel5.Controls.Add(this.btnThoat);
+            this.panel5.Controls.Add(this.panel18);
             this.panel5.Controls.Add(this.dgvPhuCap_NhanVien);
             this.panel5.Controls.Add(this.panel16);
             this.panel5.Dock = System.Windows.Forms.DockStyle.Left;
@@ -128,6 +121,16 @@
             this.panel5.Name = "panel5";
             this.panel5.Size = new System.Drawing.Size(750, 659);
             this.panel5.TabIndex = 25;
+            // 
+            // btnThoat
+            // 
+            this.btnThoat.Location = new System.Drawing.Point(579, 3);
+            this.btnThoat.Name = "btnThoat";
+            this.btnThoat.Size = new System.Drawing.Size(150, 40);
+            this.btnThoat.TabIndex = 20;
+            this.btnThoat.Text = "Thoát";
+            this.btnThoat.UseVisualStyleBackColor = true;
+            this.btnThoat.Click += new System.EventHandler(this.btnThoat_Click_1);
             // 
             // dgvPhuCap_NhanVien
             // 
@@ -471,6 +474,15 @@
             this.label1.TabIndex = 0;
             this.label1.Text = "Hợp đồng";
             // 
+            // panel18
+            // 
+            this.panel18.Controls.Add(this.btnThoat);
+            this.panel18.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.panel18.Location = new System.Drawing.Point(0, 599);
+            this.panel18.Name = "panel18";
+            this.panel18.Size = new System.Drawing.Size(750, 60);
+            this.panel18.TabIndex = 39;
+            // 
             // frmHopDong
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -508,6 +520,7 @@
             this.panel27.PerformLayout();
             this.panel8.ResumeLayout(false);
             this.panel8.PerformLayout();
+            this.panel18.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -555,5 +568,6 @@
         private System.Windows.Forms.Panel panel7;
         private System.Windows.Forms.TextBox txtLuongCB;
         private System.Windows.Forms.Label label12;
+        private System.Windows.Forms.Panel panel18;
     }
 }

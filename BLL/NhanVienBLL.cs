@@ -35,7 +35,7 @@ namespace QUANLYNHANSU.BLL
         //Tạo  mã nhân vien mới
         public string SinhMaNhanVienMoi()
         {
-            string maxMa = dal.LayMaNhanVienLonNhat();  // "NV0123"
+            string maxMa = dal.LayMaNhanVienLonNhat(); 
 
             if (maxMa == null)
                 return "NV0001";
@@ -80,21 +80,19 @@ namespace QUANLYNHANSU.BLL
         {
             hopDongDAL.XoaTheoNV(maNV);
             khenDAL.XoaTheoNV(maNV);
-            phatDAL.Xoa(maNV);
-            congDAL.Xoa(maNV);
-            phucapDAL.Xoa(maNV);
-            tangcaDAL.Xoa(maNV);
+            phatDAL.XoaTheoMaNV(maNV);
+            congDAL.XoaTheoMaNV(maNV);
+            phucapDAL.XoaTheoNV(maNV);
+            tangcaDAL.XoaTheoNV(maNV);
             tkDAL.XoaTheoNV(maNV);
 
             dal.Xoa(maNV);
         }
-        //
         public DataTable TimKiem(string maNVTimKiem, string hoTenTimKiem)
         {
             return dal.TimKiem(maNVTimKiem, hoTenTimKiem);
         }
 
-        //lấy item cho combobox
 
         public DataTable LayDanhSachChucVu()
         {

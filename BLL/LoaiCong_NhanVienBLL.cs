@@ -43,7 +43,7 @@ namespace QUANLYNHANSU.BLL
 
         public void Xoa (string maLoaiCong, string maNV)
         {
-            lcnv.XoaVaCapNhatLoaiCong(maLoaiCong, maNV);
+            lcnv.Xoa(maLoaiCong, maNV);
         }
         public DataTable LocCongNV(string maNV)
         {

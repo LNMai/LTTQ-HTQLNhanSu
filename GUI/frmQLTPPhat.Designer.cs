@@ -24,6 +24,7 @@
 
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.panel1 = new System.Windows.Forms.Panel();
             this.btnThoat = new System.Windows.Forms.Button();
             this.btnLuu = new System.Windows.Forms.Button();
@@ -53,6 +54,7 @@
             this.panel16 = new System.Windows.Forms.Panel();
             this.panel15 = new System.Windows.Forms.Panel();
             this.panel7 = new System.Windows.Forms.Panel();
+            this.btnThemNDKT = new System.Windows.Forms.Button();
             this.label10 = new System.Windows.Forms.Label();
             this.txtMaNVTimKiem = new System.Windows.Forms.TextBox();
             this.label8 = new System.Windows.Forms.Label();
@@ -68,7 +70,7 @@
             this.txtThangLoc = new System.Windows.Forms.TextBox();
             this.label6 = new System.Windows.Forms.Label();
             this.dgvKiLuat = new System.Windows.Forms.DataGridView();
-            this.btnThemNDKT = new System.Windows.Forms.Button();
+            this.ePLoiValidate = new System.Windows.Forms.ErrorProvider(this.components);
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             this.panel11.SuspendLayout();
@@ -84,6 +86,7 @@
             this.panel12.SuspendLayout();
             this.panel4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvKiLuat)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ePLoiValidate)).BeginInit();
             this.SuspendLayout();
             // 
             // panel1
@@ -360,6 +363,7 @@
             this.dgvKL.RowTemplate.Height = 24;
             this.dgvKL.Size = new System.Drawing.Size(720, 275);
             this.dgvKL.TabIndex = 45;
+            this.dgvKL.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvKL_CellClick_1);
             // 
             // panel16
             // 
@@ -386,6 +390,17 @@
             this.panel7.Name = "panel7";
             this.panel7.Size = new System.Drawing.Size(900, 125);
             this.panel7.TabIndex = 0;
+            // 
+            // btnThemNDKT
+            // 
+            this.btnThemNDKT.Location = new System.Drawing.Point(672, 77);
+            this.btnThemNDKT.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnThemNDKT.Name = "btnThemNDKT";
+            this.btnThemNDKT.Size = new System.Drawing.Size(138, 47);
+            this.btnThemNDKT.TabIndex = 40;
+            this.btnThemNDKT.Text = "Thêm nội dung kỉ luật mới";
+            this.btnThemNDKT.UseVisualStyleBackColor = true;
+            this.btnThemNDKT.Click += new System.EventHandler(this.btnThemNDKT_Click);
             // 
             // label10
             // 
@@ -449,7 +464,6 @@
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(684, 75);
             this.panel3.TabIndex = 13;
-            this.panel3.Paint += new System.Windows.Forms.PaintEventHandler(this.panel3_Paint);
             // 
             // panel12
             // 
@@ -545,17 +559,11 @@
             this.dgvKiLuat.RowTemplate.Height = 24;
             this.dgvKiLuat.Size = new System.Drawing.Size(684, 707);
             this.dgvKiLuat.TabIndex = 15;
+            this.dgvKiLuat.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvKiLuat_CellClick);
             // 
-            // btnThemNDKT
+            // ePLoiValidate
             // 
-            this.btnThemNDKT.Location = new System.Drawing.Point(672, 77);
-            this.btnThemNDKT.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.btnThemNDKT.Name = "btnThemNDKT";
-            this.btnThemNDKT.Size = new System.Drawing.Size(138, 47);
-            this.btnThemNDKT.TabIndex = 40;
-            this.btnThemNDKT.Text = "Thêm nội dung kỉ luật mới";
-            this.btnThemNDKT.UseVisualStyleBackColor = true;
-            this.btnThemNDKT.Click += new System.EventHandler(this.btnThemNDKT_Click);
+            this.ePLoiValidate.ContainerControl = this;
             // 
             // frmQLTPPhat
             // 
@@ -596,6 +604,7 @@
             this.panel4.ResumeLayout(false);
             this.panel4.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvKiLuat)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ePLoiValidate)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -646,5 +655,6 @@
         private System.Windows.Forms.TextBox txtNoiDung;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Button btnThemNDKT;
+        private System.Windows.Forms.ErrorProvider ePLoiValidate;
     }
 }

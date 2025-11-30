@@ -90,7 +90,7 @@
             // panel2
             // 
             this.panel2.Dock = System.Windows.Forms.DockStyle.Right;
-            this.panel2.Location = new System.Drawing.Point(1226, 0);
+            this.panel2.Location = new System.Drawing.Point(1431, 0);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(100, 751);
             this.panel2.TabIndex = 1;
@@ -120,7 +120,7 @@
             this.panel3.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel3.Location = new System.Drawing.Point(100, 0);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(1126, 90);
+            this.panel3.Size = new System.Drawing.Size(1331, 90);
             this.panel3.TabIndex = 2;
             // 
             // panel4
@@ -133,7 +133,7 @@
             this.panel4.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel4.Location = new System.Drawing.Point(100, 90);
             this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(1126, 661);
+            this.panel4.Size = new System.Drawing.Size(1331, 661);
             this.panel4.TabIndex = 4;
             // 
             // panel15
@@ -142,7 +142,7 @@
             this.panel15.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel15.Location = new System.Drawing.Point(650, 0);
             this.panel15.Name = "panel15";
-            this.panel15.Size = new System.Drawing.Size(476, 571);
+            this.panel15.Size = new System.Drawing.Size(681, 571);
             this.panel15.TabIndex = 30;
             // 
             // dgvTaiKhoanNhanVien
@@ -154,7 +154,7 @@
             this.dgvTaiKhoanNhanVien.Name = "dgvTaiKhoanNhanVien";
             this.dgvTaiKhoanNhanVien.RowHeadersWidth = 51;
             this.dgvTaiKhoanNhanVien.RowTemplate.Height = 24;
-            this.dgvTaiKhoanNhanVien.Size = new System.Drawing.Size(476, 571);
+            this.dgvTaiKhoanNhanVien.Size = new System.Drawing.Size(681, 571);
             this.dgvTaiKhoanNhanVien.TabIndex = 29;
             this.dgvTaiKhoanNhanVien.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvTaiKhoanNhanVien_CellClick);
             // 
@@ -165,7 +165,7 @@
             this.panel14.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.panel14.Location = new System.Drawing.Point(650, 571);
             this.panel14.Name = "panel14";
-            this.panel14.Size = new System.Drawing.Size(476, 90);
+            this.panel14.Size = new System.Drawing.Size(681, 90);
             this.panel14.TabIndex = 29;
             // 
             // panel13
@@ -322,7 +322,7 @@
             this.panel9.TabIndex = 5;
             // 
             // txtMaNV
-            //
+            // 
             this.txtMaNV.Location = new System.Drawing.Point(216, 14);
             this.txtMaNV.Name = "txtMaNV";
             this.txtMaNV.Size = new System.Drawing.Size(217, 22);
@@ -399,7 +399,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1326, 751);
+            this.ClientSize = new System.Drawing.Size(1531, 751);
             this.Controls.Add(this.panel4);
             this.Controls.Add(this.panel3);
             this.Controls.Add(this.panel2);

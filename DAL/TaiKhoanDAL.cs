@@ -18,23 +18,9 @@ namespace QUANLYNHANSU.DAL
             da.Fill(dt);
             return dt;
         }
-        //Tọ mã
-        public string TaoMaTaiKhoan(string maNV)
-        {
-            if (string.IsNullOrEmpty(maNV))
-                throw new ArgumentException("Mã nhân viên không được rỗng");
-
-            string phanSo = new string(maNV.Where(char.IsDigit).ToArray());
-
-            phanSo = phanSo.PadLeft(4, '0');
-
-            string maTK = $"TK{phanSo}";
-
-            return maTK;
-        }
         public DataTable LayTaiKhoanTheoTenDangNhap(string tenDangNhap)
         {
-            string sql = @"select * from TaiKhoan Where TenDangNhap=@tenDangNhap";
+            string sql = @"select * from TaiKhoan Where TenDangNhap=@TenDangNhap";
 
             DataTable dt = new DataTable();
             using (SqlConnection con = new SqlConnection(conn.ConnectionString))
@@ -50,7 +36,6 @@ namespace QUANLYNHANSU.DAL
             }
         }
 
-        //
         public bool KiemTraNhanVienTonTai(string maNV)
         {
             string sql = "SELECT COUNT(*) FROM NhanVien WHERE MaNV = @MaNV";
@@ -129,10 +114,10 @@ namespace QUANLYNHANSU.DAL
                 throw new Exception("Lỗi khi thêm tài khoản: " + ex.Message);
             }
         }
-        public bool Sua(string maNguoiDung, string tenDangNhap, string matKhau, string maNV, string vaiTro)
+        public bool Sua(string maNguoiDung, string tenDangNhap, string matKhau, string vaiTro)
         {
             string sql = @"UPDATE TaiKhoan 
-                           SET TenDangNhap=@TenDangNhap, MatKhau=@MatKhau, MaNV=@MaNV, VaiTro=@VaiTro
+                           SET TenDangNhap=@TenDangNhap, MatKhau=@MatKhau, VaiTro=@VaiTro
                            WHERE MaNguoiDung=@MaNguoiDung";
             try
             {
@@ -142,7 +127,6 @@ namespace QUANLYNHANSU.DAL
                     cmd.Parameters.Add("@MaNguoiDung", SqlDbType.VarChar, 10).Value = maNguoiDung;
                     cmd.Parameters.Add("@TenDangNhap", SqlDbType.NVarChar, 50).Value = tenDangNhap;
                     cmd.Parameters.Add("@MatKhau", SqlDbType.NVarChar, 50).Value = matKhau;
-                    cmd.Parameters.Add("@MaNV", SqlDbType.VarChar, 10).Value = maNV;
                     cmd.Parameters.Add("@VaiTro", SqlDbType.NVarChar, 20).Value = vaiTro;
 
                     con.Open();

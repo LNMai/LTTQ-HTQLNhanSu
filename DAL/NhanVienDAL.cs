@@ -104,6 +104,8 @@ namespace QUANLYNHANSU.DAL
                 col = "Email";
             else if (column == "SoBaoHiemXaHoi")
                 col = "SoBaoHiemXaHoi";
+            else if (column == "MaNV")
+                col = "MaNV";
             else
                 throw new Exception("Tên cột không hợp lệ!");
 
@@ -195,7 +197,6 @@ namespace QUANLYNHANSU.DAL
                 MessageBox.Show(sb.ToString(), "Lỗi chèn dữ liệu", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-
         public void Sua(
             string ma, string ten, bool gioiTinh, DateTime ngaySinh, string sdt, string cccd,
             string diaChi, string email, string trangThai, string maPhong, string maTrinhDo,
@@ -239,7 +240,6 @@ namespace QUANLYNHANSU.DAL
                 cmd.ExecuteNonQuery();
             }
         }
-
         public void Xoa(string maNV)
         {
 
@@ -285,7 +285,6 @@ namespace QUANLYNHANSU.DAL
                 }
             }
         }
-
 
         //-----LỌC-----
         public DataTable LocTheoTrinhDo(string tenTrinhDo)

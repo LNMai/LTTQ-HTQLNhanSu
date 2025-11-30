@@ -14,8 +14,6 @@ namespace QUANLYNHANSU.GUI
 {
     public partial class frmLogin : Form
     {
-        //TaiKhoanBLL taiKhoanBLL = new TaiKhoanBLL();
-        
         public frmLogin()
         {
             InitializeComponent();
@@ -86,5 +84,9 @@ namespace QUANLYNHANSU.GUI
                 btnDangNhap.PerformClick();
         }
 
+        private void frmLogin_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

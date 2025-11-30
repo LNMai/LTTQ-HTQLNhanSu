@@ -35,17 +35,10 @@ namespace QUANLYNHANSU.BLL
         {
             return dal.TonTaiMaKhenThuong(maKhenThuong);
         }
-        //public string SinhMaKhenThuongMoi()
-        //{
-        //    string maxMa = dal.LayMaKhenThuongLonNhat(); 
-
-        //    if (maxMa == null)
-        //        return "KT0001";
-
-        //    int number = int.Parse(maxMa.Substring(2));
-        //    number++;
-        //    return "KT" + number.ToString("D4");
-        //}
+        public DataRow LayThongTinTheoMa(string maKiLuat)
+        {
+            return dal.LayThongTinTheoMa(maKiLuat);
+        }
 
     }
 }

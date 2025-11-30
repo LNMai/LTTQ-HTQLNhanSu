@@ -64,12 +64,6 @@ namespace QUANLYNHANSU.DAL
         }
         public DataRow LayThongTinHD(string maNV)
         {
-            //string sql = "SELECT HeSoLuong, LuongCoBan FROM HopDong WHERE MaNV = @MaNV";
-            //SqlDataAdapter da = new SqlDataAdapter(sql, conn);
-            //da.SelectCommand.Parameters.AddWithValue("@MaNV", maNV);
-            //DataTable dt = new DataTable();
-            //da.Fill(dt);
-            //return dt.Rows.Count > 0 ? dt.Rows[0] : null;
             string sql = @"
                 SELECT HeSoLuong, LuongCoBan, NgayBatDau, NgayKetThuc
                 FROM HopDong
@@ -91,7 +85,6 @@ namespace QUANLYNHANSU.DAL
             conn.Close();
             return result != DBNull.Value ? Convert.ToDecimal(result) : 0;
         }
-        // 🔹 Tổng phụ cấp theo tháng
         public decimal TinhTongPhuCap(string maNV)
         {
             string sql = @"
@@ -110,7 +103,6 @@ namespace QUANLYNHANSU.DAL
             return Convert.ToDecimal(result);
         }
 
-        // 🔹 Tổng thưởng theo tháng
         public decimal TinhTongThuong(string maNV, int thang, int nam)
         {
             string sql = @"
@@ -133,7 +125,6 @@ namespace QUANLYNHANSU.DAL
             return Convert.ToDecimal(result);
         }
 
-        // 🔹 Tổng phạt theo tháng
         public decimal TinhTongPhat(string maNV, int thang, int nam)
         {
             string sql = @"
@@ -156,7 +147,6 @@ namespace QUANLYNHANSU.DAL
             return Convert.ToDecimal(result);
         }
 
-        // 🔹 Tổng số giờ tăng ca theo tháng
         public decimal TinhSoGioTangCa(string maNV, int thang, int nam)
         {
             string sql = @"
@@ -177,8 +167,6 @@ namespace QUANLYNHANSU.DAL
 
             return Convert.ToDecimal(result);
         }
-
-        // 🔹 Tổng số ngày công theo tháng
         public decimal TinhSoNgayCong(string maNV, int thang, int nam)
         {
             string sql = @"

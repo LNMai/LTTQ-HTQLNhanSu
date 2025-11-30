@@ -42,27 +42,6 @@ namespace QUANLYNHANSU.DAL
 
             return dt;
         }
-
-        //public async Task<DataTable> LayNhanVienTheoMaPhongBanAsync(string maPB)
-        //{
-        //    DataTable dt = new DataTable();
-        //    string sql = @"
-        //        SELECT nv.MaNV, nv.HoTen, nv.MaPhong, pb.TenPhongBan
-        //        FROM NhanVien nv
-        //        INNER JOIN PhongBan pb ON nv.MaPhong = pb.MaPhongBan
-        //        WHERE pb.MaPhongBan = @MaPB";
-
-        //    using (SqlCommand cmd = new SqlCommand(sql, conn))
-        //    {
-        //        cmd.Parameters.Add("@MaPB", SqlDbType.VarChar, 10).Value = maPB;
-        //        using (SqlDataAdapter da = new SqlDataAdapter(cmd))
-        //        {
-        //            await Task.Run(() => da.Fill(dt));
-        //        }
-        //    }
-        //    return dt;
-        //}
-        //-----
         public bool KiemTraTonTaiMa(string maPB)
         {
             string sql = "SELECT COUNT(*) FROM PhongBan WHERE MaPhongBan = @MaPB";

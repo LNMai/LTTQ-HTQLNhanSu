@@ -103,7 +103,6 @@ namespace QUANLYNHANSU.GUI
             cbLocTrangThai.Items.Add("Nghỉ làm");
             cbLocTrangThai.SelectedIndex = 0;
         }
-
         private void EnableForm(bool enable)
         {
             txtMaNV.Enabled = enable;
@@ -158,8 +157,6 @@ namespace QUANLYNHANSU.GUI
             txtMucDongBH.Clear();
             txtSTK.Clear();
         }
-
-
         private void btnThoat_Click(object sender, EventArgs e)
         {
             this.Close();
@@ -189,52 +186,20 @@ namespace QUANLYNHANSU.GUI
                 return;
             }
 
+            DialogResult result = MessageBox.Show(
+                "Bạn có chắc chắn muốn sửa thông tin nhân viên này không?",
+                "Xác nhận",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
+            if (result == DialogResult.No) return;
+
             currentAction = "Sua";
             EnableForm(true);
             btnThem.Enabled = false;
             btnLuu.Enabled = true;
             txtMaNV.ReadOnly = true;
             MessageBox.Show("Bạn có thể chỉnh sửa thông tin nhân viên. Nhấn 'Lưu' sau khi hoàn tất.", "Hướng dẫn", MessageBoxButtons.OK, MessageBoxIcon.Information);
-        }
-        private void btnXoa_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                string maNV = txtMaNV.Text;
-                if (string.IsNullOrWhiteSpace(txtMaNV.Text))
-                {
-                    MessageBox.Show("Vui lòng chọn nhân viên để xóa!");
-                    return;
-                }
-                if (bll.KiemTraDuLieuLienQuan(maNV))
-                {
-                    if (MessageBox.Show($"Xóa tất cả thông tin về hợp đồng, bảng công, bảng lương của nhân viên {maNV}. Bạn có chắc muốn xóa không? ",
-                        "Xác nhận", MessageBoxButtons.YesNo) == DialogResult.Yes)
-                    {
-                        bll.Xoa(maNV);
-                        MessageBox.Show("Đã xóa thành công!");
-                    }
-                    else
-                    {
-                        return;
-                    }
-                }
-                else if (MessageBox.Show($"Bạn có chắc muốn xóa nhân viên {maNV} không? ", "Xác nhận", MessageBoxButtons.YesNo) == DialogResult.Yes)
-                {
-                    bll.Xoa(maNV);
-                    MessageBox.Show("Đã xóa thành công!");
-                }
-                HienThiDanhSach();
-                ClearForm();
-                btnLuu.Enabled = false;
-
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Lỗi khi xóa: " + ex.Message);
-            }
-            currentAction = "";
-            EnableForm(false);
         }
         private void dgvNhanVien_CellClick(object sender, DataGridViewCellEventArgs e)
         {
@@ -324,8 +289,11 @@ namespace QUANLYNHANSU.GUI
                 }
                 else if (currentAction == "Sua")
                 {
-                    // Lấy dữ liệu gốc của nhân viên đang sửa
-                    DataRow original = bll.LayThongTinNhanVien(maNV); // cần tạo hàm này trong BLL
+                    DataRow original = bll.LayThongTinNhanVien(maNV);
+
+
+                    if (!ValidateNhanVien())
+                        return;
 
                     if (sdt != original["SDT"].ToString() && bll.KiemTraTonTai("SDT", sdt))
                     {
@@ -350,6 +318,7 @@ namespace QUANLYNHANSU.GUI
                         MessageBox.Show("Số BHXH đã tồn tại!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                         return;
                     }
+
                     bll.CapNhat(maNV, hoTen, gioiTinh, ngaySinh, sdt, cccd,
                                  diaChi, email, trangThai, maPhongBan, maTrinhDo,
                                  chucVu, soBH, mucDong, stk);
@@ -374,6 +343,47 @@ namespace QUANLYNHANSU.GUI
                 MessageBox.Show("Lỗi khi lưu nhân viên: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+        private void btnXoa_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                string maNV = txtMaNV.Text;
+                if (string.IsNullOrWhiteSpace(txtMaNV.Text))
+                {
+                    MessageBox.Show("Vui lòng chọn nhân viên để xóa!");
+                    return;
+                }
+                if (bll.KiemTraDuLieuLienQuan(maNV))
+                {
+                    if (MessageBox.Show($"Xóa tất cả thông tin về hợp đồng, bảng công, bảng lương của nhân viên {maNV}. Bạn có chắc muốn xóa không? ",
+                        "Xác nhận", MessageBoxButtons.YesNo) == DialogResult.Yes)
+                    {
+                        bll.Xoa(maNV);
+                        MessageBox.Show("Đã xóa thành công!");
+                    }
+                    else
+                    {
+                        return;
+                    }
+                }
+                else if (MessageBox.Show($"Bạn có chắc muốn xóa nhân viên {maNV} không? ", "Xác nhận", MessageBoxButtons.YesNo) == DialogResult.Yes)
+                {
+                    bll.Xoa(maNV);
+                    MessageBox.Show("Đã xóa thành công!");
+                }
+                HienThiDanhSach();
+                ClearForm();
+                btnLuu.Enabled = false;
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi khi xóa: " + ex.Message);
+            }
+            currentAction = "";
+            EnableForm(false);
+        }
+
         //-----Tìm kiếm-----
         private void btnTimKiem_Click(object sender, EventArgs e)
         {
@@ -479,7 +489,6 @@ namespace QUANLYNHANSU.GUI
                 MessageBox.Show("Lỗi khi tải danh sách: " + ex.Message);
             }
         }
-
 
         //-----LỌC-----
         private void cmbLocTrinhDo_SelectedIndexChanged(object sender, EventArgs e)
@@ -605,13 +614,10 @@ namespace QUANLYNHANSU.GUI
         }
 
         //-----Validate-----(errorProvider)
-        private void ClearErrors()
-        {
-            ePLoiValidate.Clear();
-        }
+        
         private bool ValidateNhanVien()
         {
-            ClearErrors();
+            ePLoiValidate.Clear();
             bool ok = true;
 
             // Họ tên

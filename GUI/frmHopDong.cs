@@ -107,10 +107,17 @@ namespace QUANLYNHANSU.GUI
             dgvPhuCap_NhanVien.Columns["MaPhuCap"].HeaderText = "Mã phụ cấp";
             dgvPhuCap_NhanVien.Columns["TenPhuCap"].HeaderText = "Tên phụ cấp";
             dgvPhuCap_NhanVien.Columns["TienPhuCap"].HeaderText = "Tiền phụ cấp";
-            dgvPhuCap_NhanVien.Columns["TienPhuCap"].DefaultCellStyle.Format = "N0"; 
+            dgvPhuCap_NhanVien.Columns["TienPhuCap"].DefaultCellStyle.Format = "N0";
+
+            dgvPhuCap_NhanVien.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         }
 
         private void btnThoat_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void btnThoat_Click_1(object sender, EventArgs e)
         {
             this.Close();
         }

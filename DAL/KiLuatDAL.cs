@@ -111,6 +111,16 @@ namespace QUANLYNHANSU.DAL
                 return false;
             }
         }
-
+        public DataRow LayThongTinTheoMa(string maKT)
+        {
+            string sql = "SELECT * FROM KhenThuong WHERE MaKhenThuong = @MaKT";
+            SqlDataAdapter da = new SqlDataAdapter(sql, conn);
+            da.SelectCommand.Parameters.AddWithValue("@MaKT", maKT);
+            DataTable dt = new DataTable();
+            da.Fill(dt);
+            if (dt.Rows.Count > 0)
+                return dt.Rows[0];
+            return null;
+        }
     }
 }

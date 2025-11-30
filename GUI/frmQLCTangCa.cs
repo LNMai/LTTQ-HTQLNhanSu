@@ -48,7 +48,6 @@ namespace QUANLYNHANSU.GUI
             dgvTangCa.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
 
         }
-
         private void ClearForm()
         {
             txtMaNV.Clear();
@@ -75,6 +74,12 @@ namespace QUANLYNHANSU.GUI
             }
         }
 
+        private void btnThoat_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        //---------Thêm, sủa, xóa-------------
         private void btnThem_Click(object sender, EventArgs e)
         {
             currentAction = "Them";
@@ -95,6 +100,14 @@ namespace QUANLYNHANSU.GUI
                 return;
             }
 
+            DialogResult result = MessageBox.Show(
+                    "Bạn có chắc chắn muốn sửa thông tin tăng ca này không?",
+                    "Xác nhận",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question
+                );
+            if (result == DialogResult.No) return;
+
             currentAction = "Sua";
             EnableForm(true);
 
@@ -103,24 +116,6 @@ namespace QUANLYNHANSU.GUI
             btnThem.Enabled = false;
             btnXoa.Enabled = false;
         }
-
-        private void btnXoa_Click_1(object sender, EventArgs e)
-        {
-            if (txtMaNV.Text.Trim() == "")
-            {
-                MessageBox.Show("Vui lòng chọn dòng cần xóa.");
-                return;
-            }
-
-            if (MessageBox.Show("Bạn có chắc muốn xóa?", "Xác nhận",
-                MessageBoxButtons.YesNo) == DialogResult.No)
-                return;
-
-            nvtcbll.Xoa(dtpNgayTC.Value,txtMaNV.Text.Trim());
-            HienThiDanhSach();
-            ClearForm();
-        }
-
         private void btnLuu_Click(object sender, EventArgs e)
         {
             if (!ValidateTangCa())
@@ -163,6 +158,7 @@ namespace QUANLYNHANSU.GUI
             }
             else if (currentAction == "Sua")
             {
+
                 nvtcbll.Sua(maNV, ngay, soGioTC);
                 MessageBox.Show("Cập nhật thành công!");
             }
@@ -180,14 +176,25 @@ namespace QUANLYNHANSU.GUI
             btnThem.Enabled = true;
             btnSua.Enabled = true;
             btnXoa.Enabled = true;
-        
-        }
-        
-        private void btnThoat_Click(object sender, EventArgs e)
-        {
-            this.Close();
-        }
 
+        }
+        private void btnXoa_Click_1(object sender, EventArgs e)
+        {
+            if (txtMaNV.Text.Trim() == "")
+            {
+                MessageBox.Show("Vui lòng chọn dòng cần xóa.");
+                return;
+            }
+
+            if (MessageBox.Show("Bạn có chắc muốn xóa?", "Xác nhận",
+                MessageBoxButtons.YesNo) == DialogResult.No)
+                return;
+
+            nvtcbll.Xoa(dtpNgayTC.Value,txtMaNV.Text.Trim());
+            HienThiDanhSach();
+            ClearForm();
+        }
+        //----Lọc------
         private void btnXemBC_Click(object sender, EventArgs e)
         {
             HienThiDanhSach();
@@ -243,6 +250,8 @@ namespace QUANLYNHANSU.GUI
             }
         }
 
+
+        //-----Validate(errorProvider)
         private bool ValidateTangCa()
         {
             ePLoiValidate.Clear();

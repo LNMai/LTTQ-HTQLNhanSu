@@ -51,6 +51,24 @@ namespace QUANLYNHANSU.GUI
             txtMaTruongPhong.Clear();
             txtMaPB.Focus();
         }
+        private void dgvPhongBan_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0)
+            {
+                txtMaPB.Text = dgvPhongBan.CurrentRow.Cells["MaPhongBan"].Value.ToString();
+                txtTenPB.Text = dgvPhongBan.CurrentRow.Cells["TenPhongBan"].Value.ToString();
+                txtMaTruongPhong.Text = dgvPhongBan.CurrentRow.Cells["MaTruongPhong"].Value.ToString();
+
+                string maPB = txtMaPB.Text;
+
+            }
+
+        }
+        private void btnThoat_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
         private void frmQLNSPhongBan_Load(object sender, EventArgs e)
         {
             PhongBanBLL bllPB = new PhongBanBLL();
@@ -64,7 +82,7 @@ namespace QUANLYNHANSU.GUI
             btnLuu.Enabled = false;
             batBtn();
         }
-
+        //-------THêm, sửa, xóa--------
         private void btnThem_Click(object sender, EventArgs e)
         {
             currentAction = "Them";
@@ -81,12 +99,76 @@ namespace QUANLYNHANSU.GUI
                 MessageBox.Show("Vui lòng chọn 1 phòng ban để sửa!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
+            DialogResult result = MessageBox.Show(
+                        "Bạn có chắc chắn muốn sửa thông tin phòng ban này không?",
+                        "Xác nhận",
+                        MessageBoxButtons.YesNo,
+                        MessageBoxIcon.Question
+                    );
+            if (result == DialogResult.No) return;
+
             currentAction = "Sua";
             EnableForm(true);
             txtMaPB.Enabled = false;
             btnLuu.Enabled = true;
             btnThem.Enabled = false;
             btnXoa.Enabled = false;
+        }
+        private void btnLuu_Click(object sender, EventArgs e)
+        {
+            if (!ValidatePhongBan())
+                return;
+            try
+            {
+                string maPB = txtMaPB.Text.Trim();
+                string tenPB = txtTenPB.Text.Trim();
+                string maNVTP = txtMaTruongPhong.Text.Trim();
+
+
+                if (currentAction == "Them")
+                {
+                    if (bll.KiemTraTonTaiMa(maPB))
+                    {
+                        MessageBox.Show("Mã phòng ban đã tồn tại!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        txtMaPB.Focus();
+                        return;
+                    }
+
+                    if (bll.KiemTraTonTaiTen(tenPB, maPB))
+                    {
+                        MessageBox.Show("Tên phòng ban đã tồn tại!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        txtTenPB.Focus();
+                        return;
+                    }
+                    bll.Them(maPB, tenPB, maNVTP);
+                    MessageBox.Show("Thêm phòng ban thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                else if (currentAction == "Sua")
+                {
+                    if (!ValidatePhongBan())
+                        return;
+                    if (bll.KiemTraTonTaiTen(tenPB, maPB))
+                    {
+                        MessageBox.Show("Tên phòng ban đã tồn tại!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        txtTenPB.Focus();
+                        return;
+                    }
+                    
+                    bll.CapNhat(maPB, tenPB, maNVTP);
+                    MessageBox.Show("Cập nhật phòng ban thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+
+                HienThiDanhSach();
+                ClearForm();
+                EnableForm(false);
+                btnLuu.Enabled = false;
+                batBtn();
+                currentAction = "";
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi khi lưu: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
         private void btnXoa_Click(object sender, EventArgs e)
         {
@@ -121,79 +203,7 @@ namespace QUANLYNHANSU.GUI
                     "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
-        private void btnLuu_Click(object sender, EventArgs e)
-        {
-            if (!ValidatePhongBan())
-                return;
-            try
-            {
-                string maPB = txtMaPB.Text.Trim();
-                string tenPB = txtTenPB.Text.Trim();
-                string maNVTP = txtMaTruongPhong.Text.Trim();
-
-
-                if (currentAction == "Them")
-                {
-                    if (bll.KiemTraTonTaiMa(maPB))
-                    {
-                        MessageBox.Show("Mã phòng ban đã tồn tại!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        txtMaPB.Focus();
-                        return;
-                    }
-
-                    if (bll.KiemTraTonTaiTen(tenPB, maPB))
-                    {
-                        MessageBox.Show("Tên phòng ban đã tồn tại!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        txtTenPB.Focus();
-                        return;
-                    }
-                    bll.Them(maPB, tenPB, maNVTP);
-                    MessageBox.Show("Thêm phòng ban thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-                else if (currentAction == "Sua")
-                {
-                    if (bll.KiemTraTonTaiTen(tenPB, maPB))
-                    {
-                        MessageBox.Show("Tên phòng ban đã tồn tại!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        txtTenPB.Focus();
-                        return;
-                    }
-                    bll.CapNhat(maPB, tenPB, maNVTP);
-                    MessageBox.Show("Cập nhật phòng ban thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-
-                HienThiDanhSach();
-                ClearForm();
-                EnableForm(false);
-                btnLuu.Enabled = false;
-                batBtn();
-                currentAction = "";
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Lỗi khi lưu: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
-
-        private void dgvPhongBan_CellClick(object sender, DataGridViewCellEventArgs e)
-        {
-            if (e.RowIndex >= 0)
-            {
-                txtMaPB.Text = dgvPhongBan.CurrentRow.Cells["MaPhongBan"].Value.ToString();
-                txtTenPB.Text = dgvPhongBan.CurrentRow.Cells["TenPhongBan"].Value.ToString();
-                txtMaTruongPhong.Text = dgvPhongBan.CurrentRow.Cells["MaTruongPhong"].Value.ToString();
-
-                string maPB = txtMaPB.Text;
-
-            }
-
-        }
-
-        private void btnThoat_Click(object sender, EventArgs e)
-        {
-            this.Close();
-        }
-
+        //Lọc nhân viên theo phognf ban
         private async void cbTenPhongTimKiem_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (cbTenPhongTimKiem.SelectedIndex == -1) return;
@@ -208,6 +218,8 @@ namespace QUANLYNHANSU.GUI
 
             dgvNVPhongBan.DataSource = dt;
             cbTenPhongTimKiem.Enabled = true;
+
+
 
             dgvNVPhongBan.Columns["MaNV"].HeaderText = "Mã nhân viên";
             dgvNVPhongBan.Columns["HoTen"].HeaderText = "Họ tên";
@@ -224,7 +236,6 @@ namespace QUANLYNHANSU.GUI
             dgvNVPhongBan.Columns["SoTaiKhoan"].HeaderText = "Số tài khoản";
 
         }
-
 
         //-----VALIDATE-----
         private bool ValidatePhongBan()
@@ -266,5 +277,9 @@ namespace QUANLYNHANSU.GUI
             return ok;
         }
 
+        private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }

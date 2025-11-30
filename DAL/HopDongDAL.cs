@@ -6,6 +6,7 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 
 namespace QUANLYNHANSU.DAL
 {
@@ -49,35 +50,30 @@ namespace QUANLYNHANSU.DAL
                 return dt;
             }
         }
-        //
-        public bool KiemTraHopDongTonTai(string maNV, DateTime ngayBatDau, DateTime ngayKetThuc, string maHDHienTai = null)
+        //Kiẻm tra
+        public bool KiemTraHopDongTonTai(string maNV, DateTime ngayBatDau, DateTime ngayKetThuc, string maHDHienTai)
         {
             string sql = @"
                 SELECT COUNT(*) 
                 FROM HopDong 
                 WHERE MaNV = @MaNV
-                  AND ((NgayBatDau <= @KetThuc AND NgayKetThuc >= @BatDau))";
+                  AND (NgayBatDau <= @KetThuc AND NgayKetThuc >= @BatDau)";
 
-            if (!string.IsNullOrEmpty(maHDHienTai))
-            {
+            if (!string.IsNullOrWhiteSpace(maHDHienTai))
                 sql += " AND MaHopDong <> @MaHD";
-            }
 
             using (SqlConnection con = new SqlConnection(conn.ConnectionString))
             using (SqlCommand cmd = new SqlCommand(sql, con))
             {
-                cmd.Parameters.Add("@MaNV", SqlDbType.VarChar, 10).Value = maNV;
-                cmd.Parameters.Add("@BatDau", SqlDbType.Date).Value = ngayBatDau;
-                cmd.Parameters.Add("@KetThuc", SqlDbType.Date).Value = ngayKetThuc;
+                cmd.Parameters.AddWithValue("@MaNV", maNV);
+                cmd.Parameters.AddWithValue("@BatDau", ngayBatDau);
+                cmd.Parameters.AddWithValue("@KetThuc", ngayKetThuc);
 
-                if (!string.IsNullOrEmpty(maHDHienTai))
-                {
-                    cmd.Parameters.Add("@MaHD", SqlDbType.VarChar, 10).Value = maHDHienTai;
-                }
+                if (!string.IsNullOrWhiteSpace(maHDHienTai))
+                    cmd.Parameters.AddWithValue("@MaHD", maHDHienTai);
 
                 con.Open();
                 int count = (int)cmd.ExecuteScalar();
-                con.Close();
 
                 return count > 0;
             }
@@ -99,20 +95,6 @@ namespace QUANLYNHANSU.DAL
                 return count > 0;
             }
         }
-
-        //----
-        public string TaoMaHopDong(string maNV, DateTime ngayBatDau, DateTime ngayKetThuc)
-        {
-            string maNVPart = maNV.Length >= 4 ? maNV.Substring(maNV.Length - 4) : maNV.PadLeft(4, '0');
-
-            string namBD = ngayBatDau.Year.ToString().Substring(2, 2);
-            string namKT = ngayKetThuc.Year.ToString().Substring(2, 2);
-
-            string maHD = $"HD{maNVPart}{namBD}{namKT}";
-
-            return maHD;
-        }
-
 
         //-----Thêm, sửa, xóa----
         public void Them(string ma, string thoiHan, DateTime batDau, DateTime ketThuc, string noiDung, string lanKi, float heSoLuong, decimal luongCB, string maNV)
@@ -182,18 +164,22 @@ namespace QUANLYNHANSU.DAL
                 con.Close();
             }
         }
-        public void Xoa(string maHD)
+        public bool Xoa(string maHD)
         {
             string sql = "DELETE FROM HopDong WHERE MaHopDong=@MaHD";
             using (SqlConnection con = new SqlConnection(conn.ConnectionString))
             using (SqlCommand cmd = new SqlCommand(sql, con))
             {
-                cmd.Parameters.Add("@MaHD", SqlDbType.VarChar, 10).Value = maHD;
+                cmd.Parameters.Add("@MaHD", SqlDbType.VarChar, 10).Value = maHD.Trim();
+
                 con.Open();
-                cmd.ExecuteNonQuery();
+                int rowsAffected = cmd.ExecuteNonQuery();
                 con.Close();
+
+                return rowsAffected > 0;
             }
         }
+
         public void XoaTheoNV(string maNV)
         {
             string sql = "DELETE FROM HopDong WHERE MaNV = @MaNV";
@@ -206,6 +192,7 @@ namespace QUANLYNHANSU.DAL
                 con.Close();
             }
         }
+        //Lọc hợp dồng
         public DataTable TimKiemHopDong(string maHopDong, string maNV)
         {
             DataTable dt = new DataTable();

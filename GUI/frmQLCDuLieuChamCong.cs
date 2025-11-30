@@ -42,7 +42,6 @@ namespace QUANLYNHANSU.GUI
                 cbLoaiCong.SelectedIndex = -1;
             }
         }
-
         private void frmQLCDuLieuChamCong_Load(object sender, EventArgs e)
         {
             LoadDanhSach();
@@ -85,18 +84,6 @@ namespace QUANLYNHANSU.GUI
             dtpGioVao.Value = DateTime.Now;
             dtpGioRa.Value = DateTime.Now;
         }
-
-        private void btnThem_Click(object sender, EventArgs e)
-        {
-            currentAction = "Them";
-            EnableForm(true);
-            ClearForm();
-
-            txtMaNV.Enabled = true;
-            cbLoaiCong.Enabled = true;
-
-            btnXoa.Enabled = false;
-        }
         private void dgvChamCong_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0) return;
@@ -110,6 +97,20 @@ namespace QUANLYNHANSU.GUI
             dtpGioVao.Value = DateTime.Today.Add((TimeSpan)row.Cells["GioVao"].Value);
             dtpGioRa.Value = DateTime.Today.Add((TimeSpan)row.Cells["GioRa"].Value);
         }
+
+
+        //--------Thêm, sửa, xóa---
+        private void btnThem_Click(object sender, EventArgs e)
+        {
+            currentAction = "Them";
+            EnableForm(true);
+            ClearForm();
+
+            txtMaNV.Enabled = true;
+            cbLoaiCong.Enabled = true;
+
+            btnXoa.Enabled = false;
+        }
         private void btnSua_Click(object sender, EventArgs e)
         {
             if (txtMaNV.Text.Trim() == "" || cbLoaiCong.SelectedIndex == -1)
@@ -117,6 +118,15 @@ namespace QUANLYNHANSU.GUI
                 MessageBox.Show("Vui lòng chọn dòng để sửa.");
                 return;
             }
+
+            DialogResult result = MessageBox.Show(
+                    "Bạn có chắc chắn muốn sửa dữ liệu chấm công này không?",
+                    "Xác nhận",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question
+                );
+            if (result == DialogResult.No) return;
+
             currentAction = "Sua";
             EnableForm(true);
 
@@ -126,23 +136,6 @@ namespace QUANLYNHANSU.GUI
             btnThem.Enabled = false;
             btnXoa.Enabled = false;
         }
-
-        private void btnXoa_Click(object sender, EventArgs e)
-        {
-            if (txtMaNV.Text.Trim() == "" || cbLoaiCong.SelectedIndex == -1)
-            {
-                MessageBox.Show("Vui lòng chọn dòng để xóa.");
-                return;
-            }
-
-            if (MessageBox.Show("Bạn có chắc muốn xóa?", "Xóa", MessageBoxButtons.YesNo) == DialogResult.No)
-                return;
-
-            lcnvBll.Xoa(cbLoaiCong.Text.Trim(), txtMaNV.Text.Trim());
-            LoadDanhSach();
-            ClearForm();
-        }
-
         private void btnLuu_Click(object sender, EventArgs e)
         {
             if (!ValidateChamCong()) return;
@@ -181,6 +174,7 @@ namespace QUANLYNHANSU.GUI
             }
             else if (currentAction == "Sua")
             {
+
                 lcnvBll.Sua(maLoai, maNV, ngay, gioVao, gioRa);
                 MessageBox.Show("Cập nhật thành công.");
             }
@@ -198,6 +192,23 @@ namespace QUANLYNHANSU.GUI
             btnThem.Enabled = true;
             btnXoa.Enabled = true;
         }
+        private void btnXoa_Click(object sender, EventArgs e)
+        {
+            if (txtMaNV.Text.Trim() == "" || cbLoaiCong.SelectedIndex == -1)
+            {
+                MessageBox.Show("Vui lòng chọn dòng để xóa.");
+                return;
+            }
+
+            if (MessageBox.Show("Bạn có chắc muốn xóa?", "Xóa", MessageBoxButtons.YesNo) == DialogResult.No)
+                return;
+
+            lcnvBll.Xoa(cbLoaiCong.Text.Trim(), txtMaNV.Text.Trim());
+            LoadDanhSach();
+            ClearForm();
+        }
+
+        //Validate-----
         private bool ValidateChamCong()
         {
             ePLoiValidate.Clear();
@@ -256,8 +267,7 @@ namespace QUANLYNHANSU.GUI
 
             return ok;
         }
-
-
+        //-----XUất Excel------
         private void btnXuatExcel_Click(object sender, EventArgs e)
         {
             try
@@ -314,6 +324,8 @@ namespace QUANLYNHANSU.GUI
                 MessageBox.Show("Lỗi khi xuất Excel: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+        
+        //-------Lọc------
         private void btnXem_Click(object sender, EventArgs e)
         {
             string maNV = txtMaNV.Text.Trim();
@@ -385,6 +397,16 @@ namespace QUANLYNHANSU.GUI
                 }
 
                 dgvChamCong.DataSource = dt;
+
+                dgvChamCong.Columns["MaLoaiCong"].HeaderText = "Mã loại công";
+                dgvChamCong.Columns["MaNV"].HeaderText = "Mã nhân viên";
+                dgvChamCong.Columns["NgayLam"].HeaderText = "Ngày làm";
+                dgvChamCong.Columns["GioVao"].HeaderText = "Giờ vào";
+                dgvChamCong.Columns["GioRa"].HeaderText = "Giờ ra";
+
+
+                dgvChamCong.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+
                 MessageBox.Show($"Đã tìm thấy {dt.Rows.Count} dòng dữ liệu phù hợp.",
                                 "Kết quả", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 

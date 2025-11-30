@@ -65,30 +65,6 @@ namespace QUANLYNHANSU.DAL
                 return dt;
             }
         }
-
-        //public bool Them(string maKT, string maNV, DateTime ngayKT)
-        //{
-        //    string sql = "INSERT INTO KhenThuong(MaKhenThuong, MaNV, NgayKhenThuong) VALUES(@MaKhenThuong, @MaNV, @NgayKhenThuong)";
-        //    try
-        //    {
-        //        using (SqlConnection con = new SqlConnection(conn.ConnectionString))
-        //        using (SqlCommand cmd = new SqlCommand(sql, con))
-        //        {
-        //            cmd.Parameters.AddWithValue("@MaKhenThuong", maKT);
-        //            cmd.Parameters.AddWithValue("@MaNV", maNV);
-        //            cmd.Parameters.AddWithValue("@NgayKhenThuong", ngayKT);
-
-        //            con.Open();
-        //            cmd.ExecuteNonQuery();
-        //        }
-        //        return true;
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        MessageBox.Show("Lỗi khi thêm: " + ex.Message);
-        //        return false;
-        //    }
-        //}
         public bool Them(string maKT, string maNV, DateTime ngayKT)
         {
             try
@@ -97,7 +73,6 @@ namespace QUANLYNHANSU.DAL
                 {
                     con.Open();
 
-                    // Debug database đang kết nối
                     MessageBox.Show("DAL đang kết nối database: " + con.Database);
 
                     string sql = "INSERT INTO Khen_NhanVien (MaKhenThuong, MaNV, NgayKhenThuong) " +

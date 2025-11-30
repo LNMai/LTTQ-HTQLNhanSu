@@ -106,7 +106,6 @@ namespace QUANLYNHANSU.GUI
             ePLoiValidate.Clear(); 
             bool ok = true;
 
-            // Validate mã nhân viên
             string maNV = txtMaNV.Text.Trim();
             if (string.IsNullOrEmpty(maNV))
             {
@@ -115,7 +114,6 @@ namespace QUANLYNHANSU.GUI
             }
             else
             {
-                // Kiểm tra xem nhân viên có tồn tại
                 BangLuongBLL bllCheck = new BangLuongBLL();
                 string hoTen = bllCheck.LayHoTenNhanVien(maNV);
                 if (string.IsNullOrEmpty(hoTen))
@@ -136,7 +134,6 @@ namespace QUANLYNHANSU.GUI
                 ok = false;
             }
 
-            // Validate năm
             if (string.IsNullOrEmpty(cbNam.Text))
             {
                 ePLoiValidate.SetError(cbNam, "Vui lòng chọn năm!");
@@ -163,13 +160,11 @@ namespace QUANLYNHANSU.GUI
                 Excel.Worksheet worksheet = workbook.ActiveSheet;
                 worksheet.Name = "ChamCong";
 
-                // Ghi tiêu đề cột
                 for (int i = 1; i <= dt.Columns.Count; i++)
                 {
                     worksheet.Cells[1, i] = dt.Columns[i - 1].ColumnName;
                 }
 
-                // Ghi dữ liệu
                 for (int i = 0; i < dt.Rows.Count; i++)
                 {
                     for (int j = 0; j < dt.Columns.Count; j++)
@@ -178,7 +173,6 @@ namespace QUANLYNHANSU.GUI
                     }
                 }
 
-                // Định dạng
                 Excel.Range headerRange = worksheet.Range[worksheet.Cells[1, 1], worksheet.Cells[1, dt.Columns.Count]];
                 headerRange.Font.Bold = true;
                 worksheet.Columns.AutoFit();

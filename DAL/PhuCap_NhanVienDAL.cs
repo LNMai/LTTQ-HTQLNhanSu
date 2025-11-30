@@ -97,7 +97,7 @@ namespace QUANLYNHANSU.DAL
                 cmd.ExecuteNonQuery();
             }
         }
-        public void Xoa(string maNV)
+        public void XoaTheoNV(string maNV)
         {
             string sql = "DELETE FROM PhuCap_NhanVien WHERE MaNV=@MaNV";
             using (SqlConnection connection = new SqlConnection(conn.ConnectionString))

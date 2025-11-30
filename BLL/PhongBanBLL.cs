@@ -20,7 +20,7 @@ namespace QUANLYNHANSU.BLL
         {
             return dal.LayNhanVienTheoMaPhongBan(ma);
         }
-        //
+        
         public bool KiemTraTonTaiMa(string maPB)
         {
             return dal.KiemTraTonTaiMa(maPB);
@@ -29,7 +29,7 @@ namespace QUANLYNHANSU.BLL
         {
             return dal.KiemTraTonTaiTen(maPB, tenPB);
         }
-        //
+        
         public void Them(string maPB, string tenPB, string tenTP)
         {
             dal.Them(maPB, tenPB, tenTP);

@@ -24,7 +24,6 @@ namespace QUANLYNHANSU.DAL
             da.Fill(dt);
             return dt;
         }
-
         public DataTable LayBangCongTheoThangNam(string maNV, int thang, int nam)
         {
             string sql = @"
@@ -53,7 +52,6 @@ namespace QUANLYNHANSU.DAL
                 }
             }
         }
-
         public string LayNhanVienTheoMa(string maNV)
         {
             string sql = "SELECT HoTen FROM NhanVien WHERE MaNV = @MaNV";
@@ -66,7 +64,6 @@ namespace QUANLYNHANSU.DAL
                 return result != null ? result.ToString() : null;
             }
         }
-        // Kiểm tra nhân viên tồn tại trong bảng NhanVien
         public bool KiemTraNhanVienTonTai(string maNV)
         {
             if (string.IsNullOrEmpty(maNV))
@@ -109,7 +106,6 @@ namespace QUANLYNHANSU.DAL
                 return false;
             }
         }
-        //--
         private decimal LayHeSoCongTheoMa(string maLoaiCong)
         {
             try
@@ -148,61 +144,6 @@ namespace QUANLYNHANSU.DAL
                 cmd.ExecuteNonQuery();
             }
         }
-
-        public void XoaVaCapNhatLoaiCong(string maLoaiCong, string maNV)
-        {
-            using (SqlConnection con = new SqlConnection(conn.ConnectionString))
-            {
-                con.Open();
-
-                // Xóa công
-                string sqlDelete = "DELETE FROM LoaiCong_NhanVien WHERE MaLoaiCong = @MaLoaiCong AND MaNV = @MaNV";
-                using (SqlCommand cmd = new SqlCommand(sqlDelete, con))
-                {
-                    cmd.Parameters.AddWithValue("@MaLoaiCong", maLoaiCong);
-                    cmd.Parameters.AddWithValue("@MaNV", maNV);
-                    cmd.ExecuteNonQuery();
-                }
-
-                string sqlCheck = "SELECT COUNT(*) FROM LoaiCong_NhanVien WHERE MaLoaiCong = @MaLoaiCong";
-                using (SqlCommand cmd = new SqlCommand(sqlCheck, con))
-                {
-                    cmd.Parameters.AddWithValue("@MaLoaiCong", maLoaiCong);
-                    int count = (int)cmd.ExecuteScalar();
-                    if (count == 0)
-                    {
-                        lc.Xoa(maLoaiCong); 
-                    }
-                }
-            }
-        }
-
-        public void Xoa(string maLoaiCong, string maNV)
-        {
-
-            string sql = "DELETE FROM LoaiCong_NhanVien WHERE MaLoaiCong = @MaLoaiCong AND MaNV = @MaNV";
-            using (SqlCommand cmd = new SqlCommand(sql, conn))
-            {
-                cmd.Parameters.AddWithValue("@MaLoaiCong", maLoaiCong);
-                cmd.Parameters.AddWithValue("@MaNV", maNV);
-                conn.Open();
-                cmd.ExecuteNonQuery();
-            }
-        }
-        public void Xoa( string maNV)
-        {
-
-            string sql = "DELETE FROM LoaiCong_NhanVien WHERE MaNV = @MaNV";
-            using (SqlConnection connection = new SqlConnection(conn.ConnectionString))
-            using (SqlCommand cmd = new SqlCommand(sql, connection))
-            {
-                cmd.Parameters.AddWithValue("@MaNV", maNV);
-
-                connection.Open();
-                cmd.ExecuteNonQuery();
-            }
-        }
-
         public void Sua(string maLoaiCong, string maNV, DateTime ngayLam, TimeSpan gioVao, TimeSpan gioRa)
         {
             string sql = "UPDATE LoaiCong_NhanVien " +
@@ -221,6 +162,32 @@ namespace QUANLYNHANSU.DAL
                 cmd.ExecuteNonQuery();
             }
         }
+        public void Xoa(string maLoaiCong, string maNV)
+        {
+
+            string sql = "DELETE FROM LoaiCong_NhanVien WHERE MaLoaiCong = @MaLoaiCong AND MaNV = @MaNV";
+            using (SqlCommand cmd = new SqlCommand(sql, conn))
+            {
+                cmd.Parameters.AddWithValue("@MaLoaiCong", maLoaiCong);
+                cmd.Parameters.AddWithValue("@MaNV", maNV);
+                conn.Open();
+                cmd.ExecuteNonQuery();
+            }
+        }
+        public void XoaTheoMaNV( string maNV)
+        {
+
+            string sql = "DELETE FROM LoaiCong_NhanVien WHERE MaNV = @MaNV";
+            using (SqlConnection connection = new SqlConnection(conn.ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(sql, connection))
+            {
+                cmd.Parameters.AddWithValue("@MaNV", maNV);
+
+                connection.Open();
+                cmd.ExecuteNonQuery();
+            }
+        }
+        
         //-----Lọc-----
         public DataTable LocCongNV(string maNV)
         {

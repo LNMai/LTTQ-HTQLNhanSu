@@ -72,6 +72,7 @@ namespace QUANLYNHANSU.GUI
         {
             DataTable dt = dal.LayDanhSachHopDong();
             dgvHopDong.DataSource = dt;
+            dgvHopDong.Columns["MaHopDong"].DataPropertyName = "MaHopDong";
 
             dgvHopDong.Columns["MaHopDong"].HeaderText = "Mã Hợp Đồng";
             dgvHopDong.Columns["ThoiHan"].HeaderText = "Thời Hạn";
@@ -83,6 +84,28 @@ namespace QUANLYNHANSU.GUI
             dgvHopDong.Columns["LuongCoBan"].HeaderText = "Lương cơ bản";
             dgvHopDong.Columns["MaNV"].HeaderText = "Mã Nhân Viên";
             dgvHopDong.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+        }
+
+        private void btnThoat_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+        private void dgvHopDong_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0)
+            {
+                DataGridViewRow row = dgvHopDong.Rows[e.RowIndex];
+                txtMaHD.Text = row.Cells["MaHopDong"].Value?.ToString();
+                dtpNgayBD.Value = Convert.ToDateTime(row.Cells["NgayBatDau"].Value);
+                dtpNgayKT.Value = Convert.ToDateTime(row.Cells["NgayKetThuc"].Value);
+                txtThoiHan.Text = row.Cells["ThoiHan"].Value?.ToString();
+                txtNoiDung.Text = row.Cells["NoiDung"].Value?.ToString();
+                txtLanKi.Text = row.Cells["LanKi"].Value?.ToString();
+                txtHSLuong.Text = row.Cells["HeSoLuong"].Value?.ToString();
+                txtLuongCoBan.Text = row.Cells["LuongCoBan"].Value?.ToString();
+                txtMaNV.Text = row.Cells["MaNV"].Value?.ToString();
+
+            }
         }
 
         //-----THÊM, SỬA, XÓA-----
@@ -105,6 +128,13 @@ namespace QUANLYNHANSU.GUI
                 MessageBox.Show("Vui lòng chọn hợp đồng cần sửa!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
+            DialogResult result = MessageBox.Show(
+                        "Bạn có chắc chắn muốn sửa thông tin hợp đồng này không?",
+                        "Xác nhận",
+                        MessageBoxButtons.YesNo,
+                        MessageBoxIcon.Question
+                    );
+            if (result == DialogResult.No) return;
 
             currentAction = "Sua";
             EnableForm(true);
@@ -112,35 +142,6 @@ namespace QUANLYNHANSU.GUI
             btnLuu.Enabled = true;
             btnThem.Enabled = false;
             btnXoa.Enabled = false;
-        }
-        private void btnXoa_Click(object sender, EventArgs e)
-        {
-            if (dgvHopDong.CurrentRow == null)
-            {
-                MessageBox.Show("Vui lòng chọn hợp đồng cần xóa!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-            if (dgvHopDong.CurrentRow != null)
-            {
-                string maHD = dgvHopDong.CurrentRow.Cells["MaHopDong"].Value.ToString();
-                DialogResult result = MessageBox.Show($"Bạn có chắc muốn xóa hợp đồng {maHD} không?",
-                    "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-
-                if (result == DialogResult.Yes)
-                {
-                    try
-                    {
-                        bll.Xoa(maHD);
-                        MessageBox.Show("Xóa hợp đồng thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        HienThiDanhSach();
-                        ClearForm();
-                    }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show("Lỗi khi xóa: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    }
-                }
-            }
         }
         private void btnLuu_Click(object sender, EventArgs e)
         {
@@ -177,7 +178,6 @@ namespace QUANLYNHANSU.GUI
                     MessageBox.Show("Nhân viên không tồn tại!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
-                // Xử lý theo hành động
                 if (currentAction == "Them")
                 {
                     if (bll.KiemTraHopDongTonTai(maNV, ngayBD, ngayKT))
@@ -191,13 +191,17 @@ namespace QUANLYNHANSU.GUI
                 }
                 else if (currentAction == "Sua")
                 {
-                    if (bll.KiemTraHopDongTonTai(maNV, ngayBD, ngayKT, maHD))
+                    
+
+                    string maHDCu = txtMaHD.Text;
+
+                    if (bll.KiemTraHopDongTonTai(maNV, ngayBD, ngayKT, maHDCu))
                     {
                         MessageBox.Show("Nhân viên đã có hợp đồng trùng khoảng thời gian này!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                         return;
                     }
-                    bll.CapNhat(maHD, thoiHan, ngayBD, ngayKT, noiDung, lanKi, heSoLuong, luongCB, maNV);
 
+                    bll.CapNhat(maHDCu, thoiHan, ngayBD, ngayKT, noiDung, lanKi, heSoLuong, luongCB, maNV);
                     MessageBox.Show("Cập nhật hợp đồng thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
                 else
@@ -219,26 +223,45 @@ namespace QUANLYNHANSU.GUI
                 MessageBox.Show("Lỗi khi lưu hợp đồng: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-
-        private void btnThoat_Click(object sender, EventArgs e)
+        private void btnXoa_Click(object sender, EventArgs e)
         {
-            this.Close();
-        }
-        private void dgvHopDong_CellClick(object sender, DataGridViewCellEventArgs e)
-        {
-            if (e.RowIndex >= 0)
+            if (dgvHopDong.CurrentRow == null)
             {
-                DataGridViewRow row = dgvHopDong.Rows[e.RowIndex];
-                txtMaHD.Text = row.Cells["MaHopDong"].Value?.ToString();
-                dtpNgayBD.Value = Convert.ToDateTime(row.Cells["NgayBatDau"].Value);
-                dtpNgayKT.Value = Convert.ToDateTime(row.Cells["NgayKetThuc"].Value);
-                txtThoiHan.Text = row.Cells["ThoiHan"].Value?.ToString();
-                txtNoiDung.Text = row.Cells["NoiDung"].Value?.ToString();
-                txtLanKi.Text = row.Cells["LanKi"].Value?.ToString();
-                txtHSLuong.Text = row.Cells["HeSoLuong"].Value?.ToString();
-                txtLuongCoBan.Text = row.Cells["LuongCoBan"].Value?.ToString();
-                txtMaNV.Text = row.Cells["MaNV"].Value?.ToString();
+                MessageBox.Show("Vui lòng chọn hợp đồng cần xóa!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
+            string maHD = dgvHopDong.CurrentRow.Cells["MaHopDong"].Value?.ToString().Trim();
+
+            if (string.IsNullOrEmpty(maHD))
+            {
+                MessageBox.Show("Mã hợp đồng không hợp lệ!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            DialogResult result = MessageBox.Show($"Bạn có chắc muốn xóa hợp đồng {maHD} không?",
+                "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (result == DialogResult.Yes)
+            {
+                try
+                {
+                    bool xoaThanhCong = bll.Xoa(maHD);
+                    if (xoaThanhCong)
+                    {
+                        MessageBox.Show("Xóa hợp đồng thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        HienThiDanhSach();
+                        ClearForm();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Không tìm thấy hợp đồng để xóa.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Lỗi khi xóa: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
             }
         }
 
@@ -323,11 +346,29 @@ namespace QUANLYNHANSU.GUI
             }
 
             // Ngày kết thúc
-            if (dtpNgayKT.Checked && dtpNgayKT.Value < dtpNgayBD.Value)
+            if (!dtpNgayKT.Checked)
             {
-                ePLoiValidate.SetError(dtpNgayKT, "Ngày kết thúc phải sau ngày bắt đầu!");
+                ePLoiValidate.SetError(dtpNgayKT, "Vui lòng chọn ngày kết thúc hợp đồng!");
                 ok = false;
             }
+            else
+            {
+                if (dtpNgayKT.Value < dtpNgayBD.Value)
+                {
+                    ePLoiValidate.SetError(dtpNgayKT, "Ngày kết thúc phải sau ngày bắt đầu!");
+                    ok = false;
+                }
+                else
+                {
+                    int totalDays = (dtpNgayKT.Value - dtpNgayBD.Value).Days;
+                    if (totalDays < 30)
+                    {
+                        ePLoiValidate.SetError(dtpNgayKT, "Thời hạn hợp đồng phải tối thiểu 1 tháng!");
+                        ok = false;
+                    }
+                }
+            }
+
 
             // Nội dung
             if (!string.IsNullOrWhiteSpace(txtNoiDung.Text) && txtNoiDung.Text.Length > 300)
@@ -356,11 +397,19 @@ namespace QUANLYNHANSU.GUI
                 }
             }
 
-            // Mã nhân viên (có thể null, nhưng nếu nhập phải <=10 ký tự)
-            if (!string.IsNullOrWhiteSpace(txtMaNV.Text) && txtMaNV.Text.Length > 10)
+            if (string.IsNullOrWhiteSpace(txtMaNV.Text))
             {
-                ePLoiValidate.SetError(txtMaNV, "Mã nhân viên không vượt quá 10 ký tự!");
+                ePLoiValidate.SetError(txtMaNV, "Vui lòng nhập mã nhân viên!");
                 ok = false;
+            }
+            else if (txtMaNV.Text.Length != 6)
+            {
+                ePLoiValidate.SetError(txtMaNV, "Mã nhân viên phải đúng 6 ký tự!");
+                ok = false;
+            }
+            else
+            {
+                ePLoiValidate.SetError(txtMaNV, "");
             }
 
             return ok;

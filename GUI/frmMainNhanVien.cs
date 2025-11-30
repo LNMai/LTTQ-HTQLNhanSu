@@ -12,7 +12,7 @@ namespace QUANLYNHANSU.GUI
 {
     public partial class frmMainNhanVien : Form
     {
-        private string tenDangNhap; // biến lưu tên người đăng nhập
+        private string tenDangNhap; 
         private string maNV;
 
         public frmMainNhanVien(string maNV, string tenDangNhap)

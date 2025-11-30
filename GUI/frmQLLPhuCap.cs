@@ -36,6 +36,7 @@ namespace QUANLYNHANSU.GUI
             dgvPhuCapNhanVien.Columns["MaPhuCap"].HeaderText = "Mã phụ cấp";
             dgvPhuCapNhanVien.Columns["TenPhuCap"].HeaderText = "Tên phụ cấp";
             dgvPhuCapNhanVien.Columns["MaNV"].HeaderText = "Mã nhân viên";
+            dgvPhuCapNhanVien.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         }
         private void btnReset_Click(object sender, EventArgs e)
         {
@@ -113,7 +114,7 @@ namespace QUANLYNHANSU.GUI
             txtTenPC.Clear();
             txtTienPC.Clear();
         }
-        private string currentActionPC = ""; // "Them" hoặc "Sua"
+        private string currentActionPC = "";
         private void btnThemPC_Click(object sender, EventArgs e)
         {
             txtMaPC.Enabled = true;
@@ -211,7 +212,6 @@ namespace QUANLYNHANSU.GUI
             {
                 txtMaPC.Text = dgvPhuCap.Rows[e.RowIndex].Cells["MaPhuCap"].Value.ToString();
                 txtTenPC.Text = dgvPhuCap.Rows[e.RowIndex].Cells["TenPhuCap"].Value.ToString();
-                //txtTienPC.Text = dgvPhuCap.Rows[e.RowIndex].Cells["TienPhuCap"].Value.ToString();
                 var val = dgvPhuCap.Rows[e.RowIndex].Cells["TienPhuCap"].Value;
                 txtTienPC.Text = val == DBNull.Value ? "0" : val.ToString();
 
@@ -369,7 +369,7 @@ namespace QUANLYNHANSU.GUI
         }
         private bool ValidatePhuCap()
         {
-            ePLoiValidate.Clear(); // giả sử bạn có ErrorProvider tên errorProvider1
+            ePLoiValidate.Clear(); 
             bool ok = true;
 
             // Validate Mã phụ cấp
@@ -402,7 +402,7 @@ namespace QUANLYNHANSU.GUI
         }
         private bool validatePCNV()
         {
-            ePLoiValidate.Clear(); // giả sử bạn có ErrorProvider tên errorProvider1
+            ePLoiValidate.Clear(); 
             bool ok = true;
             string maNV = txtMaNV.Text.Trim();
             if (string.IsNullOrEmpty(maNV))
@@ -412,8 +412,7 @@ namespace QUANLYNHANSU.GUI
             }
             else
             {
-                // Kiểm tra nhân viên tồn tại
-                string hoTen = pcnvbll.LayHoTenNV(maNV); // giả sử BLL trả về null nếu không tồn tại
+                string hoTen = pcnvbll.LayHoTenNV(maNV); 
                 if (string.IsNullOrEmpty(hoTen))
                 {
                     ePLoiValidate.SetError(txtMaNV, "Nhân viên không tồn tại!");

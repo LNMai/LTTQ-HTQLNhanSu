@@ -46,23 +46,11 @@ namespace QUANLYNHANSU.GUI
             txtTenLC.Enabled = enable;
             txtHeSoCong.Enabled = enable;
         }
-        
-
         private void ClearForm()
         {
             txtMaLC.Clear();
             txtTenLC.Clear();
             txtHeSoCong.Clear();
-        }
-
-        private void btnThem_Click(object sender, EventArgs e)
-        {
-            currentAction = "Them";
-            EnableForm(true);
-            ClearForm();
-            txtMaLC.Focus();
-            btnSua.Enabled = false;
-            btnXoa.Enabled = false;
         }
         private void dgvLoaiCong_CellClick(object sender, DataGridViewCellEventArgs e)
         {
@@ -74,6 +62,22 @@ namespace QUANLYNHANSU.GUI
             txtTenLC.Text = row.Cells["TenLoaiCong"].Value?.ToString();
             txtHeSoCong.Text = row.Cells["HeSo"]?.Value.ToString();
         }
+        private void btnThoat_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+
+        //-----Thêm, sửa, xóa
+        private void btnThem_Click(object sender, EventArgs e)
+        {
+            currentAction = "Them";
+            EnableForm(true);
+            ClearForm();
+            txtMaLC.Focus();
+            btnSua.Enabled = false;
+            btnXoa.Enabled = false;
+        }
         private void btnSua_Click(object sender, EventArgs e)
         {
             if (txtMaLC.Text.Trim() == "")
@@ -81,34 +85,22 @@ namespace QUANLYNHANSU.GUI
                 MessageBox.Show("Vui lòng chọn một dòng để sửa.");
                 return;
             }
+            DialogResult result = MessageBox.Show(
+                        "Bạn có chắc chắn muốn sửa thông tin loại công này không?",
+                        "Xác nhận",
+                        MessageBoxButtons.YesNo,
+                        MessageBoxIcon.Question
+                    );
+            if (result == DialogResult.No) return;
 
             currentAction = "Sua";
             EnableForm(true);
-
-            // Không cho sửa khóa chính
+            
             txtMaLC.Enabled = false;
 
             btnThem.Enabled = false;
             btnXoa.Enabled = false;
         }
-
-        private void btnXoa_Click(object sender, EventArgs e)
-        {
-            if (txtMaLC.Text.Trim() == "")
-            {
-                MessageBox.Show("Vui lòng chọn loại công cần xóa.");
-                return;
-            }
-
-            if (MessageBox.Show("Bạn có chắc muốn xóa loại công này?",
-                "Xác nhận", MessageBoxButtons.YesNo) == DialogResult.Yes)
-            {
-                LoaiCongBll.Xoa(txtMaLC.Text.Trim());
-                HienThiDanhSach();
-                ClearForm();
-            }
-        }
-
         private void btnLuu_Click(object sender, EventArgs e)
         {
             if (!ValidateLoaiCong()) return;
@@ -138,6 +130,8 @@ namespace QUANLYNHANSU.GUI
                 }
                 else if (currentAction == "Sua")
                 {
+                    
+
                     LoaiCongBll.CapNhat(ma, ten, heSo);
                     MessageBox.Show("Sửa loại công thành công.");
                 }
@@ -161,6 +155,25 @@ namespace QUANLYNHANSU.GUI
                 MessageBox.Show("Lỗi: " + ex.Message);
             }
         }
+        private void btnXoa_Click(object sender, EventArgs e)
+        {
+            if (txtMaLC.Text.Trim() == "")
+            {
+                MessageBox.Show("Vui lòng chọn loại công cần xóa.");
+                return;
+            }
+
+            if (MessageBox.Show("Bạn có chắc muốn xóa loại công này?",
+                "Xác nhận", MessageBoxButtons.YesNo) == DialogResult.Yes)
+            {
+                LoaiCongBll.Xoa(txtMaLC.Text.Trim());
+                HienThiDanhSach();
+                ClearForm();
+            }
+        }
+
+
+        //----Validate(errorProvider)
         private bool ValidateLoaiCong()
         {
             ePLoiValidate.Clear();
@@ -207,12 +220,5 @@ namespace QUANLYNHANSU.GUI
 
             return ok;
         }
-
-        private void btnThoat_Click(object sender, EventArgs e)
-        {
-            this.Close();
-        }
-
-        
     }
 }

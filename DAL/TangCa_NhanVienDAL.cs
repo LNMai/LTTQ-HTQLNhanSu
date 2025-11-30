@@ -79,22 +79,6 @@ namespace QUANLYNHANSU.DAL
                 }
             }
         }
-
-        public void Them(string maNV, int soGioTangCa, DateTime ngayTangCa)
-        {
-            string sql = "INSERT INTO TangCa_NhanVien (MaNV, NgayTangCa, SoGioTangCa) VALUES (@MaNV, @NgayTangCa, @SoGioTangCa)";
-            using (SqlConnection connection = new SqlConnection(conn.ConnectionString))
-            {
-                using (SqlCommand cmd = new SqlCommand(sql, connection))
-                {
-                    cmd.Parameters.Add("@MaNV", SqlDbType.NVarChar).Value = maNV;
-                    cmd.Parameters.Add("@NgayTangCa", SqlDbType.DateTime).Value = ngayTangCa;
-                    cmd.Parameters.Add("@SoGioTangCa", SqlDbType.Int).Value = soGioTangCa;
-                    connection.Open();
-                    cmd.ExecuteNonQuery();
-                }
-            }
-        }
         public bool KiemTraNhanVienTonTai(string maNV)
         {
             string sql = "SELECT COUNT(*) FROM NhanVien WHERE MaNV = @MaNV";
@@ -105,12 +89,10 @@ namespace QUANLYNHANSU.DAL
                     cmd.Parameters.Add("@MaNV", SqlDbType.NVarChar).Value = maNV;
                     connection.Open();
                     int count = (int)cmd.ExecuteScalar();
-                    return count > 0; // true nếu nhân viên tồn tại
+                    return count > 0;
                 }
             }
         }
-
-
         public bool KiemTraTonTai(DateTime ngayTC, string maNV)
         {
             string sql = "SELECT COUNT(*) FROM TangCa_NhanVien WHERE MaNV = @MaNV AND CAST(NgayTangCa AS DATE) = CAST(@NgayTC AS DATE)";
@@ -127,6 +109,22 @@ namespace QUANLYNHANSU.DAL
             }
         }
 
+        //--
+        public void Them(string maNV, int soGioTangCa, DateTime ngayTangCa)
+        {
+            string sql = "INSERT INTO TangCa_NhanVien (MaNV, NgayTangCa, SoGioTangCa) VALUES (@MaNV, @NgayTangCa, @SoGioTangCa)";
+            using (SqlConnection connection = new SqlConnection(conn.ConnectionString))
+            {
+                using (SqlCommand cmd = new SqlCommand(sql, connection))
+                {
+                    cmd.Parameters.Add("@MaNV", SqlDbType.NVarChar).Value = maNV;
+                    cmd.Parameters.Add("@NgayTangCa", SqlDbType.DateTime).Value = ngayTangCa;
+                    cmd.Parameters.Add("@SoGioTangCa", SqlDbType.Int).Value = soGioTangCa;
+                    connection.Open();
+                    cmd.ExecuteNonQuery();
+                }
+            }
+        }
         public void Sua(string maNV, DateTime ngayTC, int soGioMoi)
         {
             string sql = "UPDATE TangCa_NhanVien SET SoGioTangCa = @SoGioMoi WHERE NgayTangCa = @NgayTC AND MaNV = @MaNV";
@@ -159,7 +157,7 @@ namespace QUANLYNHANSU.DAL
 
             }
         }
-        public void Xoa(string maNV)
+        public void XoaTheoNV(string maNV)
         {
             string sql = "DELETE FROM TangCa_NhanVien WHERE MaNV = @MaNV";
             using (SqlConnection connection = new SqlConnection(conn.ConnectionString))

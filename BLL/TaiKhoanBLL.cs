@@ -14,9 +14,17 @@ namespace QUANLYNHANSU.BLL
         private TaiKhoanDAL dal = new TaiKhoanDAL();
         public string TaoMaTK(string maNV)
         {
-            return dal.TaoMaTaiKhoan(maNV);
+            if (string.IsNullOrEmpty(maNV))
+                throw new ArgumentException("Mã nhân viên không được rỗng");
+
+            string phanSo = new string(maNV.Where(char.IsDigit).ToArray());
+
+            phanSo = phanSo.PadLeft(4, '0');
+
+            string maTK = $"TK{phanSo}";
+
+            return maTK;
         }
-        //
         public DataRow DangNhap(string tenDangNhap, string matKhau)
         {
             if (string.IsNullOrWhiteSpace(tenDangNhap) || string.IsNullOrWhiteSpace(matKhau))
@@ -25,7 +33,6 @@ namespace QUANLYNHANSU.BLL
             DataRow row = dal.KiemTraDangNhap(tenDangNhap, matKhau);
             return row;
         }
-        //
         public DataTable LayDanhSach()
         {
             return dal.LayDanhSachTaiKhoan();
@@ -34,7 +41,6 @@ namespace QUANLYNHANSU.BLL
         {
             return dal.LayTaiKhoanTheoTenDangNhap(tenDangNhap);
         }
-        //
         public bool KiemTraNhanVien(string maNV)
         {
             return dal.KiemTraNhanVienTonTai(maNV);
@@ -47,15 +53,15 @@ namespace QUANLYNHANSU.BLL
         {
             return dal.KiemTraTonTaiTenDangNhap(tenDangNhap, maNguoiDungHienTai);
         }
-        //
+        
         public void Them(string maND, string maNV, string tenDN, string matKhau, string vaiTro)
         {
             dal.Them(maND, maNV, tenDN, matKhau, vaiTro);
         }
 
-        public void CapNhat(string maND, string tenDN, string matKhau, string maNV, string vaiTro)
+        public void CapNhat(string maND, string tenDN, string matKhau, string vaiTro)
         {
-            dal.Sua(maND, tenDN, matKhau, maNV, vaiTro);
+            dal.Sua(maND, tenDN, matKhau, vaiTro);
         }
 
         public void Xoa(string maND)

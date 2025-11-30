@@ -105,17 +105,17 @@ namespace QUANLYNHANSU.DAL
             }
         }
 
-        //public string LayMaKhenThuongLonNhat()
-        //{
-        //    string sql = "SELECT MAX(MaKhenThuong) FROM KhenThuong";
-        //    using (SqlConnection con = new SqlConnection(conn.ConnectionString))
-        //    using (SqlCommand cmd = new SqlCommand(sql, con))
-        //    {
-        //        con.Open();
-        //        var result = cmd.ExecuteScalar();
-        //        return result == DBNull.Value ? null : result.ToString();
-        //    }
-        //}
+        public DataRow LayThongTinTheoMa(string maKT)
+        {
+            string sql = "SELECT * FROM KhenThuong WHERE MaKhenThuong = @MaKT";
+            SqlDataAdapter da = new SqlDataAdapter(sql, conn);
+            da.SelectCommand.Parameters.AddWithValue("@MaKT", maKT);
+            DataTable dt = new DataTable();
+            da.Fill(dt);
+            if (dt.Rows.Count > 0)
+                return dt.Rows[0];
+            return null;
+        }
 
     }
 }

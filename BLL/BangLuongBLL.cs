@@ -20,7 +20,7 @@ namespace QUANLYNHANSU.BLL
         public string LayHoTenNhanVien(string maNV)
         {
             BangLuongDAL dal = new BangLuongDAL();
-            DataRow dr = dal.LayThongTinNhanVien(maNV); // DAL trả về DataRow từ bảng NhanVien
+            DataRow dr = dal.LayThongTinNhanVien(maNV); 
             return dr != null ? dr["HoTen"].ToString() : null;
         }
 

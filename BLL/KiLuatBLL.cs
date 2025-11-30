@@ -35,6 +35,10 @@ namespace QUANLYNHANSU.BLL
         {
             return dal.TonTaiMaKiLuat(maKiLuat);
         }
+        public DataRow LayThongTinTheoMa(string maKiLuat)
+        {
+            return dal.LayThongTinTheoMa(maKiLuat);
+        }
 
     }
 }
